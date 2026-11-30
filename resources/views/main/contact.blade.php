@@ -2,10 +2,13 @@
 @section('content')
 <!-- ================= HERO ================= -->
 <section class="hero">
-  <picture>
+  @include('main.partials.localized-hero', ['title' => 'LOOP — هر راهی، به ارتباط ختم می‌شود'])
+@if (app()->getLocale() === 'fa')
+<picture>
     <source media="(max-width: 767px)" srcset="{{ asset('assets/new-style/contact/hero-mobile.png') }}" width="864" height="1821">
-    <img class="hero-image" src="{{ asset('assets/new-style/contact/hero-desktop.png') }}" alt="LOOP — هر راهی، به ارتباط ختم می‌شود" width="1717" height="916" fetchpriority="high">
+    <img class="hero-image" src="{{ asset('assets/new-style/contact/hero-desktop.png') }}" alt="{{ site_text('LOOP — هر راهی، به ارتباط ختم می‌شود') }}" width="1717" height="916" fetchpriority="high">
   </picture>
+@endif
 </section>
 
 <!-- ================= CONNECT METHODS ================= -->
@@ -152,17 +155,17 @@
         <form id="contact_form" action="{{ route('submit.contact') }}" method="POST">
           @csrf
           <div class="field">
-            <input type="text" name="name" value="{{ old('name') }}" placeholder="نام و نام خانوادگی" required>
+            <input type="text" name="name" value="{{ old('name') }}" placeholder="{{ site_text('نام و نام خانوادگی') }}" required>
             <svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
             @error('name')<div class="text-danger mt-1"><small>{{ $message }}</small></div>@enderror
           </div>
           <div class="field">
-            <input type="email" name="email" value="{{ old('email') }}" placeholder="ایمیل" required>
+            <input type="email" name="email" value="{{ old('email') }}" placeholder="{{ site_text('ایمیل') }}" required>
             <svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
             @error('email')<div class="text-danger mt-1"><small>{{ $message }}</small></div>@enderror
           </div>
           <div class="field">
-            <input type="tel" name="phone" value="{{ old('phone') }}" placeholder="شماره تماس (مثال: 09123456789)" required style="direction:ltr; text-align:right;">
+            <input type="tel" name="phone" value="{{ old('phone') }}" placeholder="{{ site_text('شماره تماس (مثال: 09123456789)') }}" required style="direction:ltr; text-align:right;">
             <svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
             @error('phone')<div class="text-danger mt-1"><small>{{ $message }}</small></div>@enderror
           </div>
@@ -178,7 +181,7 @@
             @error('title')<div class="text-danger mt-1"><small>{{ $message }}</small></div>@enderror
           </div>
           <div class="field">
-            <textarea name="message" placeholder="متن پیام شما" required>{{ old('message') }}</textarea>
+            <textarea name="message" placeholder="{{ site_text('متن پیام شما') }}" required>{{ old('message') }}</textarea>
             <svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
             @error('message')<div class="text-danger mt-1"><small>{{ $message }}</small></div>@enderror
           </div>

@@ -11,8 +11,8 @@
                         <div class="p-3 p-lg-5">
                             <!-- Title -->
                             <div class="text-center">
-                                <h2 class="fw-bold fs-3">تأیید کد بازیابی</h2>
-                                <p class="mb-0 h6 fw-light">کد بازیابی به شماره شما ارسال شد</p>
+                                <h2 class="fw-bold fs-3">{{ site_text('تأیید کد بازیابی') }}</h2>
+                                <p class="mb-0 h6 fw-light">{{ site_text('کد بازیابی به شماره شما ارسال شد') }}</p>
                             </div>
                             <!-- SVG Image -->
                             <img src="{{ asset('assets/images/element/02.svg') }}" class="mt-5" alt="">
@@ -24,8 +24,8 @@
                         <div class="row my-5">
                             <div class="col-sm-10 col-xl-8 m-auto">
                                 <!-- Title -->
-                                <h1 class="fs-4">تأیید کد بازیابی</h1>
-                                <p class="mb-4">کد ۶ رقمی ارسال شده به شماره {{ session('phone') ?? 'موبایل شما' }} را وارد کنید.</p>
+                                <h1 class="fs-4">{{ site_text('تأیید کد بازیابی') }}</h1>
+                                <p class="mb-4">{{ site_text('کد ۶ رقمی ارسال شده به شماره') }} {{ session('phone') ?? 'موبایل شما' }} {{ site_text('را وارد کنید.') }}</p>
 
                                 <!-- Form START -->
                                 <form method="POST" action="{{ route('web.technician.verify-reset-code') }}">
@@ -51,13 +51,13 @@
 
                                     <!-- Reset Code -->
                                     <div class="mb-4">
-                                        <label for="code" class="form-label">کد بازیابی *</label>
+                                        <label for="code" class="form-label">{{ site_text('کد بازیابی *') }}</label>
                                         <div class="input-group input-group-lg">
                                             <span
                                                 class="input-group-text bg-light rounded-start border-0 text-secondary px-3"><i
                                                     class="bi bi-shield-lock-fill"></i></span>
                                             <input type="text" class="form-control border-0 bg-light rounded-end ps-1"
-                                                placeholder="۶ رقم" id="code" name="code" 
+                                                placeholder="{{ site_text('۶ رقم') }}" id="code" name="code"
                                                 value="{{ old('code') }}" maxlength="6" required>
                                         </div>
                                     </div>
@@ -65,7 +65,7 @@
                                     <!-- Button -->
                                     <div class="align-items-center mt-0">
                                         <div class="d-grid">
-                                            <button class="btn btn-primary mb-0" type="submit">تأیید و ادامه</button>
+                                            <button class="btn btn-primary mb-0" type="submit">{{ site_text('تأیید و ادامه') }}</button>
                                         </div>
                                     </div>
                                 </form>
@@ -73,7 +73,7 @@
 
                                 <!-- Back to login link -->
                                 <div class="mt-4 text-center">
-                                    <span>بازگشت به <a href="{{ route('web.technician.login-form') }}">ورود</a></span>
+                                    <span>{{ site_text('بازگشت به') }} <a href="{{ route('web.technician.login-form') }}">{{ site_text('ورود') }}</a></span>
                                 </div>
                             </div>
                         </div> <!-- Row END -->

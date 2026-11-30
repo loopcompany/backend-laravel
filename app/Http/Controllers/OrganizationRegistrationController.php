@@ -95,7 +95,7 @@ class OrganizationRegistrationController extends Controller
             $user = $result['user'];
             $organization = null;
             
-            if ($user && $user->account_type === 'organization') {
+            if ($user && $user->isOrganization()) {
                 $organization = $this->userRepository->findById($user->id)?->organization;
             }
 

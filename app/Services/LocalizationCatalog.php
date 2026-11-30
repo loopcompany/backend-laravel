@@ -19,12 +19,13 @@ class LocalizationCatalog {
   if(!Schema::hasTable('localization_languages'))return [['code'=>'fa','name'=>'فارسی','native_name'=>'فارسی','direction'=>'rtl'],['code'=>'en','name'=>'انگلیسی','native_name'=>'English','direction'=>'ltr']];
   return $this->loadedLanguages=LocalizationLanguage::where('is_enabled',true)->orderBy('sort_order')->orderBy('id')->get(['code','name','native_name','direction'])->toArray();
  }
- public function resources(string $scope,string $locale):array {
+ public function resources(string $scope,string $locale,bool $includeContent=false):array {
   if(!Schema::hasTable('localization_messages'))return [];
   $revision=$this->revision();
-  return $this->loadedResources[$scope.'.'.$locale] ??= Cache::remember("localization.{$revision}.{$scope}.{$locale}",3600,function()use($scope,$locale){
+  $catalogKey=$scope.'.'.$locale.($includeContent?'.all':'.ui');
+  return $this->loadedResources[$catalogKey] ??= Cache::remember("localization.{$revision}.{$catalogKey}",3600,function()use($scope,$locale,$includeContent){
    $out=[];
-   foreach(LocalizationMessage::where('scope',$scope)->get() as $row){$value=$locale==='fa'?$row->source_fa:($row->translations[$locale]??null);if(is_string($value)&&$value!=='')$out[$row->message_key]=$value;}
+   foreach(LocalizationMessage::where('scope',$scope)->when($scope==='website'&&!$includeContent,fn($query)=>$query->where('message_key','not like','content.website.%'))->get() as $row){$value=$locale==='fa'?$row->source_fa:($row->translations[$locale]??null);if(is_string($value)&&$value!=='')$out[$row->message_key]=$value;}
    return $out;
   });
  }
@@ -57,8 +58,10 @@ class LocalizationCatalog {
    $this->touch();return count($flat);
   });
  }
- public function siteText(string $source):string {
+ public function siteText(string $source, array $variables=[]):string {
   $locale=app()->getLocale();$values=$this->resources('website',$locale);$base=$locale==='fa'?$values:$this->resources('website','fa');
-  return $values[$source]??$base[$source]??$source;
+  $text=$values[$source]??$base[$source]??$source;
+  if(!$variables)return $text;
+  return preg_replace_callback('/\{\{\s*(\w+)\s*\}\}/',fn($match)=>array_key_exists($match[1],$variables)?(string)$variables[$match[1]]:$match[0],$text);
  }
 }

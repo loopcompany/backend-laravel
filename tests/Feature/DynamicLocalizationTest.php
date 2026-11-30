@@ -69,6 +69,36 @@ class DynamicLocalizationTest extends TestCase {
   $this->artisan('localization:seed')->assertSuccessful();
   $this->assertSame($count,LocalizationMessage::count());$this->assertSame('متن ویرایش‌شده مدیر',$row->fresh()->source_fa);
  }
+ public function test_interior_pages_and_app_catalogs_share_the_requested_language_list():void {
+  $this->artisan('localization:seed-landing')->assertSuccessful();
+  $this->artisan('localization:seed-ui')->assertSuccessful();
+  $copy=json_decode(file_get_contents(resource_path('localization/ui-copy.json')),true,512,JSON_THROW_ON_ERROR);
+  foreach(['en','zh','ms','fr','ar'] as $index=>$locale){
+   $this->get('/delete-account-request?lang='.$locale)->assertOk()
+    ->assertSee($copy['ثبت درخواست حذف حساب'][$index])
+    ->assertSee('dir="'.($locale==='ar'?'rtl':'ltr').'"',false);
+   $this->get('/user/login?lang='.$locale)->assertOk()
+    ->assertSee($copy['ورود به حساب کاربری'][$index]);
+   $this->get('/technician/register?lang='.$locale)->assertOk()
+    ->assertSee($copy['مرحله بعد'][$index]);
+   foreach(['customer','technician'] as $scope){
+    $this->getJson("/api/localization/bootstrap?app={$scope}&locale={$locale}")->assertOk()
+     ->assertJsonPath("resources.{$locale}.translation.انتخاب زبان / Language", $copy['انتخاب زبان / Language'][$index]);
+   }
+  }
+  $this->artisan('localization:seed-ui')->expectsOutput('UI catalog rows added or filled: 0.')->assertSuccessful();
+ }
+ public function test_cms_translation_uses_stable_keys_and_can_be_searched_without_leaking_to_bootstrap():void {
+  LocalizationLanguage::create(['code'=>'fr','name'=>'فرانسوی','native_name'=>'Français','direction'=>'ltr','is_enabled'=>true]);
+  $faq=\App\Models\Faq::create(['title'=>'چطور سفارش بدهم؟','description'=>'از پنل کاربری وارد شوید.']);
+  $this->artisan('localization:seed-website-content')->assertSuccessful();
+  $key=\App\Services\WebsiteContentLocalization::key($faq,'title');
+  app(LocalizationCatalog::class)->import('website','fr',[$key=>'Comment commander ?']);
+  $this->get('/faqs?lang=fr&search=commander')->assertOk()->assertSee('Comment commander ?');
+  $this->get('/faqs?lang=fa')->assertOk()->assertSee($faq->title);
+  $data=$this->getJson('/api/localization/bootstrap?app=website&locale=fr')->assertOk()->json();
+  $this->assertArrayNotHasKey($key,$data['resources']['fr']['translation']);
+ }
  public function test_invalid_app_and_disabled_language_do_not_expose_unknown_catalogs():void {
   $this->getJson('/api/localization/bootstrap?app=admin')->assertUnprocessable();
   LocalizationLanguage::create(['code'=>'ar','name'=>'عربی','native_name'=>'العربية','direction'=>'rtl','is_enabled'=>false]);

@@ -11,8 +11,8 @@
                         <div class="p-3 p-lg-5">
                             <!-- Title -->
                             <div class="text-center">
-                                <h2 class="fw-bold fs-3">تایید کد بازیابی</h2>
-                                <p class="mb-0 h6 fw-light">کد تایید ارسال شده را وارد کنید</p>
+                                <h2 class="fw-bold fs-3">{{ site_text('تایید کد بازیابی') }}</h2>
+                                <p class="mb-0 h6 fw-light">{{ site_text('کد تایید ارسال شده را وارد کنید') }}</p>
                             </div>
                             <!-- SVG Image -->
                             <img src="assets/images/element/02.svg" class="mt-5" alt="">
@@ -26,10 +26,9 @@
                             <div class="col-sm-10 col-xl-8 m-auto">
                                 <!-- Title -->
                                 <span class="mb-0 fs-1">📱</span>
-                                <h1 class="fs-4">تایید کد بازیابی</h1>
+                                <h1 class="fs-4">{{ site_text('تایید کد بازیابی') }}</h1>
                                 <p class="mb-4">
-                                    کد تایید به شماره <strong>{{ session('phone') }}</strong> ارسال شد. 
-                                    کد ۶ رقمی را در زیر وارد کنید.
+                                    {{ site_text('کد تایید به شماره') }} <strong>{{ session('phone') }}</strong> {{ site_text('ارسال شد. کد ۶ رقمی را در زیر وارد کنید.') }}
                                 </p>
 
                                 <!-- Form START -->
@@ -56,7 +55,7 @@
 
                                     <!-- Verification Code -->
                                     <div class="mb-4">
-                                        <label for="verification_code" class="form-label">کد تایید *</label>
+                                        <label for="verification_code" class="form-label">{{ site_text('کد تایید *') }}</label>
                                         <div class="input-group input-group-lg">
                                             <span
                                                 class="input-group-text bg-light rounded-start border-0 text-secondary px-3"><i
@@ -66,13 +65,13 @@
                                                 value="{{ old('verification_code') }}" required maxlength="6" 
                                                 style="font-size: 1.5rem; letter-spacing: 0.5rem;">
                                         </div>
-                                        <div class="form-text">کد ۶ رقمی ارسال شده به شماره موبایل</div>
+                                        <div class="form-text">{{ site_text('کد ۶ رقمی ارسال شده به شماره موبایل') }}</div>
                                     </div>
 
                                     <!-- Button -->
                                     <div class="align-items-center mt-0">
                                         <div class="d-grid">
-                                            <button class="btn btn-primary mb-0" type="submit">تایید و ورود</button>
+                                            <button class="btn btn-primary mb-0" type="submit">{{ site_text('تایید و ورود') }}</button>
                                         </div>
                                     </div>
                                 </form>
@@ -83,7 +82,7 @@
                                     <form method="POST" action="{{ route('web.resend-reset-code') }}" class="d-inline">
                                         @csrf
                                         <button type="submit" class="btn btn-link p-0 text-decoration-none">
-                                            کد را دریافت نکردید؟ ارسال مجدد
+                                            {{ site_text('کد را دریافت نکردید؟ ارسال مجدد') }}
                                         </button>
                                     </form>
                                 </div>
@@ -91,12 +90,12 @@
                                 <!-- Divider -->
                                 <div class="position-relative my-4">
                                     <hr>
-                                    <p class="small position-absolute top-50 start-50 translate-middle bg-body px-5">یـا</p>
+                                    <p class="small position-absolute top-50 start-50 translate-middle bg-body px-5">{{ site_text('یـا') }}</p>
                                 </div>
 
                                 <!-- Back to forgot password -->
                                 <div class="mt-4 text-center">
-                                    <span>اطلاعات اشتباه وارد کردید؟ <a href="{{ route('web.forgot-password') }}">تلاش مجدد</a></span>
+                                    <span>{{ site_text('اطلاعات اشتباه وارد کردید؟') }} <a href="{{ route('web.forgot-password') }}">{{ site_text('تلاش مجدد') }}</a></span>
                                 </div>
                             </div>
                         </div> <!-- Row END -->

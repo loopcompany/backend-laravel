@@ -137,7 +137,7 @@
                                     
                                     <div class="stat_item d-flex justify-content-between">
                                         <span><i class="fas fa-star ml-2 text-warning"></i> {{ site_text('امتیاز:') }}</span>
-                                        <strong>{{ number_format($averageRating, 1) }} از 5</strong>
+                                        <strong>{{ number_format($averageRating, 1) }} {{ site_text('از 5') }}</strong>
                                     </div>
                                 </div>
                             </div>

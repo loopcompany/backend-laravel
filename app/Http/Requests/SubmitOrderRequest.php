@@ -57,8 +57,6 @@ class SubmitOrderRequest extends FormRequest
             'procurement_items.*.used_count' => 'nullable|integer|min:0|max:10000',
             'procurement_items.*.description' => 'nullable|string|max:1000',
             'procurement_items.*.budget_rial' => 'nullable|integer|min:1|max:9007199254740990',
-            'delivery_mode' => 'nullable|array',
-            'delivery_mode.*' => 'string|in:once_short,monthly_short,yearly_long,project',
             'technician_gender' => 'nullable|string|in:male',
         ];
     }

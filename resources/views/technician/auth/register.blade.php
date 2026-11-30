@@ -1,5 +1,5 @@
 @extends('layout.main.header')
-@section('meta_title', 'ثبت‌نام تکنسین | لوپ')
+@section('meta_title', site_text('ثبت‌نام تکنسین | لوپ'))
 
 @php
     // فیلدها، گزینه‌ها و برچسب‌ها همانند فرم ثبت‌نام اپ تکنسین (screens/auth/SignIn.js) است
@@ -415,10 +415,10 @@
                 <div class="tr-main">
                     <div class="tr-card" id="tr-card">
                         <div class="tr-card-head">
-                            <h1>ثبت‌نام تکنسین</h1>
-                            <p>لطفاً اطلاعات خود را با دقت وارد کنید. پر کردن فیلدهای <b>*</b>دار الزامی است.</p>
+                            <h1>{{ site_text('ثبت‌نام تکنسین') }}</h1>
+                            <p>{{ site_text('لطفاً اطلاعات خود را با دقت وارد کنید. پر کردن فیلدهای') }} <b>*</b>{{ site_text('دار الزامی است.') }}</p>
 
-                            <nav class="tr-stepper" aria-label="مراحل ثبت‌نام">
+                            <nav class="tr-stepper" aria-label="{{ site_text('مراحل ثبت‌نام') }}">
                                 <div class="tr-stepper-track" aria-hidden="true"><div class="tr-stepper-fill"></div></div>
                                 <ol class="tr-steps">
                                 @foreach ($steps as $index => $step)
@@ -441,7 +441,7 @@
                             @if($errors->has('message'))
                                 <div class="tr-alert" role="alert"><i class="fa fa-exclamation-circle"></i><div>{{ $errors->first('message') }}</div></div>
                             @elseif($errors->any())
-                                <div class="tr-alert" role="alert"><i class="fa fa-exclamation-circle"></i><div>لطفاً فیلدهای مشخص شده را تکمیل کنید.</div></div>
+                                <div class="tr-alert" role="alert"><i class="fa fa-exclamation-circle"></i><div>{{ site_text('لطفاً فیلدهای مشخص شده را تکمیل کنید.') }}</div></div>
                             @endif
 
                             @if(session('success'))
@@ -460,10 +460,10 @@
                                 <!-- ========== مرحله ۱: اطلاعات فردی ========== -->
                                 <div class="tr-panel" data-panel="0" @if($initialStep !== 0) hidden @endif>
                                     <section class="tr-section">
-                                        <h2 class="tr-section-title"><i class="fa fa-id-card-o" aria-hidden="true"></i>مشخصات هویتی</h2>
+                                        <h2 class="tr-section-title"><i class="fa fa-id-card-o" aria-hidden="true"></i>{{ site_text('مشخصات هویتی') }}</h2>
                                         <div class="tr-grid">
                                             <x-technician-register.field name="name" label="نام و نام خانوادگی" icon="fa-user-o" required>
-                                                <input type="text" class="tr-input" id="name" name="name" value="{{ old('name') }}" placeholder="مثال: علی احمدی" autocomplete="name">
+                                                <input type="text" class="tr-input" id="name" name="name" value="{{ old('name') }}" placeholder="{{ site_text('مثال: علی احمدی') }}" autocomplete="name">
                                             </x-technician-register.field>
 
                                             <x-technician-register.field name="melicode" label="شماره ملی" icon="fa-id-card-o" required>
@@ -474,7 +474,7 @@
                                             <x-technician-register.field name="birth_date" label="متولد" icon="fa-calendar" required
                                                 :hint="'ثبت‌نام برای متولدین سال ' . $maxBirthYear . ' و قبل از آن امکان‌پذیر است.'">
                                                 <input type="text" class="tr-input" id="birth_date" name="birth_date" value="{{ old('birth_date') }}"
-                                                    placeholder="انتخاب تاریخ تولد" readonly
+                                                    placeholder="{{ site_text('انتخاب تاریخ تولد') }}" readonly
                                                     data-jdp data-jdp-min-date="1364/01/01" data-jdp-max-date="{{ $maxBirthDate }}">
                                             </x-technician-register.field>
 
@@ -483,7 +483,7 @@
                                             </x-technician-register.field>
 
                                             <x-technician-register.field name="issued_from" label="صادره از" icon="fa-map-o" required>
-                                                <input type="text" class="tr-input" id="issued_from" name="issued_from" value="{{ old('issued_from') }}" placeholder="مثال: تهران">
+                                                <input type="text" class="tr-input" id="issued_from" name="issued_from" value="{{ old('issued_from') }}" placeholder="{{ site_text('مثال: تهران') }}">
                                             </x-technician-register.field>
 
                                             <x-technician-register.field name="serial_number" label="شماره شناسنامه" icon="fa-hashtag" required>
@@ -493,7 +493,7 @@
                                     </section>
 
                                     <section class="tr-section">
-                                        <h2 class="tr-section-title"><i class="fa fa-graduation-cap" aria-hidden="true"></i>تأهل، خدمت و تحصیلات</h2>
+                                        <h2 class="tr-section-title"><i class="fa fa-graduation-cap" aria-hidden="true"></i>{{ site_text('تأهل، خدمت و تحصیلات') }}</h2>
                                         <div class="tr-grid">
                                             <x-technician-register.field name="marital_status" label="وضعیت تأهل" required group>
                                                 <div class="tr-seg">
@@ -508,7 +508,7 @@
 
                                             <x-technician-register.field name="military_status" label="وضعیت خدمت" icon="fa-shield" required>
                                                 <select class="tr-input" id="military_status" name="military_status" data-tr-select>
-                                                    <option value="">انتخاب کنید...</option>
+                                                    <option value="">{{ site_text('انتخاب کنید...') }}</option>
                                                     @foreach ($militaryStatuses as $status)
                                                         <option value="{{ $status }}" @selected(old('military_status') === $status)>{{ $status }}</option>
                                                     @endforeach
@@ -524,7 +524,7 @@
                                             </x-technician-register.field>
 
                                             <x-technician-register.field name="education_field" label="رشته تحصیلی" icon="fa-book" required>
-                                                <input type="text" class="tr-input" id="education_field" name="education_field" value="{{ old('education_field') }}" placeholder="مثال: مهندسی کامپیوتر">
+                                                <input type="text" class="tr-input" id="education_field" name="education_field" value="{{ old('education_field') }}" placeholder="{{ site_text('مثال: مهندسی کامپیوتر') }}">
                                             </x-technician-register.field>
                                         </div>
                                     </section>
@@ -533,7 +533,7 @@
                                 <!-- ========== مرحله ۲: تماس و سکونت ========== -->
                                 <div class="tr-panel" data-panel="1" @if($initialStep !== 1) hidden @endif>
                                     <section class="tr-section">
-                                        <h2 class="tr-section-title"><i class="fa fa-phone" aria-hidden="true"></i>راه‌های ارتباطی</h2>
+                                        <h2 class="tr-section-title"><i class="fa fa-phone" aria-hidden="true"></i>{{ site_text('راه‌های ارتباطی') }}</h2>
                                         <div class="tr-grid">
                                             <x-technician-register.field name="phone" label="شماره تلفن موبایل ۱۱ رقمی" icon="fa-mobile" required
                                                 hint="کد تأیید و رمز ورود به این شماره پیامک می‌شود.">
@@ -562,7 +562,7 @@
                                     </section>
 
                                     <section class="tr-section">
-                                        <h2 class="tr-section-title"><i class="fa fa-car" aria-hidden="true"></i>گواهینامه و وسیله نقلیه</h2>
+                                        <h2 class="tr-section-title"><i class="fa fa-car" aria-hidden="true"></i>{{ site_text('گواهینامه و وسیله نقلیه') }}</h2>
                                         <div class="tr-grid">
                                             <x-technician-register.field name="certificate_number" label="شماره گواهینامه" icon="fa-hashtag" wide>
                                                 <input type="text" class="tr-input tr-ltr" id="certificate_number" name="certificate_number" value="{{ old('certificate_number') }}"
@@ -571,12 +571,12 @@
 
                                             <x-technician-register.field name="certificate_issue_date" label="تاریخ صدور گواهینامه" icon="fa-calendar">
                                                 <input type="text" class="tr-input" id="certificate_issue_date" name="certificate_issue_date" value="{{ old('certificate_issue_date') }}"
-                                                    placeholder="مثال: 1400/05/15" readonly data-jdp data-jdp-max-date="today">
+                                                    placeholder="{{ site_text('مثال: 1400/05/15') }}" readonly data-jdp data-jdp-max-date="today">
                                             </x-technician-register.field>
 
                                             <x-technician-register.field name="certificate_expiry_date" label="تاریخ اعتبار گواهینامه" icon="fa-calendar-check-o">
                                                 <input type="text" class="tr-input" id="certificate_expiry_date" name="certificate_expiry_date" value="{{ old('certificate_expiry_date') }}"
-                                                    placeholder="انتخاب تاریخ اعتبار" readonly data-jdp data-jdp-min-date="today" data-jdp-max-date="{{ $licenceMaxDate }}">
+                                                    placeholder="{{ site_text('انتخاب تاریخ اعتبار') }}" readonly data-jdp data-jdp-min-date="today" data-jdp-max-date="{{ $licenceMaxDate }}">
                                             </x-technician-register.field>
 
                                             <x-technician-register.field name="vehicle_type" label="نوع وسیله نقلیه" wide group
@@ -598,7 +598,7 @@
                                     </section>
 
                                     <section class="tr-section">
-                                        <h2 class="tr-section-title"><i class="fa fa-map-marker" aria-hidden="true"></i>نشانی محل سکونت</h2>
+                                        <h2 class="tr-section-title"><i class="fa fa-map-marker" aria-hidden="true"></i>{{ site_text('نشانی محل سکونت') }}</h2>
                                         <div class="tr-grid">
                                             <x-technician-register.field name="city" label="شهر" icon="fa-lock" required>
                                                 <input type="text" class="tr-input is-locked" id="city" name="city" value="تهران" readonly>
@@ -606,23 +606,23 @@
 
                                             <x-technician-register.field name="region" label="منطقه" icon="fa-map-signs" required>
                                                 <input type="text" class="tr-input tr-ltr" id="region" name="region" value="{{ old('region') }}"
-                                                    placeholder="مثال: 5" maxlength="2" inputmode="numeric" data-digits>
+                                                    placeholder="{{ site_text('مثال: 5') }}" maxlength="2" inputmode="numeric" data-digits>
                                             </x-technician-register.field>
 
                                             <x-technician-register.field name="home_postal_code" label="کد پستی منزل" icon="fa-envelope-open-o" required wide>
                                                 <input type="text" class="tr-input tr-ltr" id="home_postal_code" name="home_postal_code" value="{{ old('home_postal_code') }}"
-                                                    placeholder="۱۰ رقم" maxlength="10" inputmode="numeric" data-digits>
+                                                    placeholder="{{ site_text('۱۰ رقم') }}" maxlength="10" inputmode="numeric" data-digits>
                                             </x-technician-register.field>
 
                                             <x-technician-register.field name="home_address" label="آدرس منزل" required wide>
                                                 <textarea class="tr-input" id="home_address" name="home_address" rows="3" maxlength="1000" data-counter
-                                                    placeholder="خیابان، کوچه، پلاک، واحد">{{ old('home_address') }}</textarea>
+                                                    placeholder="{{ site_text('خیابان، کوچه، پلاک، واحد') }}">{{ old('home_address') }}</textarea>
                                             </x-technician-register.field>
                                         </div>
                                     </section>
 
                                     <section class="tr-section">
-                                        <h2 class="tr-section-title"><i class="fa fa-user-plus" aria-hidden="true"></i>معرف</h2>
+                                        <h2 class="tr-section-title"><i class="fa fa-user-plus" aria-hidden="true"></i>{{ site_text('معرف') }}</h2>
                                         <div class="tr-grid">
                                             <x-technician-register.field name="other_referral_code" label="کد پرسنلی معرف" icon="fa-handshake-o" wide
                                                 hint="اگر یکی از تکنسین‌های لوپ شما را معرفی کرده است، کد پرسنلی او را وارد کنید.">
@@ -635,7 +635,7 @@
                                 <!-- ========== مرحله ۳: دانش کامپیوتر ========== -->
                                 <div class="tr-panel" data-panel="2" @if($initialStep !== 2) hidden @endif>
                                     <section class="tr-section">
-                                        <h2 class="tr-section-title"><i class="fa fa-laptop" aria-hidden="true"></i>دانش کامپیوتر</h2>
+                                        <h2 class="tr-section-title"><i class="fa fa-laptop" aria-hidden="true"></i>{{ site_text('دانش کامپیوتر') }}</h2>
                                         <div class="tr-grid">
                                             @foreach ([
                                                 'idea' => ['ایده / خلاقیت', true],
@@ -653,7 +653,7 @@
 
                                     <section class="tr-section">
                                         <h2 class="tr-section-title">
-                                            <i class="fa fa-wrench" aria-hidden="true"></i>گرایش فعالیت / تخصص
+                                            <i class="fa fa-wrench" aria-hidden="true"></i>{{ site_text('گرایش فعالیت / تخصص') }}
                                             <small><span class="tr-badge" id="tr-expertise-count" hidden></span></small>
                                         </h2>
                                         <x-technician-register.field name="expertise_ids" label="حداقل یک تخصص را انتخاب کنید" required group>
@@ -665,32 +665,32 @@
                                                         <span><i class="fa fa-check" aria-hidden="true"></i>{{ $expertise->title }}</span>
                                                     </label>
                                                 @empty
-                                                    <p class="tr-hint">لیست تخصص‌ها در دسترس نیست.</p>
+                                                    <p class="tr-hint">{{ site_text('لیست تخصص‌ها در دسترس نیست.') }}</p>
                                                 @endforelse
                                             </div>
                                         </x-technician-register.field>
                                     </section>
 
                                     <section class="tr-section">
-                                        <h2 class="tr-section-title"><i class="fa fa-file-text-o" aria-hidden="true"></i>بارگذاری رزومه</h2>
+                                        <h2 class="tr-section-title"><i class="fa fa-file-text-o" aria-hidden="true"></i>{{ site_text('بارگذاری رزومه') }}</h2>
                                         <x-technician-register.field name="resume" label="فایل رزومه" required
                                             hint="می‌توانید رزومه / اطلاعات تکمیلی خود را امضا شده با موضوع (همکاری / فعالیت در لوپ) بارگذاری نمایید.">
                                             <div class="tr-drop" id="tr-drop">
                                                 <input type="file" class="tr-file-input" id="resume" name="resume" accept=".pdf,.doc,.docx,.jpg,.jpeg">
                                                 <label class="tr-drop-area" for="resume">
                                                     <span class="tr-drop-icon"><i class="fa fa-cloud-upload" aria-hidden="true"></i></span>
-                                                    <strong>فایل را اینجا رها کنید یا <u>انتخاب کنید</u></strong>
-                                                    <small>PDF، DOC، DOCX یا JPG — حداکثر ۵ مگابایت</small>
+                                                    <strong>{{ site_text('فایل را اینجا رها کنید یا') }} <u>{{ site_text('انتخاب کنید') }}</u></strong>
+                                                    <small>{{ site_text('PDF، DOC، DOCX یا JPG — حداکثر ۵ مگابایت') }}</small>
                                                 </label>
                                                 <div class="tr-file-card" id="tr-file-card" hidden>
                                                     <span class="tr-file-icon"><i class="fa fa-file-text-o" aria-hidden="true"></i></span>
                                                     <span class="tr-file-meta"><strong id="tr-file-name"></strong><small id="tr-file-size"></small></span>
-                                                    <button type="button" class="tr-file-remove" id="tr-file-remove" aria-label="حذف فایل"><i class="fa fa-trash-o" aria-hidden="true"></i></button>
+                                                    <button type="button" class="tr-file-remove" id="tr-file-remove" aria-label="{{ site_text('حذف فایل') }}"><i class="fa fa-trash-o" aria-hidden="true"></i></button>
                                                 </div>
                                             </div>
                                         </x-technician-register.field>
                                         @if($submitted && !$errors->has('resume'))
-                                            <div class="tr-alert is-info"><i class="fa fa-info-circle"></i><div>به دلیل محدودیت امنیتی مرورگر، لطفاً فایل رزومه را دوباره انتخاب کنید.</div></div>
+                                            <div class="tr-alert is-info"><i class="fa fa-info-circle"></i><div>{{ site_text('به دلیل محدودیت امنیتی مرورگر، لطفاً فایل رزومه را دوباره انتخاب کنید.') }}</div></div>
                                         @endif
                                     </section>
 
@@ -700,8 +700,8 @@
                                                 <input type="checkbox" id="accept_terms" name="accept_terms" value="1" @checked(old('accept_terms'))>
                                                 <span class="tr-check-box"><i class="fa fa-check" aria-hidden="true"></i></span>
                                                 <span class="tr-check-text">
-                                                    با ادامه، <a href="{{ route('web.terms') }}" target="_blank" rel="noopener">شرایط استفاده</a> و
-                                                    <a href="{{ route('web.privacy') }}" target="_blank" rel="noopener">سیاست حفظ حریم خصوصی</a> لوپ را می‌پذیرم.
+                                                    {{ site_text('با ادامه،') }} <a href="{{ route('web.terms') }}" target="_blank" rel="noopener">{{ site_text('شرایط استفاده') }}</a> {{ site_text('و') }}
+                                                    <a href="{{ route('web.privacy') }}" target="_blank" rel="noopener">{{ site_text('سیاست حفظ حریم خصوصی') }}</a> {{ site_text('لوپ را می‌پذیرم.') }}
                                                 </span>
                                             </label>
                                         </x-technician-register.field>
@@ -711,22 +711,22 @@
 
                             <div class="tr-card-foot">
                                 <button type="button" class="tr-btn tr-btn-ghost" id="tr-prev">
-                                    <i class="fa fa-arrow-right" aria-hidden="true"></i>مرحله قبل
+                                    <i class="fa fa-arrow-right" aria-hidden="true"></i>{{ site_text('مرحله قبل') }}
                                 </button>
                                 <span class="tr-foot-status" id="tr-status"></span>
                                 <button type="button" class="tr-btn tr-btn-primary" id="tr-next">
                                     <span class="tr-spinner" aria-hidden="true"></span>
-                                    مرحله بعد<i class="fa fa-arrow-left" aria-hidden="true"></i>
+                                    {{ site_text('مرحله بعد') }}<i class="fa fa-arrow-left" aria-hidden="true"></i>
                                 </button>
                                 <button type="submit" class="tr-btn tr-btn-gold" id="tr-submit">
                                     <span class="tr-spinner" aria-hidden="true"></span>
-                                    <i class="fa fa-check" aria-hidden="true"></i><span id="tr-submit-text">ثبت‌نام و دریافت کد تأیید</span>
+                                    <i class="fa fa-check" aria-hidden="true"></i><span id="tr-submit-text">{{ site_text('ثبت‌نام و دریافت کد تأیید') }}</span>
                                 </button>
                             </div>
                         </form>
                     </div>
 
-                    <p class="tr-login">قبلاً ثبت‌نام کرده‌اید؟ <a href="{{ $technicianPanelLoginUrl }}">ورود به پنل تکنسین</a></p>
+                    <p class="tr-login">{{ site_text('قبلاً ثبت‌نام کرده‌اید؟') }} <a href="{{ $technicianPanelLoginUrl }}">{{ site_text('ورود به پنل تکنسین') }}</a></p>
                 </div>
 
                 <!-- ========== تصویر و مسیر ثبت‌نام ========== -->
@@ -734,17 +734,17 @@
                     <div class="tr-visual">
                         <picture>
                             <source srcset="{{ asset('assets/images/technician/register.webp') }}" type="image/webp">
-                            <img src="{{ asset('assets/images/technician/register.png') }}" alt="تکنسین‌های لوپ در کارگاه تعمیرات" width="1024" height="1536">
+                            <img src="{{ asset('assets/images/technician/register.png') }}" alt="{{ site_text('تکنسین‌های لوپ در کارگاه تعمیرات') }}" width="1024" height="1536">
                         </picture>
                         <div class="tr-visual-content">
-                            <span class="tr-eyebrow"><i class="fa fa-star" aria-hidden="true"></i>همکاری با لوپ</span>
-                            <h2>به متخصصان لوپ بپیوندید</h2>
-                            <p>فرصت همکاری برای تکنسین‌های رایانه، بانوان و آقایان فراهم است. اگر به فناوری علاقه‌مند هستید، دعوت می‌کنیم فرم همکاری را تکمیل و درخواست خود را ثبت کنید.</p>
+                            <span class="tr-eyebrow"><i class="fa fa-star" aria-hidden="true"></i>{{ site_text('همکاری با لوپ') }}</span>
+                            <h2>{{ site_text('به متخصصان لوپ بپیوندید') }}</h2>
+                            <p>{{ site_text('فرصت همکاری برای تکنسین‌های رایانه، بانوان و آقایان فراهم است. اگر به فناوری علاقه‌مند هستید، دعوت می‌کنیم فرم همکاری را تکمیل و درخواست خود را ثبت کنید.') }}</p>
                             <ol class="tr-journey">
-                                <li><span>۱</span>فرم ثبت‌نام را در سه مرحله تکمیل کنید.</li>
-                                <li><span>۲</span>شماره موبایل خود را با کد پیامکی تأیید کنید.</li>
-                                <li><span>۳</span>کد پرسنلی و رمز ورود برایتان پیامک می‌شود.</li>
-                                <li><span>۴</span>پس از بررسی و تأیید مدارک توسط لوپ، وارد پنل شوید.</li>
+                                <li><span>{{ site_text('۱') }}</span>{{ site_text('فرم ثبت‌نام را در سه مرحله تکمیل کنید.') }}</li>
+                                <li><span>{{ site_text('۲') }}</span>{{ site_text('شماره موبایل خود را با کد پیامکی تأیید کنید.') }}</li>
+                                <li><span>{{ site_text('۳') }}</span>{{ site_text('کد پرسنلی و رمز ورود برایتان پیامک می‌شود.') }}</li>
+                                <li><span>{{ site_text('۴') }}</span>{{ site_text('پس از بررسی و تأیید مدارک توسط لوپ، وارد پنل شوید.') }}</li>
                             </ol>
                         </div>
                     </div>
@@ -907,7 +907,7 @@
                 prevBtn.hidden = step === 0;
                 nextBtn.hidden = step === TOTAL - 1;
                 submitBtn.hidden = step !== TOTAL - 1;
-                statusEl.textContent = `مرحله ${step + 1} از ${TOTAL}`;
+                statusEl.textContent = @js(site_text('مرحله {{step}} از {{total}}')).replace('{' + '{step}}', step + 1).replace('{' + '{total}}', TOTAL);
                 if (scroll) scrollToCard();
             }
 
@@ -996,7 +996,7 @@
                 submitting = true;
                 submitBtn.disabled = true;
                 submitBtn.classList.add('is-loading');
-                document.getElementById('tr-submit-text').textContent = 'در حال ثبت نام...';
+                document.getElementById('tr-submit-text').textContent = @js(site_text('در حال ثبت نام...'));
             });
 
             // پاک کردن خطای فیلد هنگام تغییر
@@ -1159,7 +1159,7 @@
             const updateExpertiseCount = () => {
                 const count = form.querySelectorAll('input[name="expertise_ids[]"]:checked').length;
                 expertiseCount.hidden = count === 0;
-                expertiseCount.textContent = `${count} مورد انتخاب شده`;
+                expertiseCount.textContent = @js(site_text('{{count}} مورد انتخاب شده')).replace('{' + '{count}}', count);
             };
             form.querySelectorAll('input[name="expertise_ids[]"]').forEach(input => input.addEventListener('change', updateExpertiseCount));
             updateExpertiseCount();

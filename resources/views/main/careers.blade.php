@@ -1,6 +1,6 @@
 @extends('layout.main.header')
-@section('meta_title', 'همکاری با لوپ | فرصت‌های شغلی')
-@section('meta_description', 'فرم درخواست همکاری با لوپ برای تکنسین میدانی، تکنسین داخلی، کارمند اداری، فروش، انبار و حسابداری. آقایان و بانوان.')
+@section('meta_title', site_text('همکاری با لوپ | فرصت‌های شغلی'))
+@section('meta_description', site_text('فرم درخواست همکاری با لوپ برای تکنسین میدانی، تکنسین داخلی، کارمند اداری، فروش، انبار و حسابداری. آقایان و بانوان.'))
 @section('content')
 @php
     use App\Support\Careers\CareerOptions as O;
@@ -16,11 +16,14 @@
 <div class="careers-page">
 
   <!-- ================= HERO ================= -->
-  <section class="cr-hero" aria-label="همکاری با لوپ">
-    <picture>
+  <section class="cr-hero" aria-label="{{ site_text('همکاری با لوپ') }}">
+    @include('main.partials.localized-hero', ['title' => 'همکاری با لوپ — آینده را با هم می‌سازیم'])
+@if (app()->getLocale() === 'fa')
+<picture>
       <source media="(max-width: 767px)" srcset="{{ asset('assets/new-style/careers/hero-mobile.jpg') }}" width="941" height="1672">
-      <img src="{{ asset('assets/new-style/careers/hero-desktop.jpg') }}" alt="همکاری با لوپ — آینده را با هم می‌سازیم" width="2094" height="751" fetchpriority="high">
+      <img src="{{ asset('assets/new-style/careers/hero-desktop.jpg') }}" alt="{{ site_text('همکاری با لوپ — آینده را با هم می‌سازیم') }}" width="2094" height="751" fetchpriority="high">
     </picture>
+@endif
   </section>
 
   <!-- ================= INTRO ================= -->
@@ -48,7 +51,7 @@
         <p>{{ site_text('در') }} <span class="en">LOOP</span>{{ site_text('، معیار اصلی همکاری، شایستگی، دانش، مهارت، مسئولیت‌پذیری و تناسب توانمندی‌های افراد با الزامات هر موقعیت شغلی است.') }}</p>
       </div>
       <div class="cr-split-media">
-        <img src="{{ asset('assets/new-style/careers/technician.jpg') }}" alt="تکنسین بانوی لوپ در حال سرویس کیس رایانه در کارگاه لوپ" width="1024" height="1536" loading="lazy">
+        <img src="{{ asset('assets/new-style/careers/technician.jpg') }}" alt="{{ site_text('تکنسین بانوی لوپ در حال سرویس کیس رایانه در کارگاه لوپ') }}" width="1024" height="1536" loading="lazy">
       </div>
     </div>
   </section>
@@ -108,7 +111,7 @@
               @if ($submitted['sms_sent'])
                 کد پیگیری به شماره موبایل شما پیامک شد.
               @else
-                لطفاً این کد را یادداشت کنید؛ با آن می‌توانید وضعیت درخواست را استعلام کنید.
+                {{ site_text('لطفاً این کد را یادداشت کنید؛ با آن می‌توانید وضعیت درخواست را استعلام کنید.') }}
               @endif
             </p>
           </div>
@@ -157,7 +160,7 @@
                 @error('city')<small class="cr-err">{{ $message }}</small>@enderror
               </label>
               <label class="cr-field">{{ site_text('منطقه محل سکونت') }}
-                <input type="text" name="district" value="{{ $old('district') }}" maxlength="100" placeholder="مثلاً منطقه ۵">
+                <input type="text" name="district" value="{{ $old('district') }}" maxlength="100" placeholder="{{ site_text('مثلاً منطقه ۵') }}">
                 @error('district')<small class="cr-err">{{ $message }}</small>@enderror
               </label>
             </div>
@@ -458,9 +461,9 @@
         </div>
         <form action="{{ route('web.careers.track') }}" method="POST" class="cr-track-form">
           @csrf
-          <input type="text" name="tracking_code" value="{{ old('tracking_code') }}" placeholder="کد پیگیری" class="ltr" required maxlength="20" aria-label="کد پیگیری" data-label="کد پیگیری">
-          <input type="tel" name="track_mobile" value="{{ old('track_mobile') }}" placeholder="شماره موبایل" class="ltr" required maxlength="11" inputmode="numeric" aria-label="شماره موبایل" data-label="شماره موبایل"
-                 pattern="[0۰٠][9۹٩][0-9۰-۹٠-٩]{9}" data-msg-pattern="شماره موبایل باید با ۰۹ شروع شده و ۱۱ رقم باشد.">
+          <input type="text" name="tracking_code" value="{{ old('tracking_code') }}" placeholder="{{ site_text('کد پیگیری') }}" class="ltr" required maxlength="20" aria-label="{{ site_text('کد پیگیری') }}" data-label="{{ site_text('کد پیگیری') }}">
+          <input type="tel" name="track_mobile" value="{{ old('track_mobile') }}" placeholder="{{ site_text('شماره موبایل') }}" class="ltr" required maxlength="11" inputmode="numeric" aria-label="{{ site_text('شماره موبایل') }}" data-label="{{ site_text('شماره موبایل') }}"
+                 pattern="[0۰٠][9۹٩][0-9۰-۹٠-٩]{9}" data-msg-pattern="{{ site_text('شماره موبایل باید با ۰۹ شروع شده و ۱۱ رقم باشد.') }}">
           <button type="submit" class="cr-btn solid">{{ site_text('استعلام') }}</button>
         </form>
         @if ($trackErrors->any())

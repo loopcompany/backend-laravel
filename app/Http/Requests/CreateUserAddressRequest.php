@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Helpers\Helper;
 use Illuminate\Foundation\Http\FormRequest;
 
 class CreateUserAddressRequest extends FormRequest
@@ -9,6 +10,19 @@ class CreateUserAddressRequest extends FormRequest
     public function authorize(): bool
     {
         return true;
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $converted = [];
+        foreach (['region', 'unit', 'number', 'floor', 'mobile', 'telephone'] as $field) {
+            if ($this->has($field) && $this->input($field) !== null) {
+                $converted[$field] = Helper::convert((string) $this->input($field));
+            }
+        }
+        if ($converted !== []) {
+            $this->merge($converted);
+        }
     }
 
     public function rules(): array
@@ -20,12 +34,12 @@ class CreateUserAddressRequest extends FormRequest
             'telephone' => 'nullable|string|max:20',
             'mobile' => 'required|string|max:20',
             'city' => 'required|string|max:255',
-            'region' => 'required|numeric|between:1,22',
+            'region' => 'required|string|max:50',
             'unit' => 'required|numeric',
             'number' => 'required|numeric',
             'floor' => 'required|numeric',
             'room' => 'nullable|string|max:100',
-            'region_id' => 'nullable',
+            'region_id' => 'nullable|integer|exists:regions,id',
             'latitude' => 'nullable|numeric|between:-90,90',
             'longitude' => 'nullable|numeric|between:-180,180',
             'address' => 'required|string|min:30|max:1000',
@@ -50,6 +64,13 @@ class CreateUserAddressRequest extends FormRequest
             'region.required' => 'منطقه الزامی است.',
             'region.max' => 'منطقه نباید بیش از 255 کاراکتر باشد.',
             'region.numeric' => 'منطقه باید به عدد انگلیسی وارد شود',
+            'region.between' => 'منطقه باید بین ۱ تا ۲۲ باشد.',
+            'unit.required' => 'شماره واحد الزامی است.',
+            'unit.numeric' => 'شماره واحد باید عدد باشد.',
+            'number.required' => 'پلاک الزامی است.',
+            'number.numeric' => 'پلاک باید عدد باشد.',
+            'floor.required' => 'طبقه الزامی است.',
+            'floor.numeric' => 'طبقه باید عدد باشد.',
             'latitude.numeric' => 'عرض جغرافیایی باید عدد باشد.',
             'latitude.between' => 'عرض جغرافیایی باید بین -90 تا 90 باشد.',
             'longitude.numeric' => 'طول جغرافیایی باید عدد باشد.',

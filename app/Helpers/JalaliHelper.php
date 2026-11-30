@@ -71,5 +71,13 @@ if (!function_exists('gregorian_to_jalali')) {
     }
 }
 if (!function_exists('site_text')) {
- function site_text(string $source):string { return app(\App\Services\LocalizationCatalog::class)->siteText($source); }
+ function site_text(string $source, array $variables = []):string { return app(\App\Services\LocalizationCatalog::class)->siteText($source, $variables); }
+}
+
+if (!function_exists('site_panel_url')) {
+ function site_panel_url(string $url):string {
+  return request()->has('lang') || request()->hasCookie('site_locale')
+   ? url()->query($url, ['lang' => app()->getLocale()])
+   : $url;
+ }
 }

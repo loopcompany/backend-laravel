@@ -2,6 +2,12 @@
  'use strict';
  let previous = {}, sequence = 0, latest = null;
  const locale = () => document.documentElement.lang || 'fa';
+ window.LoopSiteI18n = {
+  text(key) {
+   const resources = latest?.resources;
+   return resources?.[locale()]?.translation?.[key] || resources?.fa?.translation?.[key] || key;
+  },
+ };
  const skip = (node) => node.parentElement?.closest('script,style,pre,code,textarea,select,[data-no-translate]');
  function apply(payload) {
   const base=payload.resources?.fa?.translation||{}, selected=payload.resources?.[payload.locale]?.translation||{};

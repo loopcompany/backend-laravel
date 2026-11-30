@@ -1,8 +1,9 @@
 @extends('layout.main.header')
+@inject('content', 'App\Services\WebsiteContentLocalization')
 
 @section('meta')
-    <title>{{ $blog->seo_title ?? $blog->title }}</title>
-    <meta name="description" content="{{ $blog->meta_description ?? Str::limit(strip_tags($blog->short_des), 160) }}">
+    <title>{{ $content->text($blog, 'seo_title') ?: $content->text($blog, 'title') }}</title>
+    <meta name="description" content="{{ $content->text($blog, 'meta_description') ?: Str::limit(strip_tags($content->text($blog, 'short_des')), 160) }}">
 @endsection
 
 @section('content')
@@ -12,7 +13,7 @@
                 <div class="col-lg-12">
                     <div class="breatcome_title">
                         <div class="breatcome_title_inner pb-2">
-                            <h2>{{ Str::limit($blog->title, 50) }}</h2>
+                            <h2>{{ Str::limit($content->text($blog, 'title'), 50) }}</h2>
                         </div>
                         <div class="breatcome_content">
                             <ul>
@@ -20,7 +21,7 @@
                                     <i class="fa fa-angle-left"></i> 
                                     <a href="{{ route('web.blogs') }}">{{ site_text('مقالات و آموزش') }}</a>
                                     <i class="fa fa-angle-left"></i> 
-                                    <span>{{ Str::limit($blog->title, 30) }}</span>
+                                    <span>{{ Str::limit($content->text($blog, 'title'), 30) }}</span>
                                 </li>
                             </ul>
                         </div>
@@ -54,26 +55,26 @@
                                         </li>
                                     @endif
                                     <li class="list-inline-item">
-                                        <i class="fa fa-clock-o"></i> {{ ceil(str_word_count(strip_tags($blog->des)) / 200) }} دقیقه مطالعه
+                                        <i class="fa fa-clock-o"></i> {{ ceil(str_word_count(strip_tags($content->text($blog, 'des'))) / 200) }} {{ site_text('دقیقه مطالعه') }}
                                     </li>
                                 </ul>
                             </div>
-                            <h1 class="blog_title">{{ $blog->title }}</h1>
+                            <h1 class="blog_title">{{ $content->text($blog, 'title') }}</h1>
                             @if($blog->short_des)
-                                <p class="blog_excerpt">{!! $blog->short_des !!}</p>
+                                <p class="blog_excerpt">{!! $content->richText($blog, 'short_des') !!}</p>
                             @endif
                         </div>
 
                         <!-- Blog Image -->
                         @if($blog->image_path)
                             <div class="blog_image mb-4">
-                                <img src="{{ asset('storage/' . $blog->image_path) }}" alt="{{ $blog->title }}" class="img-fluid rounded">
+                                <img src="{{ asset('storage/' . $blog->image_path) }}" alt="{{ $content->text($blog, 'title') }}" class="img-fluid rounded">
                             </div>
                         @endif
 
                         <!-- Blog Content -->
                         <div class="blog_content">
-                            {!! $blog->des !!}
+                            {!! $content->richText($blog, 'des') !!}
                         </div>
 
                         <!-- Blog Media -->
@@ -148,10 +149,10 @@
                         <div class="blog_share mt-5 pt-4 border-top">
                             <h5>{{ site_text('اشتراک‌گذاری:') }}</h5>
                             <div class="share_buttons" style="margin-top: 10px">
-                                <a href="https://t.me/share/url?url={{ urlencode(request()->fullUrl()) }}&text={{ urlencode($blog->title) }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                                <a href="https://t.me/share/url?url={{ urlencode(request()->fullUrl()) }}&text={{ urlencode($content->text($blog, 'title')) }}" target="_blank" class="btn btn-outline-primary btn-sm">
                                     <i class="fa fa-telegram"></i> {{ site_text('تلگرام') }}
                                 </a>
-                                <a href="https://wa.me/?text={{ urlencode($blog->title . ' ' . request()->fullUrl()) }}" target="_blank" class="btn btn-outline-success btn-sm">
+                                <a href="https://wa.me/?text={{ urlencode($content->text($blog, 'title') . ' ' . request()->fullUrl()) }}" target="_blank" class="btn btn-outline-success btn-sm">
                                     <i class="fa fa-whatsapp"></i> {{ site_text('واتساپ') }}
                                 </a>
                                 <a href="javascript:void(0)" onclick="copyToClipboard('{{ request()->fullUrl() }}')" class="btn btn-outline-secondary btn-sm">
@@ -359,7 +360,7 @@
     <script>
         function copyToClipboard(text) {
             navigator.clipboard.writeText(text).then(function() {
-                alert('لینک کپی شد!');
+                alert(@js(site_text('لینک کپی شد!')));
             }, function(err) {
                 console.error('خطا در کپی کردن: ', err);
             });

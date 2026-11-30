@@ -133,7 +133,7 @@ class WebTechnicianAuthController extends Controller
 
     private function technicianPanelLoginUrl(): string
     {
-        return rtrim(config('app.technician_panel_url'), '/') . '/login';
+        return site_panel_url(rtrim(config('app.technician_panel_url'), '/') . '/login');
     }
 
     public function login(TechnicianLoginRequest $request)

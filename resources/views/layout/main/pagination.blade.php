@@ -1,6 +1,6 @@
 {{-- صفحه‌بندی سایت (RTL، هماهنگ با تم تیره و طلایی لوپ) --}}
 @if ($paginator->hasPages())
-    <nav class="site-pagination" role="navigation" aria-label="صفحه‌بندی">
+    <nav class="site-pagination" role="navigation" aria-label="{{ site_text('صفحه‌بندی') }}">
         <ul>
             {{-- صفحه قبلی --}}
             @if ($paginator->onFirstPage())

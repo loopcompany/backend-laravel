@@ -11,8 +11,8 @@
                         <div class="p-3 p-lg-5">
                             <!-- Title -->
                             <div class="text-center">
-                                <h2 class="fw-bold fs-3">سلام؛ به جوهر آینده خوش آمدید.</h2>
-                                <p class="mb-0 h6 fw-light">برای ثبت سفارش سیستماتیک وارد شوید</p>
+                                <h2 class="fw-bold fs-3">{{ site_text('سلام؛ به جوهر آینده خوش آمدید.') }}</h2>
+                                <p class="mb-0 h6 fw-light">{{ site_text('برای ثبت سفارش سیستماتیک وارد شوید') }}</p>
                             </div>
                             <!-- SVG Image -->
                             <img src="assets/images/element/02.svg" class="mt-5" alt="">
@@ -26,8 +26,8 @@
                             <div class="col-sm-10 col-xl-8 m-auto">
                                 <!-- Title -->
                                 <span class="mb-0 fs-1">👋</span>
-                                <h1 class="fs-4">ورود به حساب کاربری</h1>
-                                <p class="mb-4">از دیدن شما خوشحالم! لطفا با حساب کاربری خود وارد شوید.</p>
+                                <h1 class="fs-4">{{ site_text('ورود به حساب کاربری') }}</h1>
+                                <p class="mb-4">{{ site_text('از دیدن شما خوشحالم! لطفا با حساب کاربری خود وارد شوید.') }}</p>
 
                                 <!-- Form START -->
                                 <form method="POST" action="{{ route('web.login') }}">
@@ -50,7 +50,7 @@
 
                                     <!-- Phone -->
                                     <div class="mb-4">
-                                        <label for="phone" class="form-label">شماره موبایل *</label>
+                                        <label for="phone" class="form-label">{{ site_text('شماره موبایل *') }}</label>
                                         <div class="input-group input-group-lg">
                                             <span
                                                 class="input-group-text bg-light rounded-start border-0 text-secondary px-3"><i
@@ -62,7 +62,7 @@
                                     </div>
                                     <!-- Password -->
                                     <div class="mb-4">
-                                        <label for="password" class="form-label">رمز عبور *</label>
+                                        <label for="password" class="form-label">{{ site_text('رمز عبور *') }}</label>
                                         <div class="input-group input-group-lg">
                                             <span
                                                 class="input-group-text bg-light rounded-start border-0 text-secondary px-3"><i
@@ -76,18 +76,18 @@
                                             </span>
                                         </div>
                                         <div id="passwordHelpBlock" class="form-text">
-                                            رمز عبور شما باید حداقل ۶ کاراکتر باشد
+                                            {{ site_text('رمز عبور شما باید حداقل ۶ کاراکتر باشد') }}
                                         </div>
                                     </div>
                                     <!-- Check box -->
                                     <div class="mb-4 d-flex justify-content-between mb-4">
                                         <div class="form-check">
                                             <input type="checkbox" class="form-check-input" id="remember" name="remember">
-                                            <label class="form-check-label" for="remember">مرا به خاطر بسپار</label>
+                                            <label class="form-check-label" for="remember">{{ site_text('مرا به خاطر بسپار') }}</label>
                                         </div>
                                         <div class="text-primary-hover">
                                             <a href="{{ route('web.forgot-password') }}" class="text-secondary">
-                                                <u>رمز خود را فراموش کرده اید؟</u>
+                                                <u>{{ site_text('رمز خود را فراموش کرده اید؟') }}</u>
                                             </a>
                                         </div>
                                     </div>
@@ -104,7 +104,7 @@
                                     <!-- Button -->
                                     <div class="align-items-center mt-0">
                                         <div class="d-grid">
-                                            <button class="btn btn-primary mb-0" type="submit">ورود</button>
+                                            <button class="btn btn-primary mb-0" type="submit">{{ site_text('ورود') }}</button>
                                         </div>
                                     </div>
                                 </form>
@@ -114,7 +114,7 @@
 
                                 <!-- Sign up link -->
                                 <div class="mt-4 text-center">
-                                    <span>حساب کاربری ندارید؟ <a href="{{ route('web.register') }}">ثبت نام</a></span>
+                                    <span>{{ site_text('حساب کاربری ندارید؟') }} <a href="{{ route('web.register') }}">{{ site_text('ثبت نام') }}</a></span>
                                 </div>
                             </div>
                         </div> <!-- Row END -->

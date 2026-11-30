@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="{{ app()->getLocale() }}" dir="{{ request()->attributes->get('site_direction', 'rtl') }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>@yield('title', 'داشبورد تکنسین') - لوپ</title>
+    <title>{{ $__env->yieldContent('title', site_text('داشبورد تکنسین')) }} - Loop</title>
 
     <!-- Favicon -->
     <link rel="shortcut icon" href="{{ asset('assets/images/favicon.ico') }}">
@@ -18,6 +18,7 @@
     @stack('styles')
 </head>
 <body>
+@include('layout.main.standalone-language-picker')
 
 <!-- Page content START -->
 <section class="pt-5">
@@ -29,7 +30,7 @@
                 <div class="offcanvas-xl offcanvas-end" tabindex="-1" id="offcanvasSidebar">
                     <!-- Offcanvas header -->
                     <div class="offcanvas-header bg-light">
-                        <h5 class="offcanvas-title" id="offcanvasNavbarLabel">پروفایل</h5>
+                        <h5 class="offcanvas-title" id="offcanvasNavbarLabel">{{ site_text('پروفایل') }}</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#offcanvasSidebar" aria-label="Close"></button>
                     </div>
                     <!-- Offcanvas body -->
@@ -39,43 +40,43 @@
                             <div class="list-group list-group-dark list-group-borderless">
                                 <a class="list-group-item {{ request()->routeIs('web.technician.dashboard') ? 'active' : '' }}" 
                                    href="{{ route('web.technician.dashboard') }}">
-                                    <i class="bi bi-ui-checks-grid fa-fw me-2"></i>داشبورد
+                                    <i class="bi bi-ui-checks-grid fa-fw me-2"></i>{{ site_text('داشبورد') }}
                                 </a>
                                 
                                 <a class="list-group-item {{ request()->routeIs('web.technician.profile.show') ? 'active' : '' }}" 
                                    href="{{ route('web.technician.profile.show') }}">
-                                    <i class="bi bi-person fa-fw me-2"></i>مشاهده پروفایل
+                                    <i class="bi bi-person fa-fw me-2"></i>{{ site_text('مشاهده پروفایل') }}
                                 </a>
                                 
                                 <a class="list-group-item {{ request()->routeIs('web.technician.profile.personal-info') ? 'active' : '' }}" 
                                    href="{{ route('web.technician.profile.personal-info') }}">
-                                    <i class="bi bi-pencil-square fa-fw me-2"></i>ویرایش اطلاعات شخصی
+                                    <i class="bi bi-pencil-square fa-fw me-2"></i>{{ site_text('ویرایش اطلاعات شخصی') }}
                                 </a>
                                 
                                 <a class="list-group-item {{ request()->routeIs('web.technician.profile.vehicle-info') ? 'active' : '' }}" 
                                    href="{{ route('web.technician.profile.vehicle-info') }}">
-                                    <i class="bi bi-car-front fa-fw me-2"></i>اطلاعات وسیله نقلیه
+                                    <i class="bi bi-car-front fa-fw me-2"></i>{{ site_text('اطلاعات وسیله نقلیه') }}
                                 </a>
                                 
                                 <a class="list-group-item {{ request()->routeIs('web.technician.profile.bank-info') ? 'active' : '' }}" 
                                    href="{{ route('web.technician.profile.bank-info') }}">
-                                    <i class="bi bi-wallet2 fa-fw me-2"></i>اطلاعات بانکی
+                                    <i class="bi bi-wallet2 fa-fw me-2"></i>{{ site_text('اطلاعات بانکی') }}
                                 </a>
                                 
                                 <a class="list-group-item {{ request()->routeIs('web.technician.profile.password') ? 'active' : '' }}" 
                                    href="{{ route('web.technician.profile.password') }}">
-                                    <i class="bi bi-shield-lock fa-fw me-2"></i>تغییر رمز عبور
+                                    <i class="bi bi-shield-lock fa-fw me-2"></i>{{ site_text('تغییر رمز عبور') }}
                                 </a>
                                 
                                 <a class="list-group-item {{ request()->routeIs('web.technician.orders') ? 'active' : '' }}" 
                                    href="{{ route('web.technician.orders') }}">
-                                    <i class="bi bi-folder-check fa-fw me-2"></i>لیست سفارشات
+                                    <i class="bi bi-folder-check fa-fw me-2"></i>{{ site_text('لیست سفارشات') }}
                                 </a>
                                 
                                 <form method="POST" action="{{ route('web.technician.logout') }}" class="d-inline">
                                     @csrf
                                     <button type="submit" class="list-group-item text-danger bg-danger-soft-hover border-0 text-start w-100">
-                                        <i class="fas fa-sign-out-alt fa-fw me-2"></i>خروج
+                                        <i class="fas fa-sign-out-alt fa-fw me-2"></i>{{ site_text('خروج') }}
                                     </button>
                                 </form>
                             </div>
@@ -91,7 +92,7 @@
                 <!-- Advanced filter responsive toggler START -->
                 <div class="d-xl-none mb-3">
                     <button class="btn btn-primary w-100" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSidebar" aria-controls="offcanvasSidebar">
-                        <i class="fas fa-sliders-h me-2"></i>منوی کاربری
+                        <i class="fas fa-sliders-h me-2"></i>{{ site_text('منوی کاربری') }}
                     </button>
                 </div>
                 <!-- Advanced filter responsive toggler END -->

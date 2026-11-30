@@ -1,6 +1,9 @@
 @extends('layout.main.header')
+@inject('content', 'App\Services\WebsiteContentLocalization')
 @section('content')
-    <picture class="terms-hero">
+    @include('main.partials.localized-hero', ['title' => 'قوانین و مقررات لوپ'])
+@if (app()->getLocale() === 'fa')
+<picture class="terms-hero">
         <source
             media="(max-width: 767px)"
             srcset="{{ asset('assets/new-style/mobile/rule.png') }}"
@@ -9,12 +12,13 @@
         >
         <img
             src="{{ asset('assets/new-style/rule.png') }}"
-            alt="قوانین و مقررات لوپ"
+            alt="{{ site_text('قوانین و مقررات لوپ') }}"
             width="1983"
             height="793"
             fetchpriority="high"
         >
     </picture>
+@endif
 
     <div class="terms_area pt-90 pb-90">
         <div class="container">
@@ -25,8 +29,7 @@
                             <h1>{{ site_text('قوانین و شرایط استفاده از خدمات لوپ') }}</h1>
                         </div>
                         <div class="section_title_text pt-3">
-                            <p>{{ site_text('لطفاً قوانین و مقررات زیر را به دقت مطالعه کنید. با استفاده از خدمات لوپ، شما این قوانین را
-                                می‌پذیرید.') }}</p>
+                            <p>{{ site_text('لطفاً قوانین و مقررات زیر را به دقت مطالعه کنید. با استفاده از خدمات لوپ، شما این قوانین را می‌پذیرید.') }}</p>
                             <a class="btn btn-outline-primary" href="{{ asset('assets/guid/loop-service-terms.pdf') }}"
                                target="_blank" rel="noopener">{{ site_text('فایل شرایط و ضوابط استفاده از خدمات (PDF)') }}</a>
                         </div>
@@ -48,12 +51,12 @@
                                             <span class="badge badge-primary">{{ $index + 1 }}</span>
                                         </div>
                                         <div class="terms_title">
-                                            <h3>{{ $term->title }}</h3>
+                                            <h3>{{ $content->text($term, 'title') }}</h3>
                                         </div>
                                     </div>
                                     <div class="terms_description">
                                         <div class="text-justify">
-                                            {!! nl2br(e($term->description)) !!}
+                                            {!! nl2br(e($content->text($term, 'description'))) !!}
                                         </div>
                                     </div>
                                 </div>
@@ -73,8 +76,7 @@
                                             {{ site_text('پذیرش قوانین و مقررات') }}
                                         </h4>
                                         <p class="mb-3">
-                                            {{ site_text('با ثبت نام و استفاده از خدمات لوپ، شما تمامی قوانین و مقررات فوق را می‌پذیرید و
-                                            متعهد به رعایت آن‌ها هستید.') }}
+                                            {{ site_text('با ثبت نام و استفاده از خدمات لوپ، شما تمامی قوانین و مقررات فوق را می‌پذیرید و متعهد به رعایت آن‌ها هستید.') }}
                                         </p>
                                         <div class="agreement_actions">
                                             <a href="{{ route('web.contact') }}" class="btn btn-outline-primary mr-3">
@@ -106,7 +108,7 @@
                         <div class="last_updated_section text-center">
                             <small class="text-muted">
                                 <i class="fa fa-clock-o"></i>
-                                آخرین به‌روزرسانی:
+                                {{ site_text('آخرین به‌روزرسانی:') }}
                                 {{ $terms->max('updated_at') ?  Morilog\Jalali\Jalalian::fromDateTime($terms->max('updated_at'))->format('Y/m/d') : 'نامشخص' }}
                             </small>
                         </div>

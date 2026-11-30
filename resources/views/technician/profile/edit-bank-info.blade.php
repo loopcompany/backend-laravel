@@ -1,13 +1,13 @@
 @extends('technician.layouts.dashboard')
 
-@section('title', 'ویرایش اطلاعات بانکی')
+@section('title', site_text('ویرایش اطلاعات بانکی'))
 
 @section('content')
 <div class="container-fluid">
     <div class="row">
         <div class="col-lg-12">
             <div class="breadcrumb-main">
-                <h4 class="text-capitalize breadcrumb-title">ویرایش اطلاعات بانکی</h4>
+                <h4 class="text-capitalize breadcrumb-title">{{ site_text('ویرایش اطلاعات بانکی') }}</h4>
             </div>
         </div>
     </div>
@@ -16,7 +16,7 @@
         <div class="col-lg-12">
             <div class="card card-Vertical card-default card-md mb-4">
                 <div class="card-header">
-                    <h6>اطلاعات بانکی</h6>
+                    <h6>{{ site_text('اطلاعات بانکی') }}</h6>
                 </div>
                 <div class="card-body py-md-30">
                     <form action="{{ route('web.technician.profile.update-bank-info') }}" method="POST">
@@ -25,9 +25,9 @@
                         <div class="row">
                             <div class="col-md-6 mb-25">
                                 <div class="form-group">
-                                    <label for="bank_name" class="color-dark fs-14 fw-500 align-center mb-10">نام بانک <span class="text-danger">*</span></label>
+                                    <label for="bank_name" class="color-dark fs-14 fw-500 align-center mb-10">{{ site_text('نام بانک') }} <span class="text-danger">*</span></label>
                                     <select class="form-control ih-medium ip-gray radius-xs b-light px-15 @error('bank_name') is-invalid @enderror" id="bank_name" name="bank_name">
-                                        <option value="">انتخاب کنید</option>
+                                        <option value="">{{ site_text('انتخاب کنید') }}</option>
                                         <option value="ملی" {{ old('bank_name', $technician->bank_name) == 'ملی' ? 'selected' : '' }}>ملی</option>
                                         <option value="ملت" {{ old('bank_name', $technician->bank_name) == 'ملت' ? 'selected' : '' }}>ملت</option>
                                         <option value="صادرات" {{ old('bank_name', $technician->bank_name) == 'صادرات' ? 'selected' : '' }}>صادرات</option>
@@ -60,8 +60,8 @@
                             
                             <div class="col-md-6 mb-25">
                                 <div class="form-group">
-                                    <label for="account_number" class="color-dark fs-14 fw-500 align-center mb-10">شماره حساب <span class="text-danger">*</span></label>
-                                    <input type="text" class="form-control ih-medium ip-gray radius-xs b-light px-15 @error('account_number') is-invalid @enderror" id="account_number" name="account_number" value="{{ old('account_number', $technician->account_number) }}" placeholder="شماره حساب خود را وارد کنید">
+                                    <label for="account_number" class="color-dark fs-14 fw-500 align-center mb-10">{{ site_text('شماره حساب') }} <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control ih-medium ip-gray radius-xs b-light px-15 @error('account_number') is-invalid @enderror" id="account_number" name="account_number" value="{{ old('account_number', $technician->account_number) }}" placeholder="{{ site_text('شماره حساب خود را وارد کنید') }}">
                                     @error('account_number')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
@@ -70,21 +70,21 @@
                             
                             <div class="col-md-6 mb-25">
                                 <div class="form-group">
-                                    <label for="sheba_number" class="color-dark fs-14 fw-500 align-center mb-10">شماره شبا <span class="text-danger">*</span></label>
+                                    <label for="sheba_number" class="color-dark fs-14 fw-500 align-center mb-10">{{ site_text('شماره شبا') }} <span class="text-danger">*</span></label>
                                     <div class="input-group">
                                         <span class="input-group-text">IR</span>
-                                        <input type="text" class="form-control ih-medium ip-gray radius-xs b-light px-15 @error('sheba_number') is-invalid @enderror" id="sheba_number" name="sheba_number" value="{{ old('sheba_number', $technician->sheba_number) }}" placeholder="24 رقم شماره شبا را وارد کنید" maxlength="24">
+                                        <input type="text" class="form-control ih-medium ip-gray radius-xs b-light px-15 @error('sheba_number') is-invalid @enderror" id="sheba_number" name="sheba_number" value="{{ old('sheba_number', $technician->sheba_number) }}" placeholder="{{ site_text('24 رقم شماره شبا را وارد کنید') }}" maxlength="24">
                                     </div>
                                     @error('sheba_number')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
-                                    <small class="form-text text-muted">شماره شبا باید 24 رقم باشد (بدون IR)</small>
+                                    <small class="form-text text-muted">{{ site_text('شماره شبا باید 24 رقم باشد (بدون IR)') }}</small>
                                 </div>
                             </div>
                             
                             <div class="col-md-12">
-                                <button type="submit" class="btn btn-primary btn-default btn-squared">ذخیره تغییرات</button>
-                                <a href="{{ route('web.technician.profile') }}" class="btn btn-light btn-default btn-squared">انصراف</a>
+                                <button type="submit" class="btn btn-primary btn-default btn-squared">{{ site_text('ذخیره تغییرات') }}</button>
+                                <a href="{{ route('web.technician.profile') }}" class="btn btn-light btn-default btn-squared">{{ site_text('انصراف') }}</a>
                             </div>
                         </div>
                     </form>

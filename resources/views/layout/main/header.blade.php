@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="platform-verification" content="pljfodpclt" />
     <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>@yield('meta_title', site_text('لوپ | پلتفرم خدمات تعمیرات لپ تاپ و کامپیوتر'))</title>
-    <meta name="description" content="@yield('meta_description', site_text('لوپ ارائه‌دهنده خدمات تخصصی تعمیرات لپ‌تاپ، کامپیوتر با تیمی مجرب و قیمت‌های مناسب'))">
+    <title>{{ $__env->yieldContent('meta_title', site_text('لوپ | پلتفرم خدمات تعمیرات لپ تاپ و کامپیوتر')) }}</title>
+    <meta name="description" content="{{ $__env->yieldContent('meta_description', site_text('لوپ ارائه‌دهنده خدمات تخصصی تعمیرات لپ‌تاپ، کامپیوتر با تیمی مجرب و قیمت‌های مناسب')) }}">
     @yield('meta')
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- Favicon -->
@@ -50,7 +50,7 @@
     <script src="{{ asset('assets/js/bootstrap.min.js') }}"></script> --}}
     <link rel="stylesheet" href="{{ asset('assets/jalali/jalalidatepicker.min.css') }}">
 
-<link rel="stylesheet" href="{{ asset('assets/css/loop-localization.css') }}?v=20261123">
+<link rel="stylesheet" href="{{ asset('assets/css/loop-localization.css') }}?v=20261126">
 </head>
 
 <body dir="{{ request()->attributes->get('site_direction', 'rtl') }}">
@@ -267,7 +267,7 @@
     <script src="{{ asset('assets/jalali/jalalidatepicker.min.js') }}"></script>
 
     <!-- پیغام‌های اعتبارسنجی فرم به فارسی -->
-    <script type="text/javascript" src="{{ asset('assets/js/fa-validation.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('assets/js/fa-validation.js') }}?v=20261126"></script>
     @yield('script')
 </body>
 

@@ -1,7 +1,10 @@
 @extends('layout.main.header')
-@section('meta_title', 'مقالات و آموزش')
+@inject('content', 'App\Services\WebsiteContentLocalization')
+@section('meta_title', site_text('مقالات و آموزش'))
 @section('content')
-    <picture class="blogs-hero">
+    @include('main.partials.localized-hero', ['title' => 'مقالات و آموزش'])
+@if (app()->getLocale() === 'fa')
+<picture class="blogs-hero">
         <source
             media="(max-width: 767px)"
             srcset="{{ asset('assets/new-style/mobile/blog.png') }}"
@@ -10,12 +13,13 @@
         >
         <img
             src="{{ asset('assets/new-style/blog-hero.jpg') }}"
-            alt="مقالات و آموزش لوپ"
+            alt="{{ site_text('مقالات و آموزش لوپ') }}"
             width="1536"
             height="1024"
             fetchpriority="high"
         >
     </picture>
+@endif
     <!-- ============================================================== -->
     <!-- End Techno Breatcome Area -->
     <!-- ============================================================== -->
@@ -48,7 +52,7 @@
                             <div class="single_blog mb-4">
                                 <div class="single_blog_thumb">
                                     @if($blog->image_path)
-                                        <img src="{{ asset('storage/' . $blog->image_path) }}" alt="{{ $blog->title }}" class="img-fluid">
+                                        <img src="{{ asset('storage/' . $blog->image_path) }}" alt="{{ $content->text($blog, 'title') }}" class="img-fluid">
                                     @else
                                         <div class="no_image_placeholder">
                                             <i class="fa fa-image"></i>
@@ -71,11 +75,11 @@
                                         </ul>
                                     </div>
                                     <div class="single_blog_title">
-                                        <h3><a href="{{ route('blog.detail', ['id' => $blog->id, 'slug' => $blog->slug]) }}">{{ $blog->title }}</a></h3>
+                                        <h3><a href="{{ route('blog.detail', ['id' => $blog->id, 'slug' => $blog->slug]) }}">{{ $content->text($blog, 'title') }}</a></h3>
                                     </div>
                                     @if($blog->short_des)
                                         <div class="single_blog_text">
-                                            <p>{!! Str::limit($blog->short_des, 150) !!}</p>
+                                            <p>{{ Str::limit(strip_tags($content->text($blog, 'short_des')), 150) }}</p>
                                         </div>
                                     @endif
                                     <div class="single_blog_button">

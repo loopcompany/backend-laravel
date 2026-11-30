@@ -1,6 +1,9 @@
 @extends('layout.main.header')
+@inject('content', 'App\Services\WebsiteContentLocalization')
 @section('content')
-    <picture class="privacy-hero">
+    @include('main.partials.localized-hero', ['title' => 'حریم خصوصی'])
+@if (app()->getLocale() === 'fa')
+<picture class="privacy-hero">
         <source
             media="(max-width: 767px)"
             srcset="{{ asset('assets/new-style/mobile/privacy-hero.jpg') }}"
@@ -9,12 +12,13 @@
         >
         <img
             src="{{ asset('assets/new-style/privacy-hero.jpg') }}"
-            alt="سیاست حریم خصوصی لوپ"
+            alt="{{ site_text('سیاست حریم خصوصی لوپ') }}"
             width="1535"
             height="1024"
             fetchpriority="high"
         >
     </picture>
+@endif
     <div class="privacy_area pt-90 pb-90">
         <div class="container">
             <div class="row">
@@ -40,11 +44,11 @@
                             @foreach($privacies as $privacy)
                                 <div class="privacy_item mb-5">
                                     <div class="privacy_title mb-3">
-                                        <h3>{{ $privacy->title }}</h3>
+                                        <h3>{{ $content->text($privacy, 'title') }}</h3>
                                     </div>
                                     <div class="privacy_description">
                                         <div class="text-justify">
-                                            {!! nl2br(e($privacy->description)) !!}
+                                            {!! nl2br(e($content->text($privacy, 'description'))) !!}
                                         </div>
                                     </div>
                                 </div>

@@ -1,0 +1,1297 @@
+{
+  "ورود": [
+    "Sign in",
+    "登录",
+    "Log masuk",
+    "Se connecter",
+    "تسجيل الدخول"
+  ],
+  "خروج": [
+    "Sign out",
+    "退出登录",
+    "Log keluar",
+    "Se déconnecter",
+    "تسجيل الخروج"
+  ],
+  "ثبت نام": [
+    "Sign up",
+    "注册",
+    "Daftar",
+    "S’inscrire",
+    "إنشاء حساب"
+  ],
+  "ثبت‌نام": [
+    "Sign up",
+    "注册",
+    "Daftar",
+    "S’inscrire",
+    "إنشاء حساب"
+  ],
+  "ورود به حساب کاربری": [
+    "Sign in to your account",
+    "登录您的账户",
+    "Log masuk ke akaun anda",
+    "Connexion à votre compte",
+    "تسجيل الدخول إلى حسابك"
+  ],
+  "ثبت نام در سیستم": [
+    "Create an account",
+    "创建账户",
+    "Cipta akaun",
+    "Créer un compte",
+    "إنشاء حساب"
+  ],
+  "ورود تکنسین": [
+    "Technician sign-in",
+    "技术员登录",
+    "Log masuk juruteknik",
+    "Connexion des techniciens",
+    "دخول الفنيين"
+  ],
+  "ثبت‌نام تکنسین": [
+    "Technician registration",
+    "技术员注册",
+    "Pendaftaran juruteknik",
+    "Inscription des techniciens",
+    "تسجيل الفنيين"
+  ],
+  "شماره موبایل": [
+    "Mobile number",
+    "手机号码",
+    "Nombor telefon bimbit",
+    "Numéro de mobile",
+    "رقم الهاتف المحمول"
+  ],
+  "شماره موبایل *": [
+    "Mobile number *",
+    "手机号码 *",
+    "Nombor telefon bimbit *",
+    "Numéro de mobile *",
+    "رقم الهاتف المحمول *"
+  ],
+  "شماره تلفن": [
+    "Phone number",
+    "电话号码",
+    "Nombor telefon",
+    "Numéro de téléphone",
+    "رقم الهاتف"
+  ],
+  "شماره موبایل خود را وارد کنید": [
+    "Enter your mobile number",
+    "请输入手机号码",
+    "Masukkan nombor telefon bimbit anda",
+    "Saisissez votre numéro de mobile",
+    "أدخل رقم هاتفك المحمول"
+  ],
+  "نام": [
+    "Name",
+    "姓名",
+    "Nama",
+    "Nom",
+    "الاسم"
+  ],
+  "نام خانوادگی": [
+    "Last name",
+    "姓",
+    "Nama keluarga",
+    "Nom de famille",
+    "اسم العائلة"
+  ],
+  "نام و نام خانوادگی": [
+    "Full name",
+    "姓名",
+    "Nama penuh",
+    "Nom complet",
+    "الاسم الكامل"
+  ],
+  "ایمیل": [
+    "Email",
+    "电子邮件",
+    "E-mel",
+    "Adresse e-mail",
+    "البريد الإلكتروني"
+  ],
+  "آدرس ایمیل": [
+    "Email address",
+    "电子邮件地址",
+    "Alamat e-mel",
+    "Adresse e-mail",
+    "عنوان البريد الإلكتروني"
+  ],
+  "رمز عبور": [
+    "Password",
+    "密码",
+    "Kata laluan",
+    "Mot de passe",
+    "كلمة المرور"
+  ],
+  "رمز عبور *": [
+    "Password *",
+    "密码 *",
+    "Kata laluan *",
+    "Mot de passe *",
+    "كلمة المرور *"
+  ],
+  "تکرار رمز عبور": [
+    "Confirm password",
+    "确认密码",
+    "Sahkan kata laluan",
+    "Confirmer le mot de passe",
+    "تأكيد كلمة المرور"
+  ],
+  "رمز عبور را فراموش کرده‌اید؟": [
+    "Forgot your password?",
+    "忘记密码？",
+    "Terlupa kata laluan?",
+    "Mot de passe oublié ?",
+    "هل نسيت كلمة المرور؟"
+  ],
+  "فراموشی رمز عبور": [
+    "Forgot password",
+    "忘记密码",
+    "Lupa kata laluan",
+    "Mot de passe oublié",
+    "نسيت كلمة المرور"
+  ],
+  "بازیابی رمز عبور": [
+    "Reset password",
+    "重置密码",
+    "Tetapkan semula kata laluan",
+    "Réinitialiser le mot de passe",
+    "إعادة تعيين كلمة المرور"
+  ],
+  "تنظیم رمز عبور جدید": [
+    "Set a new password",
+    "设置新密码",
+    "Tetapkan kata laluan baharu",
+    "Définir un nouveau mot de passe",
+    "تعيين كلمة مرور جديدة"
+  ],
+  "رمز عبور جدید": [
+    "New password",
+    "新密码",
+    "Kata laluan baharu",
+    "Nouveau mot de passe",
+    "كلمة مرور جديدة"
+  ],
+  "کد تایید": [
+    "Verification code",
+    "验证码",
+    "Kod pengesahan",
+    "Code de vérification",
+    "رمز التحقق"
+  ],
+  "کد تأیید": [
+    "Verification code",
+    "验证码",
+    "Kod pengesahan",
+    "Code de vérification",
+    "رمز التحقق"
+  ],
+  "ارسال کد تایید": [
+    "Send verification code",
+    "发送验证码",
+    "Hantar kod pengesahan",
+    "Envoyer le code de vérification",
+    "إرسال رمز التحقق"
+  ],
+  "ارسال مجدد": [
+    "Resend",
+    "重新发送",
+    "Hantar semula",
+    "Renvoyer",
+    "إعادة الإرسال"
+  ],
+  "تایید شماره موبایل": [
+    "Verify your mobile number",
+    "验证手机号码",
+    "Sahkan nombor telefon bimbit anda",
+    "Vérifier votre numéro de mobile",
+    "التحقق من رقم هاتفك المحمول"
+  ],
+  "تأیید شماره موبایل": [
+    "Verify your mobile number",
+    "验证手机号码",
+    "Sahkan nombor telefon bimbit anda",
+    "Vérifier votre numéro de mobile",
+    "التحقق من رقم هاتفك المحمول"
+  ],
+  "تأیید شماره تلفن": [
+    "Verify your phone number",
+    "验证电话号码",
+    "Sahkan nombor telefon anda",
+    "Vérifier votre numéro de téléphone",
+    "التحقق من رقم هاتفك"
+  ],
+  "تایید کد بازیابی": [
+    "Verify recovery code",
+    "验证恢复代码",
+    "Sahkan kod pemulihan",
+    "Vérifier le code de récupération",
+    "التحقق من رمز الاسترداد"
+  ],
+  "تأیید کد بازیابی": [
+    "Verify recovery code",
+    "验证恢复代码",
+    "Sahkan kod pemulihan",
+    "Vérifier le code de récupération",
+    "التحقق من رمز الاسترداد"
+  ],
+  "کد معرف": [
+    "Referral code",
+    "推荐码",
+    "Kod rujukan",
+    "Code de parrainage",
+    "رمز الإحالة"
+  ],
+  "کد معرف (اختیاری)": [
+    "Referral code (optional)",
+    "推荐码（选填）",
+    "Kod rujukan (pilihan)",
+    "Code de parrainage (facultatif)",
+    "رمز الإحالة (اختياري)"
+  ],
+  "کد ملی": [
+    "National ID number",
+    "国民身份证号码",
+    "Nombor kad pengenalan",
+    "Numéro d’identité national",
+    "رقم الهوية الوطنية"
+  ],
+  "کد پرسنلی": [
+    "Personnel number",
+    "员工编号",
+    "Nombor kakitangan",
+    "Matricule",
+    "الرقم الوظيفي"
+  ],
+  "حساب کاربری": [
+    "Account",
+    "账户",
+    "Akaun",
+    "Compte",
+    "الحساب"
+  ],
+  "تنظیمات": [
+    "Settings",
+    "设置",
+    "Tetapan",
+    "Paramètres",
+    "الإعدادات"
+  ],
+  "داشبورد": [
+    "Dashboard",
+    "控制台",
+    "Papan pemuka",
+    "Tableau de bord",
+    "لوحة التحكم"
+  ],
+  "صفحه اصلی": [
+    "Home",
+    "首页",
+    "Laman utama",
+    "Accueil",
+    "الرئيسية"
+  ],
+  "بازگشت": [
+    "Back",
+    "返回",
+    "Kembali",
+    "Retour",
+    "رجوع"
+  ],
+  "بروزرسانی": [
+    "Refresh",
+    "刷新",
+    "Muat semula",
+    "Actualiser",
+    "تحديث"
+  ],
+  "به‌روزرسانی": [
+    "Refresh",
+    "刷新",
+    "Muat semula",
+    "Actualiser",
+    "تحديث"
+  ],
+  "ادامه": [
+    "Continue",
+    "继续",
+    "Teruskan",
+    "Continuer",
+    "متابعة"
+  ],
+  "مرحله بعد": [
+    "Next step",
+    "下一步",
+    "Langkah seterusnya",
+    "Étape suivante",
+    "الخطوة التالية"
+  ],
+  "مرحله قبل": [
+    "Previous step",
+    "上一步",
+    "Langkah sebelumnya",
+    "Étape précédente",
+    "الخطوة السابقة"
+  ],
+  "تأیید": [
+    "Confirm",
+    "确认",
+    "Sahkan",
+    "Confirmer",
+    "تأكيد"
+  ],
+  "تایید": [
+    "Confirm",
+    "确认",
+    "Sahkan",
+    "Confirmer",
+    "تأكيد"
+  ],
+  "انصراف": [
+    "Cancel",
+    "取消",
+    "Batal",
+    "Annuler",
+    "إلغاء"
+  ],
+  "لغو": [
+    "Cancel",
+    "取消",
+    "Batal",
+    "Annuler",
+    "إلغاء"
+  ],
+  "بستن": [
+    "Close",
+    "关闭",
+    "Tutup",
+    "Fermer",
+    "إغلاق"
+  ],
+  "ذخیره": [
+    "Save",
+    "保存",
+    "Simpan",
+    "Enregistrer",
+    "حفظ"
+  ],
+  "حذف": [
+    "Delete",
+    "删除",
+    "Padam",
+    "Supprimer",
+    "حذف"
+  ],
+  "ویرایش": [
+    "Edit",
+    "编辑",
+    "Sunting",
+    "Modifier",
+    "تعديل"
+  ],
+  "ثبت": [
+    "Submit",
+    "提交",
+    "Hantar",
+    "Envoyer",
+    "إرسال"
+  ],
+  "خطا": [
+    "Error",
+    "错误",
+    "Ralat",
+    "Erreur",
+    "خطأ"
+  ],
+  "موفق": [
+    "Success",
+    "成功",
+    "Berjaya",
+    "Réussi",
+    "تم بنجاح"
+  ],
+  "بارگذاری": [
+    "Loading",
+    "正在加载",
+    "Sedang dimuatkan",
+    "Chargement",
+    "جارٍ التحميل"
+  ],
+  "در حال بارگذاری...": [
+    "Loading…",
+    "正在加载…",
+    "Sedang dimuatkan…",
+    "Chargement…",
+    "جارٍ التحميل…"
+  ],
+  "تلاش مجدد": [
+    "Try again",
+    "重试",
+    "Cuba lagi",
+    "Réessayer",
+    "حاول مرة أخرى"
+  ],
+  "انتخاب": [
+    "Select",
+    "选择",
+    "Pilih",
+    "Sélectionner",
+    "اختر"
+  ],
+  "انتخاب کنید": [
+    "Select an option",
+    "请选择",
+    "Pilih satu pilihan",
+    "Sélectionnez une option",
+    "اختر خيارًا"
+  ],
+  "تغییر زبان": [
+    "Change language",
+    "切换语言",
+    "Tukar bahasa",
+    "Changer de langue",
+    "تغيير اللغة"
+  ],
+  "انتخاب زبان": [
+    "Select language",
+    "选择语言",
+    "Pilih bahasa",
+    "Choisir une langue",
+    "اختيار اللغة"
+  ],
+  "انتخاب زبان / Language": [
+    "Select language",
+    "选择语言",
+    "Pilih bahasa",
+    "Choisir une langue",
+    "اختيار اللغة"
+  ],
+  "منو": [
+    "Menu",
+    "菜单",
+    "Menu",
+    "Menu",
+    "القائمة"
+  ],
+  "پشتیبانی": [
+    "Support",
+    "支持",
+    "Sokongan",
+    "Assistance",
+    "الدعم"
+  ],
+  "تماس": [
+    "Call",
+    "拨打电话",
+    "Panggil",
+    "Appeler",
+    "اتصال"
+  ],
+  "جستجو": [
+    "Search",
+    "搜索",
+    "Cari",
+    "Rechercher",
+    "بحث"
+  ],
+  "جستجو در سوالات متداول...": [
+    "Search frequently asked questions…",
+    "搜索常见问题…",
+    "Cari soalan lazim…",
+    "Rechercher dans la FAQ…",
+    "ابحث في الأسئلة الشائعة…"
+  ],
+  "پاک کردن جستجو": [
+    "Clear search",
+    "清除搜索",
+    "Kosongkan carian",
+    "Effacer la recherche",
+    "مسح البحث"
+  ],
+  "نتایج جستجو برای:": [
+    "Search results for:",
+    "搜索结果：",
+    "Hasil carian untuk:",
+    "Résultats de recherche pour :",
+    "نتائج البحث عن:"
+  ],
+  "نتیجه یافت شد": [
+    "results found",
+    "条结果",
+    "hasil ditemui",
+    "résultats trouvés",
+    "نتائج"
+  ],
+  "هیچ سوال متداولی موجود نیست.": [
+    "There are no frequently asked questions.",
+    "暂无常见问题。",
+    "Tiada soalan lazim.",
+    "Aucune question fréquente disponible.",
+    "لا توجد أسئلة شائعة."
+  ],
+  "شرایط و ضوابط": [
+    "Terms and conditions",
+    "条款与条件",
+    "Terma dan syarat",
+    "Conditions générales",
+    "الشروط والأحكام"
+  ],
+  "حریم خصوصی": [
+    "Privacy policy",
+    "隐私政策",
+    "Dasar privasi",
+    "Politique de confidentialité",
+    "سياسة الخصوصية"
+  ],
+  "درباره لوپ": [
+    "About Loop",
+    "关于 Loop",
+    "Tentang Loop",
+    "À propos de Loop",
+    "نبذة عن Loop"
+  ],
+  "مقالات و آموزش": [
+    "Articles and tutorials",
+    "文章与教程",
+    "Artikel dan tutorial",
+    "Articles et tutoriels",
+    "المقالات والدروس"
+  ],
+  "سوالات متداول لوپ": [
+    "Loop FAQ",
+    "Loop 常见问题",
+    "Soalan lazim Loop",
+    "FAQ de Loop",
+    "الأسئلة الشائعة حول Loop"
+  ],
+  "همکاری با لوپ | فرصت‌های شغلی": [
+    "Careers at Loop",
+    "Loop 职业机会",
+    "Kerjaya di Loop",
+    "Carrières chez Loop",
+    "الوظائف في Loop"
+  ],
+  "همکاری با لوپ — آینده را با هم می‌سازیم": [
+    "Careers at Loop — Build the future with us",
+    "加入 Loop，携手共创未来",
+    "Kerjaya di Loop — Bina masa depan bersama kami",
+    "Carrières chez Loop — Construisons l’avenir ensemble",
+    "انضم إلى Loop لنبني المستقبل معًا"
+  ],
+  "LOOP — هر راهی، به ارتباط ختم می‌شود": [
+    "Loop — Every path leads to a connection",
+    "Loop — 每条路都通向新的联系",
+    "Loop — Setiap laluan membawa kepada hubungan",
+    "Loop — Tous les chemins mènent à une rencontre",
+    "Loop — كل طريق يقود إلى تواصل"
+  ],
+  "درخواست حذف حساب": [
+    "Account deletion request",
+    "账户删除申请",
+    "Permohonan pemadaman akaun",
+    "Demande de suppression de compte",
+    "طلب حذف الحساب"
+  ],
+  "ثبت درخواست حذف حساب": [
+    "Submit an account deletion request",
+    "提交账户删除申请",
+    "Hantar permohonan pemadaman akaun",
+    "Envoyer une demande de suppression de compte",
+    "تقديم طلب حذف الحساب"
+  ],
+  "هشدار:": [
+    "Warning:",
+    "警告：",
+    "Amaran:",
+    "Avertissement :",
+    "تحذير:"
+  ],
+  "حذف حساب برگشت‌پذیر نیست. بعد از حذف حساب، همهٔ داده‌های شما برای همیشه پاک می‌شوند.": [
+    "Account deletion is irreversible. Once your account is deleted, all your data is permanently removed.",
+    "删除账户后无法恢复。账户删除后，您的所有数据将被永久清除。",
+    "Pemadaman akaun tidak boleh dibatalkan. Selepas akaun dipadam, semua data anda akan dipadam secara kekal.",
+    "La suppression du compte est irréversible. Toutes vos données seront définitivement supprimées.",
+    "حذف الحساب إجراء لا رجعة فيه. بعد الحذف ستُمحى جميع بياناتك نهائيًا."
+  ],
+  "برای درخواست حذف حساب، فرم زیر را تکمیل کنید. پس از بررسی، ظرف ۳ تا ۵ روز کاری با شما تماس می‌گیریم.": [
+    "Complete the form below to request account deletion. After reviewing your request, we’ll contact you within 3–5 business days.",
+    "请填写下方表单申请删除账户。审核后，我们将在 3 至 5 个工作日内与您联系。",
+    "Lengkapkan borang di bawah untuk meminta pemadaman akaun. Selepas semakan, kami akan menghubungi anda dalam 3 hingga 5 hari bekerja.",
+    "Remplissez le formulaire ci-dessous pour demander la suppression de votre compte. Après examen, nous vous contacterons sous 3 à 5 jours ouvrés.",
+    "املأ النموذج أدناه لطلب حذف الحساب. بعد مراجعته سنتواصل معك خلال 3 إلى 5 أيام عمل."
+  ],
+  "دلیل حذف حساب": [
+    "Reason for deleting your account",
+    "账户删除原因",
+    "Sebab pemadaman akaun",
+    "Motif de la suppression du compte",
+    "سبب حذف الحساب"
+  ],
+  "دلیل حذف حساب را کوتاه بنویسید": [
+    "Briefly explain why you’re deleting your account",
+    "请简述删除账户的原因",
+    "Nyatakan secara ringkas sebab anda memadam akaun",
+    "Indiquez brièvement le motif de la suppression",
+    "اذكر بإيجاز سبب حذف الحساب"
+  ],
+  "توضیحات تکمیلی": [
+    "Additional details",
+    "补充说明",
+    "Maklumat tambahan",
+    "Informations complémentaires",
+    "تفاصيل إضافية"
+  ],
+  "درباره دلیل حذف حساب بیشتر توضیح دهید": [
+    "Provide more details about why you’re deleting your account",
+    "请详细说明删除账户的原因",
+    "Berikan butiran lanjut tentang sebab anda memadam akaun",
+    "Précisez le motif de la suppression de votre compte",
+    "اشرح سبب حذف الحساب بمزيد من التفصيل"
+  ],
+  "ارسال درخواست حذف": [
+    "Send deletion request",
+    "发送删除申请",
+    "Hantar permohonan pemadaman",
+    "Envoyer la demande de suppression",
+    "إرسال طلب الحذف"
+  ],
+  "کد پیگیری": [
+    "Tracking code",
+    "查询编号",
+    "Kod penjejakan",
+    "Code de suivi",
+    "رمز التتبع"
+  ],
+  "کد پیگیری:": [
+    "Tracking code:",
+    "查询编号：",
+    "Kod penjejakan:",
+    "Code de suivi :",
+    "رمز التتبع:"
+  ],
+  "موقعیت شغلی": [
+    "Job opening",
+    "招聘岗位",
+    "Jawatan",
+    "Poste à pourvoir",
+    "الوظيفة الشاغرة"
+  ],
+  "تاریخ ثبت": [
+    "Submission date",
+    "提交日期",
+    "Tarikh penghantaran",
+    "Date de dépôt",
+    "تاريخ التقديم"
+  ],
+  "جزئیات سفارش": [
+    "Order details",
+    "订单详情",
+    "Butiran pesanan",
+    "Détails de la commande",
+    "تفاصيل الطلب"
+  ],
+  "سفارش‌ها": [
+    "Orders",
+    "订单",
+    "Pesanan",
+    "Commandes",
+    "الطلبات"
+  ],
+  "سفارشات": [
+    "Orders",
+    "订单",
+    "Pesanan",
+    "Commandes",
+    "الطلبات"
+  ],
+  "سفارش‌های من": [
+    "My orders",
+    "我的订单",
+    "Pesanan saya",
+    "Mes commandes",
+    "طلباتي"
+  ],
+  "ثبت سفارش جدید": [
+    "New order",
+    "新建订单",
+    "Pesanan baharu",
+    "Nouvelle commande",
+    "طلب جديد"
+  ],
+  "شماره سفارش": [
+    "Order number",
+    "订单编号",
+    "Nombor pesanan",
+    "Numéro de commande",
+    "رقم الطلب"
+  ],
+  "وضعیت سفارش": [
+    "Order status",
+    "订单状态",
+    "Status pesanan",
+    "État de la commande",
+    "حالة الطلب"
+  ],
+  "در انتظار بررسی": [
+    "Pending review",
+    "待审核",
+    "Menunggu semakan",
+    "En attente d’examen",
+    "قيد المراجعة"
+  ],
+  "در حال انجام": [
+    "In progress",
+    "进行中",
+    "Dalam proses",
+    "En cours",
+    "قيد التنفيذ"
+  ],
+  "انجام شده": [
+    "Completed",
+    "已完成",
+    "Selesai",
+    "Terminée",
+    "مكتمل"
+  ],
+  "لغو سفارش": [
+    "Cancel order",
+    "取消订单",
+    "Batalkan pesanan",
+    "Annuler la commande",
+    "إلغاء الطلب"
+  ],
+  "ادامه سفارش": [
+    "Resume order",
+    "继续订单",
+    "Teruskan pesanan",
+    "Reprendre la commande",
+    "متابعة الطلب"
+  ],
+  "پیش‌نویس سفارش‌ها": [
+    "Order drafts",
+    "订单草稿",
+    "Draf pesanan",
+    "Brouillons de commande",
+    "مسودات الطلبات"
+  ],
+  "اعزام تکنسین": [
+    "Technician dispatch",
+    "派遣技术员",
+    "Penghantaran juruteknik",
+    "Envoi d’un technicien",
+    "إرسال الفني"
+  ],
+  "انتخاب تکنسین": [
+    "Select a technician",
+    "选择技术员",
+    "Pilih juruteknik",
+    "Choisir un technicien",
+    "اختيار فني"
+  ],
+  "نوع خدمات": [
+    "Service type",
+    "服务类型",
+    "Jenis perkhidmatan",
+    "Type de service",
+    "نوع الخدمة"
+  ],
+  "آدرس": [
+    "Address",
+    "地址",
+    "Alamat",
+    "Adresse",
+    "العنوان"
+  ],
+  "انتخاب آدرس": [
+    "Select an address",
+    "选择地址",
+    "Pilih alamat",
+    "Choisir une adresse",
+    "اختيار عنوان"
+  ],
+  "آدرس جدید": [
+    "New address",
+    "新地址",
+    "Alamat baharu",
+    "Nouvelle adresse",
+    "عنوان جديد"
+  ],
+  "استان": [
+    "Province",
+    "省",
+    "Wilayah",
+    "Province",
+    "المحافظة"
+  ],
+  "شهر": [
+    "City",
+    "城市",
+    "Bandar",
+    "Ville",
+    "المدينة"
+  ],
+  "منطقه": [
+    "District",
+    "区",
+    "Daerah",
+    "District",
+    "المنطقة"
+  ],
+  "کد پستی": [
+    "Postal code",
+    "邮政编码",
+    "Poskod",
+    "Code postal",
+    "الرمز البريدي"
+  ],
+  "توضیحات": [
+    "Description",
+    "说明",
+    "Penerangan",
+    "Description",
+    "الوصف"
+  ],
+  "جزئیات": [
+    "Details",
+    "详情",
+    "Butiran",
+    "Détails",
+    "التفاصيل"
+  ],
+  "پیام‌ها": [
+    "Messages",
+    "消息",
+    "Mesej",
+    "Messages",
+    "الرسائل"
+  ],
+  "ارسال پیام": [
+    "Send message",
+    "发送消息",
+    "Hantar mesej",
+    "Envoyer un message",
+    "إرسال رسالة"
+  ],
+  "اعلان‌ها": [
+    "Notifications",
+    "通知",
+    "Pemberitahuan",
+    "Notifications",
+    "الإشعارات"
+  ],
+  "پرداخت": [
+    "Pay",
+    "支付",
+    "Bayar",
+    "Payer",
+    "ادفع"
+  ],
+  "پرداخت آنلاین": [
+    "Online payment",
+    "在线支付",
+    "Pembayaran dalam talian",
+    "Paiement en ligne",
+    "الدفع الإلكتروني"
+  ],
+  "مبلغ پرداختی": [
+    "Amount paid",
+    "已付金额",
+    "Jumlah dibayar",
+    "Montant payé",
+    "المبلغ المدفوع"
+  ],
+  "مبلغ کل": [
+    "Total amount",
+    "总金额",
+    "Jumlah keseluruhan",
+    "Montant total",
+    "المبلغ الإجمالي"
+  ],
+  "کیف پول": [
+    "Wallet",
+    "钱包",
+    "Dompet",
+    "Portefeuille",
+    "المحفظة"
+  ],
+  "تومان": [
+    "tomans",
+    "土曼",
+    "toman",
+    "tomans",
+    "تومان"
+  ],
+  "کد تخفیف": [
+    "Discount code",
+    "优惠码",
+    "Kod diskaun",
+    "Code de réduction",
+    "رمز الخصم"
+  ],
+  "پیش‌رسید": [
+    "Pre-invoice",
+    "预账单",
+    "Invois sementara",
+    "Facture provisoire",
+    "فاتورة أولية"
+  ],
+  "رسید": [
+    "Receipt",
+    "收据",
+    "Resit",
+    "Reçu",
+    "إيصال"
+  ],
+  "توافق‌نامه": [
+    "Agreement",
+    "协议",
+    "Perjanjian",
+    "Accord",
+    "اتفاقية"
+  ],
+  "نام سازمان": [
+    "Organization name",
+    "组织名称",
+    "Nama organisasi",
+    "Nom de l’organisation",
+    "اسم المؤسسة"
+  ],
+  "نوع حساب": [
+    "Account type",
+    "账户类型",
+    "Jenis akaun",
+    "Type de compte",
+    "نوع الحساب"
+  ],
+  "حقیقی": [
+    "Individual",
+    "个人",
+    "Individu",
+    "Particulier",
+    "فرد"
+  ],
+  "سازمانی": [
+    "Organization",
+    "组织",
+    "Organisasi",
+    "Organisation",
+    "مؤسسة"
+  ],
+  "اختیاری": [
+    "Optional",
+    "选填",
+    "Pilihan",
+    "Facultatif",
+    "اختياري"
+  ],
+  "الزامی": [
+    "Required",
+    "必填",
+    "Wajib",
+    "Obligatoire",
+    "إلزامي"
+  ],
+  "به‌زودی": [
+    "Coming soon",
+    "即将推出",
+    "Akan datang",
+    "Bientôt disponible",
+    "قريبًا"
+  ],
+  "ثبت سفارش": [
+    "Place an order",
+    "提交订单",
+    "Buat pesanan",
+    "Passer une commande",
+    "تقديم طلب"
+  ],
+  "انتخاب جامع": [
+    "Comprehensive selection",
+    "综合选择",
+    "Pilihan menyeluruh",
+    "Sélection complète",
+    "الاختيار الشامل"
+  ],
+  "انتخاب سیستماتیک": [
+    "Systematic selection",
+    "按设备选择",
+    "Pilihan sistematik",
+    "Sélection systématique",
+    "الاختيار المنهجي"
+  ],
+  "انتخاب نوع حساب": [
+    "Select your account type",
+    "选择账户类型",
+    "Pilih jenis akaun anda",
+    "Choisir votre type de compte",
+    "اختر نوع حسابك"
+  ],
+  "تماس با تکنسین": [
+    "Call the technician",
+    "致电技术员",
+    "Hubungi juruteknik",
+    "Appeler le technicien",
+    "الاتصال بالفني"
+  ],
+  "ارجاع سفارش": [
+    "Assign order",
+    "分配订单",
+    "Tugaskan pesanan",
+    "Attribuer la commande",
+    "إسناد الطلب"
+  ],
+  "پیگیری سفارش": [
+    "Track order",
+    "跟踪订单",
+    "Jejak pesanan",
+    "Suivre la commande",
+    "تتبع الطلب"
+  ],
+  "آکادمی لوپ": [
+    "Loop Academy",
+    "Loop 学院",
+    "Akademi Loop",
+    "Académie Loop",
+    "أكاديمية Loop"
+  ],
+  "قوانین و مقررات لوپ": [
+    "Loop’s terms and conditions",
+    "Loop 条款与条件",
+    "Terma dan syarat Loop",
+    "Conditions générales de Loop",
+    "شروط وأحكام Loop"
+  ],
+  "قوانین و شرایط استفاده از خدمات لوپ": [
+    "Terms of service for Loop",
+    "Loop 服务条款",
+    "Terma perkhidmatan Loop",
+    "Conditions d’utilisation des services Loop",
+    "شروط استخدام خدمات Loop"
+  ],
+  "پیش‌فاکتور": [
+    "Pro forma invoice",
+    "形式发票",
+    "Invois proforma",
+    "Facture pro forma",
+    "فاتورة مبدئية"
+  ],
+  "به زودی": [
+    "Coming soon",
+    "即将推出",
+    "Akan datang",
+    "Bientôt disponible",
+    "قريبًا"
+  ],
+  "تعمیرات": [
+    "Repairs",
+    "维修",
+    "Pembaikan",
+    "Réparations",
+    "الإصلاحات"
+  ],
+  "خدمات حضوری": [
+    "On-site service",
+    "上门服务",
+    "Perkhidmatan di lokasi",
+    "Intervention sur site",
+    "خدمة في الموقع"
+  ],
+  "نام شرکت": [
+    "Company name",
+    "公司名称",
+    "Nama syarikat",
+    "Nom de l’entreprise",
+    "اسم الشركة"
+  ],
+  "رایانه": [
+    "Computer",
+    "电脑",
+    "Komputer",
+    "Ordinateur",
+    "حاسوب"
+  ],
+  "لپ تاپ": [
+    "Laptop",
+    "笔记本电脑",
+    "Komputer riba",
+    "Ordinateur portable",
+    "حاسوب محمول"
+  ],
+  "لپ‌تاپ": [
+    "Laptop",
+    "笔记本电脑",
+    "Komputer riba",
+    "Ordinateur portable",
+    "حاسوب محمول"
+  ],
+  "کیس": [
+    "Computer tower",
+    "电脑主机",
+    "Tower komputer",
+    "Unité centrale",
+    "صندوق الحاسوب"
+  ],
+  "پرینتر": [
+    "Printer",
+    "打印机",
+    "Pencetak",
+    "Imprimante",
+    "طابعة"
+  ],
+  "مانیتور": [
+    "Monitor",
+    "显示器",
+    "Monitor",
+    "Écran",
+    "شاشة"
+  ],
+  "آل این وان": [
+    "All-in-one computer",
+    "一体机电脑",
+    "Komputer semua dalam satu",
+    "Ordinateur tout-en-un",
+    "حاسوب متكامل"
+  ],
+  "هارد دیسک": [
+    "Hard drive",
+    "硬盘",
+    "Cakera keras",
+    "Disque dur",
+    "قرص صلب"
+  ],
+  "لوازم جانبی": [
+    "Accessories",
+    "配件",
+    "Aksesori",
+    "Accessoires",
+    "الملحقات"
+  ],
+  "برش": [
+    "Cut",
+    "剪切",
+    "Potong",
+    "Couper",
+    "قص"
+  ],
+  "کپی": [
+    "Copy",
+    "复制",
+    "Salin",
+    "Copier",
+    "نسخ"
+  ],
+  "چسباندن": [
+    "Paste",
+    "粘贴",
+    "Tampal",
+    "Coller",
+    "لصق"
+  ],
+  "انتخاب همه": [
+    "Select all",
+    "全选",
+    "Pilih semua",
+    "Tout sélectionner",
+    "تحديد الكل"
+  ],
+  "در حال ورود...": [
+    "Signing in…",
+    "正在登录…",
+    "Sedang log masuk…",
+    "Connexion…",
+    "جارٍ تسجيل الدخول…"
+  ],
+  "در حال ثبت نام...": [
+    "Registering…",
+    "正在注册…",
+    "Sedang mendaftar…",
+    "Inscription en cours…",
+    "جارٍ التسجيل…"
+  ],
+  "تایید و تکمیل ثبت‌نام": [
+    "Verify and complete registration",
+    "验证并完成注册",
+    "Sahkan dan lengkapkan pendaftaran",
+    "Vérifier et terminer l’inscription",
+    "التحقق وإكمال التسجيل"
+  ],
+  "برای مدیریت سفارشات خود وارد شوید": [
+    "Sign in to manage your orders",
+    "登录以管理您的订单",
+    "Log masuk untuk mengurus pesanan anda",
+    "Connectez-vous pour gérer vos commandes",
+    "سجّل الدخول لإدارة طلباتك"
+  ],
+  "لطفاً این فیلد را تکمیل نمایید.": [
+    "Please complete this field.",
+    "请填写此字段。",
+    "Sila isi medan ini.",
+    "Veuillez renseigner ce champ.",
+    "يرجى ملء هذا الحقل."
+  ],
+  "لطفاً این گزینه را تأیید نمایید.": [
+    "Please confirm this option.",
+    "请确认此选项。",
+    "Sila sahkan pilihan ini.",
+    "Veuillez confirmer cette option.",
+    "يرجى تأكيد هذا الخيار."
+  ],
+  "لطفاً یک آدرس ایمیل معتبر وارد نمایید.": [
+    "Enter a valid email address.",
+    "请输入有效的电子邮件地址。",
+    "Masukkan alamat e-mel yang sah.",
+    "Saisissez une adresse e-mail valide.",
+    "أدخل عنوان بريد إلكتروني صالحًا."
+  ],
+  "لطفاً یکی از گزینه‌ها را انتخاب نمایید.": [
+    "Select one of the options.",
+    "请选择一个选项。",
+    "Pilih salah satu pilihan.",
+    "Sélectionnez une des options.",
+    "اختر أحد الخيارات."
+  ],
+  "لطفاً {{label}} را وارد نمایید.": [
+    "Enter {{label}}.",
+    "请输入{{label}}。",
+    "Masukkan {{label}}.",
+    "Saisissez {{label}}.",
+    "أدخل {{label}}."
+  ],
+  "لطفاً «{{label}}» را انتخاب نمایید.": [
+    "Select “{{label}}”.",
+    "请选择“{{label}}”。",
+    "Pilih “{{label}}”.",
+    "Sélectionnez « {{label}} ».",
+    "اختر «{{label}}»."
+  ],
+  "مرحله {{step}} از {{total}}": [
+    "Step {{step}} of {{total}}",
+    "第 {{step}} 步，共 {{total}} 步",
+    "Langkah {{step}} daripada {{total}}",
+    "Étape {{step}} sur {{total}}",
+    "الخطوة {{step}} من {{total}}"
+  ],
+  "{{count}} مورد انتخاب شده": [
+    "{{count}} selected",
+    "已选择 {{count}} 项",
+    "{{count}} dipilih",
+    "{{count}} sélectionné(s)",
+    "تم اختيار {{count}}"
+  ],
+  "پرداخت {{value0}} تومان": [
+    "Pay {{value0}} tomans",
+    "支付 {{value0}} 土曼",
+    "Bayar {{value0}} toman",
+    "Payer {{value0}} tomans",
+    "ادفع {{value0}} تومان"
+  ],
+  "پیام‌ها ({{value0}})": [
+    "Messages ({{value0}})",
+    "消息（{{value0}}）",
+    "Mesej ({{value0}})",
+    "Messages ({{value0}})",
+    "الرسائل ({{value0}})"
+  ]
+}

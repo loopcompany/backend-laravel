@@ -1,16 +1,16 @@
-@extends('layout.technician.header')
+@extends('technician.layouts.dashboard')
 
-@section('title', 'QR Code من')
+@section('title', site_text('QR Code من'))
 
 @section('content')
 <div class="container-fluid">
     <div class="row">
         <div class="col-12">
             <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                <h4 class="mb-sm-0">QR Code پروفایل من</h4>
+                <h4 class="mb-sm-0">{{ site_text('QR Code پروفایل من') }}</h4>
                 <div class="page-title-left">
                     <ol class="breadcrumb m-0">
-                        <li class="breadcrumb-item"><a href="{{ route('web.technician.dashboard') }}">داشبورد</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('web.technician.dashboard') }}">{{ site_text('داشبورد') }}</a></li>
                         <li class="breadcrumb-item active">QR Code</li>
                     </ol>
                 </div>
@@ -22,11 +22,11 @@
         <div class="col-lg-8">
             <div class="card">
                 <div class="card-body text-center p-5">
-                    <h5 class="card-title mb-4">QR Code پروفایل عمومی شما</h5>
+                    <h5 class="card-title mb-4">{{ site_text('QR Code پروفایل عمومی شما') }}</h5>
                     
                     <div class="alert alert-info" role="alert">
                         <i class="fas fa-info-circle ml-2"></i>
-                        کاربران با اسکن این کد QR می‌توانند اطلاعات عمومی شما را مشاهده کنند
+                        {{ site_text('کاربران با اسکن این کد QR می‌توانند اطلاعات عمومی شما را مشاهده کنند') }}
                     </div>
 
                     <!-- QR Code Container -->
@@ -36,7 +36,7 @@
 
                     <!-- Profile URL -->
                     <div class="mb-4">
-                        <label class="form-label fw-bold">لینک پروفایل عمومی:</label>
+                        <label class="form-label fw-bold">{{ site_text('لینک پروفایل عمومی:') }}</label>
                         <div class="input-group">
                             <input type="text" 
                                    id="profileUrl" 
@@ -46,28 +46,28 @@
                             <button class="btn btn-outline-secondary" 
                                     type="button" 
                                     onclick="copyUrl()"
-                                    title="کپی لینک">
+                                    title="{{ site_text('کپی لینک') }}">
                                 <i class="fas fa-copy"></i>
                             </button>
                         </div>
-                        <small class="text-muted">این لینک را با دیگران به اشتراک بگذارید</small>
+                        <small class="text-muted">{{ site_text('این لینک را با دیگران به اشتراک بگذارید') }}</small>
                     </div>
 
                     <!-- Action Buttons -->
                     <div class="d-flex gap-2 justify-content-center flex-wrap">
                         <button class="btn btn-primary" onclick="downloadQR()">
                             <i class="fas fa-download ml-2"></i>
-                            دانلود QR Code
+                            {{ site_text('دانلود QR Code') }}
                         </button>
                         <button class="btn btn-success" onclick="printQR()">
                             <i class="fas fa-print ml-2"></i>
-                            چاپ QR Code
+                            {{ site_text('چاپ QR Code') }}
                         </button>
                         <a href="{{ route('web.technician.public', ['id' => Auth::guard('technician')->user()->id]) }}" 
                            target="_blank" 
                            class="btn btn-info">
                             <i class="fas fa-external-link-alt ml-2"></i>
-                            مشاهده پروفایل عمومی
+                            {{ site_text('مشاهده پروفایل عمومی') }}
                         </a>
                     </div>
                 </div>
@@ -76,12 +76,12 @@
             <!-- Instructions Card -->
             <div class="card mt-4">
                 <div class="card-body">
-                    <h6 class="card-title">راهنمای استفاده</h6>
+                    <h6 class="card-title">{{ site_text('راهنمای استفاده') }}</h6>
                     <ul class="mb-0">
-                        <li class="mb-2">کد QR خود را دانلود کنید و در کارت ویزیت، بروشور یا پوستر خود قرار دهید</li>
-                        <li class="mb-2">کاربران با اسکن کد QR به صفحه پروفایل عمومی شما هدایت می‌شوند</li>
-                        <li class="mb-2">در صفحه پروفایل عمومی، اطلاعات شخصی، مهارت‌ها و آمار فعالیت شما نمایش داده می‌شود</li>
-                        <li class="mb-0">می‌توانید لینک پروفایل را نیز مستقیماً با دیگران به اشتراک بگذارید</li>
+                        <li class="mb-2">{{ site_text('کد QR خود را دانلود کنید و در کارت ویزیت، بروشور یا پوستر خود قرار دهید') }}</li>
+                        <li class="mb-2">{{ site_text('کاربران با اسکن کد QR به صفحه پروفایل عمومی شما هدایت می‌شوند') }}</li>
+                        <li class="mb-2">{{ site_text('در صفحه پروفایل عمومی، اطلاعات شخصی، مهارت‌ها و آمار فعالیت شما نمایش داده می‌شود') }}</li>
+                        <li class="mb-0">{{ site_text('می‌توانید لینک پروفایل را نیز مستقیماً با دیگران به اشتراک بگذارید') }}</li>
                     </ul>
                 </div>
             </div>

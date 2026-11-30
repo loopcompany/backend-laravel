@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fa-IR" dir="rtl">
+<html lang="{{ app()->getLocale() }}" dir="{{ request()->attributes->get('site_direction', 'rtl') }}">
 
 <head>
     <meta charset="UTF-8">
@@ -479,6 +479,7 @@
 </head>
 
 <body>
+@include('layout.main.standalone-language-picker')
     @php
         $typeLabels = [
             'text' => 'متن',
@@ -602,7 +603,7 @@
                             style="color: {{ $digital_business_card->header_text_color ?: '#ffffff' }};">
                             @if ($logo)
                                 <div class="mx-auto mb-3 h-16 w-16 overflow-hidden rounded-full bg-transparent">
-                                    <img src="{{ $logo }}" alt="لوگو"
+                                    <img src="{{ $logo }}" alt="{{ site_text('لوگو') }}"
                                         class="block h-full w-full rounded-full object-cover object-center" />
                                 </div>
                             @endif
@@ -750,8 +751,8 @@
                                             @else
                                                 <p class="text-xs opacity-70">{{ site_text('مختصات معتبری وارد نشده.') }}</p>
                                             @endif
-                                            <p class="text-xs opacity-70">عرض:
-                                                {{ $block->map_blocks->latitude ?? '-' }}, طول:
+                                            <p class="text-xs opacity-70">{{ site_text('عرض:') }}
+                                                {{ $block->map_blocks->latitude ?? '-' }}{{ site_text(', طول:') }}
                                                 {{ $block->map_blocks->longitude ?? '-' }}</p>
                                         </div>
                                     @elseif ($block->type === 'gallery' && $block->gallery_blocks)

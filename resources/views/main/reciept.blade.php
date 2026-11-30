@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="{{ app()->getLocale() }}" dir="{{ request()->attributes->get('site_direction', 'rtl') }}">
 
 <head>
     <meta charset="UTF-8">
@@ -260,6 +260,7 @@
 </head>
 
 <body>
+@include('layout.main.standalone-language-picker')
 
     <div class="invoice-container" id="content-to-pdf">
 
@@ -315,8 +316,7 @@
                     <div class="info-row"><span class="info-label"> <i class="bi bi-buildings"></i> {{ site_text('وضعیت کاربری') }}</span>
                         <span class="info-value">{{ $user_type }}</span>
                     </div>
-                    <div class="info-row"><span class="info-label"> <i class="bi bi-calendar4-week"></i> {{ site_text('تاریخ ثبت
-                            سفارش') }}</span> <span
+                    <div class="info-row"><span class="info-label"> <i class="bi bi-calendar4-week"></i> {{ site_text('تاریخ ثبت سفارش') }}</span> <span
                             class="info-value">{{ \Morilog\Jalali\Jalalian::forge($order->created_at)->format('Y/m/d') }}</span>
                     </div>
                     <div class="info-row"><span class="info-label"> <i class="bi bi-clock"></i> {{ site_text('ساعت ثبت سفارش') }}</span>
@@ -505,20 +505,17 @@
                 <div class="section-title"> <i class="bi bi-truck"></i> {{ site_text('مشخصات تحویل') }}</div>
                 <div class="info-row" style="flex: 1;align-items: center;"><span class="info-label">
                         <i class="bi bi-person"></i>
-                        {{ site_text('نام تحویل
-                        گیرنده') }}</span> <span class="info-value">{{ $order->delivery_reports?->name ?? '-' }}</span>
+                        {{ site_text('نام تحویل گیرنده') }}</span> <span class="info-value">{{ $order->delivery_reports?->name ?? '-' }}</span>
                 </div>
                 <div class="info-row" style="flex: 1;align-items: center;"><span class="info-label">
                         <i class="bi bi-calendar4-week"></i>
-                        {{ site_text('تاریخ
-                        تحویل') }}</span>
+                        {{ site_text('تاریخ تحویل') }}</span>
                     <span
                         class="info-value">{{ $order->delivery_reports ? \Morilog\Jalali\Jalalian::forge($order->delivery_reports?->created_at)->format('Y/m/d') : '-' }}</span>
                 </div>
                 <div class="info-row" style="flex: 1;align-items: center;"><span class="info-label">
                         <i class="bi bi-check-circle" style="color: green"></i>
-                        {{ site_text('وضعیت
-                        تحویل') }}</span>
+                        {{ site_text('وضعیت تحویل') }}</span>
                     <span class="info-value text-green">{{ $order->shipment_status ?? '-' }}</span>
                 </div>
             </div>
@@ -540,8 +537,7 @@
                         class="info-value">{{ number_format($order->discount_price) ?? '-' }}</span></div>
                 <div class="info-row" style="font-size: 16px;"><span class="info-label">
                         <i class="bi bi-currency-dollar"></i>
-                        {{ site_text('مبلغ قابل پرداخت
-                        (تومان)') }}</span> <span class="info-value"
+                        {{ site_text('مبلغ قابل پرداخت (تومان)') }}</span> <span class="info-value"
                         style="font-size: 18px;">{{ number_format($order->payment_price()) }}</span></div>
                 <div class="info-row"><span class="info-label">
                         <i class="bi bi-check-circle" style="color: green"></i>

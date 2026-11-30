@@ -6,7 +6,7 @@
             <div class="container">
                 <div class="row justify-content-lg-between">
                     <div class="col-lg-8">
-                        <h1 class="text-white fs-4">{{ $category->title }} لوپ </h1>
+                        <h1 class="text-white fs-4">{{ $category->title }} {{ site_text('لوپ') }} </h1>
                         <p class="text-white">{{ $category->des }}</p>
                     </div>
                 </div>
@@ -124,7 +124,7 @@
 
                 ControlerContainer = document.getElementById('ControlerContainers');
                 const input = document.createElement('input');
-                input.placeholder = 'جستجوی مکان';
+                input.placeholder = @js(site_text('جستجوی مکان'));
                 input.classList.add('search_map_input');
                 map.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
 
@@ -132,7 +132,7 @@
                 const autocomplete = new google.maps.places.Autocomplete(input);
 
                 const currentPositionButton = document.createElement('button');
-                currentPositionButton.textContent = 'موقعیت فعلی';
+                currentPositionButton.textContent = @js(site_text('موقعیت فعلی'));
                 currentPositionButton.classList.add('btn', 'btn-primary', 'py-1', 'mx-1');
                 // currentPositionButton.prop('type', 'button');
                 currentPositionButton.type = "button";
@@ -147,7 +147,7 @@
                             // ...
                         },
                         (error) => {
-                            alert("برای استفاده از این ویژگی، لطفا به موقعیت مکانی خود دسترسی دهید.");
+                            alert(@js(site_text('برای استفاده از این ویژگی، لطفا به موقعیت مکانی خود دسترسی دهید.')));
                         }
                     );
                     if (navigator.geolocation) {
@@ -180,7 +180,7 @@
                     const place = autocomplete.getPlace();
 
                     if (!place.place_id) {
-                        alert("لطفاً یک مکان معتبر انتخاب کنید");
+                        alert(@js(site_text('لطفاً یک مکان معتبر انتخاب کنید')));
                         return;
                     }
 
@@ -190,7 +190,7 @@
                         if (status === 'OK' && result.geometry) {
                             map.setCenter(result.geometry.location);
                         } else {
-                            alert("جزئیات مکان در دسترس نیست");
+                            alert(@js(site_text('جزئیات مکان در دسترس نیست')));
                         }
                     });
                 });
@@ -200,7 +200,7 @@
 
                 // ایجاد یک دکمه برای ریست کردن مارکر
                 const resetMarkerButton = document.createElement('button');
-                resetMarkerButton.textContent = 'انتخاب مجدد';
+                resetMarkerButton.textContent = @js(site_text('انتخاب مجدد'));
                 resetMarkerButton.classList.add('btn', 'btn-info', 'py-1', 'mx-1');
                 // resetMarkerButton.prop('type', 'button');
                 resetMarkerButton.type = "button";

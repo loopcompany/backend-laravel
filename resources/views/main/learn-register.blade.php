@@ -9,7 +9,7 @@
         >
         <img
             src="{{ asset('assets/new-style/learn.png') }}"
-            alt="آکادمی لوپ؛ از یادگیری تا ورود به بازار کار"
+            alt="{{ site_text('آکادمی لوپ؛ از یادگیری تا ورود به بازار کار') }}"
             width="1536"
             height="1024"
             fetchpriority="high"
@@ -36,11 +36,7 @@
                 <div class="section_title text_center mb-55">
 
                     <div class="section_main_title">
-                        <p style="font-size: x-large;line-height: 35px;text-align: justify;text-align-last: center;">{{ site_text('لوپ با هدف توسعه علم فناوری رایانه در کشور و ایجاد فرصت‌های شغلی مدرن برای جوانان، مسیر تازه‌ای را پیش روی علاقه‌مندان قرار داده است.
-
-اگر به دنیای رایانه علاقه دارید، حتی اگر هم‌اکنون در شغل یا کسب‌وکار دیگری فعالیت می‌کنید، می‌توانید با آموزش‌های تخصصی لوپ مهارت‌های لازم را فرا بگیرید و در صورت تمایل، به‌عنوان تکنسین رایانه وارد بازار کار شوید.
-
-اپلیکیشن درخواست تکنسین لوپ، تحولی نو در ارائه خدمات رایانه‌ای است؛ تحولی با محوریت امنیت اطلاعات کاربران، اعتمادسازی در صنعت خدمات رایانه، صرفه‌جویی در زمان، کاهش نیاز به جابه‌جایی دستگاه‌های تعمیری، شفافیت هزینه‌ها و ایجاد فرصت‌های کارآفرینی برای نسل جوان.') }}</p>
+                        <p style="font-size: x-large;line-height: 35px;text-align: justify;text-align-last: center;">{{ site_text('لوپ با هدف توسعه علم فناوری رایانه در کشور و ایجاد فرصت‌های شغلی مدرن برای جوانان، مسیر تازه‌ای را پیش روی علاقه‌مندان قرار داده است. اگر به دنیای رایانه علاقه دارید، حتی اگر هم‌اکنون در شغل یا کسب‌وکار دیگری فعالیت می‌کنید، می‌توانید با آموزش‌های تخصصی لوپ مهارت‌های لازم را فرا بگیرید و در صورت تمایل، به‌عنوان تکنسین رایانه وارد بازار کار شوید. اپلیکیشن درخواست تکنسین لوپ، تحولی نو در ارائه خدمات رایانه‌ای است؛ تحولی با محوریت امنیت اطلاعات کاربران، اعتمادسازی در صنعت خدمات رایانه، صرفه‌جویی در زمان، کاهش نیاز به جابه‌جایی دستگاه‌های تعمیری، شفافیت هزینه‌ها و ایجاد فرصت‌های کارآفرینی برای نسل جوان.') }}</p>
                     </div>
 
                 </div>
@@ -90,8 +86,7 @@
                             <!-- بخش اول: انتخاب دوره -->
                             <div class="row">
                                 <div class="col-lg-12 mb-4">
-                                    <h4 style="color: #0c5adb; border-right: 4px solid #0c5adb; padding-right: 15px;">{{ site_text('مشخصات
-                                        دوره') }}</h4>
+                                    <h4 style="color: #0c5adb; border-right: 4px solid #0c5adb; padding-right: 15px;">{{ site_text('مشخصات دوره') }}</h4>
                                 </div>
                                 <div class="col-lg-6">
                                     <div class="form-group">
@@ -122,8 +117,7 @@
                             <!-- بخش دوم: میزان تسلط -->
                             <div class="row">
                                 <div class="col-lg-12 mb-4">
-                                    <h4 style="color: #0c5adb; border-right: 4px solid #0c5adb; padding-right: 15px;">{{ site_text('تسلط
-                                        به کارکرد رایانه') }} <span class="text-danger">*</span></h4>
+                                    <h4 style="color: #0c5adb; border-right: 4px solid #0c5adb; padding-right: 15px;">{{ site_text('تسلط به کارکرد رایانه') }} <span class="text-danger">*</span></h4>
                                 </div>
 
                                 <div class="col-lg-6">
@@ -155,8 +149,7 @@
                                 </div>
 
                                 <div class="col-lg-12 mt-4">
-                                    <label class="d-block mb-2"><b>{{ site_text('آیا پس از آموزش و تسط کامل موافق به استخدام بعنوان تکنسین
-                                            میدانی هستید؟') }} <span class="text-danger">*</span></b></label>
+                                    <label class="d-block mb-2"><b>{{ site_text('آیا پس از آموزش و تسط کامل موافق به استخدام بعنوان تکنسین میدانی هستید؟') }} <span class="text-danger">*</span></b></label>
                                     <div class="d-flex flex-wrap">
                                         @foreach (['بله، تکنسین نرم افزار', 'بله، تکنسین سخت افزار', 'بله، هردو مورد', 'خیر، فقط کلاس های آموزشی'] as $goal)
                                             <div class="form-check ml-4">
@@ -175,22 +168,21 @@
                             <!-- بخش سوم: مشخصات فردی -->
                             <div class="row">
                                 <div class="col-lg-12 mb-4">
-                                    <h4 style="color: #0c5adb; border-right: 4px solid #0c5adb; padding-right: 15px;">{{ site_text('مشخصات
-                                        فردی') }}</h4>
+                                    <h4 style="color: #0c5adb; border-right: 4px solid #0c5adb; padding-right: 15px;">{{ site_text('مشخصات فردی') }}</h4>
                                 </div>
                                 <div class="col-lg-4 col-md-6 mb-3">
                                     <label>{{ site_text('نام') }} <span class="text-danger">*</span></label>
-                                    <input type="text" name="name" class="form-control" placeholder="نام" required>
+                                    <input type="text" name="name" class="form-control" placeholder="{{ site_text('نام') }}" required>
                                 </div>
                                 <div class="col-lg-4 col-md-6 mb-3">
                                     <label>{{ site_text('نام خانوادگی') }}<span class="text-danger">*</span></label>
-                                    <input type="text" name="lname" class="form-control" placeholder="نام خانوادگی"
+                                    <input type="text" name="lname" class="form-control" placeholder="{{ site_text('نام خانوادگی') }}"
                                         required>
                                 </div>
                                 <div class="col-lg-4 col-md-6 mb-3">
                                     <label>{{ site_text('تاریخ تولد') }}<span class="text-danger">*</span></label>
                                     <input type="text" name="birth_date" class="form-control"
-                                        placeholder="تاریخ تولد" data-jdp required>
+                                        placeholder="{{ site_text('تاریخ تولد') }}" data-jdp required>
                                 </div>
                                 <div class="col-lg-4 col-md-6 mb-3">
                                     <label>{{ site_text('وضعیت تاهل') }}<span class="text-danger">*</span></label>
@@ -217,22 +209,22 @@
                                 </div>
                                 <div class="col-lg-6 col-md-6 mb-3">
                                     <label>{{ site_text('تحصیلات') }} <span class="text-danger">*</span></label>
-                                    <input type="text" name="education" class="form-control" placeholder="تحصیلات"
+                                    <input type="text" name="education" class="form-control" placeholder="{{ site_text('تحصیلات') }}"
                                         required>
                                 </div>
                                 <div class="col-lg-3 col-md-6 mb-3">
                                     <label>{{ site_text('شماره همراه') }} <span class="text-danger">*</span></label>
-                                    <input type="text" name="phone" class="form-control" placeholder="شماره همراه"
+                                    <input type="text" name="phone" class="form-control" placeholder="{{ site_text('شماره همراه') }}"
                                         required>
                                 </div>
                                 <div class="col-lg-3 col-md-6 mb-3">
                                     <label>{{ site_text('شماره ثابت') }} <span class="text-danger">*</span></label>
                                     <input type="text" name="telephone" class="form-control"
-                                        placeholder="شماره ثابت">
+                                        placeholder="{{ site_text('شماره ثابت') }}">
                                 </div>
                                 <div class="col-lg-12 mb-3">
                                     <label>{{ site_text('آدرس محل سکونت') }} <span class="text-danger">*</span></label>
-                                    <textarea name="address" class="form-control" placeholder="آدرس محل سکونت" rows="3" required></textarea>
+                                    <textarea name="address" class="form-control" placeholder="{{ site_text('آدرس محل سکونت') }}" rows="3" required></textarea>
                                 </div>
                             </div>
 
@@ -274,8 +266,7 @@
                                 <div class="col-lg-12 text-center">
                                     <div class="contact-button">
                                         <button type="submit" class="btn btn-primary"
-                                            style="background: #0c5adb; padding: 15px 50px; border-radius: 5px; border: none; font-weight: bold;">{{ site_text('ثبت
-                                            اطلاعات') }}</button>
+                                            style="background: #0c5adb; padding: 15px 50px; border-radius: 5px; border: none; font-weight: bold;">{{ site_text('ثبت اطلاعات') }}</button>
                                     </div>
                                 </div>
                             </div>

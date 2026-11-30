@@ -6,9 +6,16 @@
 (function () {
   'use strict';
 
-  var faDigits = function (n) {
-    return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; });
-  };
+  function translate(key, values) {
+    var text = window.LoopSiteI18n ? window.LoopSiteI18n.text(key) : key;
+    return text.replace(/\{\{\s*(\w+)\s*\}\}/g, function (match, name) {
+      return values && Object.prototype.hasOwnProperty.call(values, name) ? values[name] : match;
+    });
+  }
+
+  function formatNumber(number) {
+    return new Intl.NumberFormat(document.documentElement.lang).format(number);
+  }
 
   function fieldLabel(el) {
     var text = el.getAttribute('data-label') || el.getAttribute('aria-label') || el.getAttribute('placeholder');
@@ -28,28 +35,28 @@
     var label = fieldLabel(el);
 
     if (v.valueMissing) {
-      if (type === 'checkbox') return 'لطفاً این گزینه را تأیید نمایید.';
+      if (type === 'checkbox') return translate('لطفاً این گزینه را تأیید نمایید.');
       if (type === 'radio' || el.tagName === 'SELECT') {
-        return label ? 'لطفاً «' + label + '» را انتخاب نمایید.' : 'لطفاً یکی از گزینه‌ها را انتخاب نمایید.';
+        return label ? translate('لطفاً «{{label}}» را انتخاب نمایید.', { label: label }) : translate('لطفاً یکی از گزینه‌ها را انتخاب نمایید.');
       }
-      if (type === 'file') return 'لطفاً فایل را انتخاب نمایید.';
-      return label ? 'لطفاً ' + label + ' را وارد نمایید.' : 'لطفاً این فیلد را تکمیل نمایید.';
+      if (type === 'file') return translate('لطفاً فایل را انتخاب نمایید.');
+      return label ? translate('لطفاً {{label}} را وارد نمایید.', { label: label }) : translate('لطفاً این فیلد را تکمیل نمایید.');
     }
     if (v.typeMismatch) {
-      if (type === 'email') return 'لطفاً یک آدرس ایمیل معتبر وارد نمایید.';
-      if (type === 'url') return 'لطفاً یک آدرس اینترنتی معتبر وارد نمایید.';
-      return 'مقدار وارد‌شده معتبر نیست.';
+      if (type === 'email') return translate('لطفاً یک آدرس ایمیل معتبر وارد نمایید.');
+      if (type === 'url') return translate('لطفاً یک آدرس اینترنتی معتبر وارد نمایید.');
+      return translate('مقدار وارد‌شده معتبر نیست.');
     }
     if (v.patternMismatch) {
       return el.getAttribute('data-msg-pattern')
-        || (label ? 'قالب ' + label + ' صحیح نیست.' : 'قالب مقدار وارد‌شده صحیح نیست.');
+        || (label ? translate('قالب {{label}} صحیح نیست.', { label: label }) : translate('قالب مقدار وارد‌شده صحیح نیست.'));
     }
-    if (v.tooShort) return 'لطفاً حداقل ' + faDigits(el.minLength) + ' کاراکتر وارد نمایید.';
-    if (v.tooLong) return 'حداکثر ' + faDigits(el.maxLength) + ' کاراکتر مجاز است.';
-    if (v.rangeUnderflow) return 'مقدار باید حداقل ' + faDigits(el.min) + ' باشد.';
-    if (v.rangeOverflow) return 'مقدار باید حداکثر ' + faDigits(el.max) + ' باشد.';
-    if (v.stepMismatch) return 'لطفاً یک مقدار معتبر وارد نمایید.';
-    if (v.badInput) return type === 'number' ? 'لطفاً فقط عدد وارد نمایید.' : 'مقدار وارد‌شده معتبر نیست.';
+    if (v.tooShort) return translate('لطفاً حداقل {{count}} کاراکتر وارد نمایید.', { count: formatNumber(el.minLength) });
+    if (v.tooLong) return translate('حداکثر {{count}} کاراکتر مجاز است.', { count: formatNumber(el.maxLength) });
+    if (v.rangeUnderflow) return translate('مقدار باید حداقل {{count}} باشد.', { count: formatNumber(el.min) });
+    if (v.rangeOverflow) return translate('مقدار باید حداکثر {{count}} باشد.', { count: formatNumber(el.max) });
+    if (v.stepMismatch) return translate('لطفاً یک مقدار معتبر وارد نمایید.');
+    if (v.badInput) return type === 'number' ? translate('لطفاً فقط عدد وارد نمایید.') : translate('مقدار وارد‌شده معتبر نیست.');
     return '';
   }
 

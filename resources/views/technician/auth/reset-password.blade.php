@@ -11,8 +11,8 @@
                         <div class="p-3 p-lg-5">
                             <!-- Title -->
                             <div class="text-center">
-                                <h2 class="fw-bold fs-3">تنظیم رمز عبور جدید</h2>
-                                <p class="mb-0 h6 fw-light">یک رمز قوی انتخاب کنید</p>
+                                <h2 class="fw-bold fs-3">{{ site_text('تنظیم رمز عبور جدید') }}</h2>
+                                <p class="mb-0 h6 fw-light">{{ site_text('یک رمز قوی انتخاب کنید') }}</p>
                             </div>
                             <!-- SVG Image -->
                             <img src="{{ asset('assets/images/element/02.svg') }}" class="mt-5" alt="">
@@ -24,8 +24,8 @@
                         <div class="row my-5">
                             <div class="col-sm-10 col-xl-8 m-auto">
                                 <!-- Title -->
-                                <h1 class="fs-4">تنظیم رمز عبور جدید</h1>
-                                <p class="mb-4">رمز عبور جدید خود را وارد کنید.</p>
+                                <h1 class="fs-4">{{ site_text('تنظیم رمز عبور جدید') }}</h1>
+                                <p class="mb-4">{{ site_text('رمز عبور جدید خود را وارد کنید.') }}</p>
 
                                 <!-- Form START -->
                                 <form method="POST" action="{{ route('web.technician.reset-password') }}">
@@ -51,13 +51,13 @@
 
                                     <!-- New Password -->
                                     <div class="mb-4">
-                                        <label for="new_password" class="form-label">رمز عبور جدید *</label>
+                                        <label for="new_password" class="form-label">{{ site_text('رمز عبور جدید *') }}</label>
                                         <div class="input-group input-group-lg">
                                             <span
                                                 class="input-group-text bg-light rounded-start border-0 text-secondary px-3"><i
                                                     class="fas fa-lock"></i></span>
                                             <input type="password" class="form-control border-0 bg-light ps-1"
-                                                placeholder="حداقل ۶ کاراکتر" id="new_password" name="new_password" required>
+                                                placeholder="{{ site_text('حداقل ۶ کاراکتر') }}" id="new_password" name="new_password" required>
                                             <span class="input-group-text bg-light rounded-end border-0 text-secondary px-3" 
                                                   style="cursor: pointer;" 
                                                   onclick="togglePasswordVisibility('new_password', this)">
@@ -68,13 +68,13 @@
 
                                     <!-- Confirm Password -->
                                     <div class="mb-4">
-                                        <label for="new_password_confirmation" class="form-label">تأیید رمز عبور *</label>
+                                        <label for="new_password_confirmation" class="form-label">{{ site_text('تأیید رمز عبور *') }}</label>
                                         <div class="input-group input-group-lg">
                                             <span
                                                 class="input-group-text bg-light rounded-start border-0 text-secondary px-3"><i
                                                     class="fas fa-lock"></i></span>
                                             <input type="password" class="form-control border-0 bg-light ps-1"
-                                                placeholder="تکرار رمز عبور" id="new_password_confirmation" name="new_password_confirmation" required>
+                                                placeholder="{{ site_text('تکرار رمز عبور') }}" id="new_password_confirmation" name="new_password_confirmation" required>
                                             <span class="input-group-text bg-light rounded-end border-0 text-secondary px-3" 
                                                   style="cursor: pointer;" 
                                                   onclick="togglePasswordVisibility('new_password_confirmation', this)">
@@ -82,14 +82,14 @@
                                             </span>
                                         </div>
                                         <div class="form-text">
-                                            رمز عبور باید حداقل ۶ کاراکتر باشد
+                                            {{ site_text('رمز عبور باید حداقل ۶ کاراکتر باشد') }}
                                         </div>
                                     </div>
                                     
                                     <!-- Button -->
                                     <div class="align-items-center mt-0">
                                         <div class="d-grid">
-                                            <button class="btn btn-primary mb-0" type="submit">تنظیم رمز عبور</button>
+                                            <button class="btn btn-primary mb-0" type="submit">{{ site_text('تنظیم رمز عبور') }}</button>
                                         </div>
                                     </div>
                                 </form>
@@ -97,7 +97,7 @@
 
                                 <!-- Back to login link -->
                                 <div class="mt-4 text-center">
-                                    <span>بازگشت به <a href="{{ route('web.technician.login-form') }}">ورود</a></span>
+                                    <span>{{ site_text('بازگشت به') }} <a href="{{ route('web.technician.login-form') }}">{{ site_text('ورود') }}</a></span>
                                 </div>
                             </div>
                         </div> <!-- Row END -->

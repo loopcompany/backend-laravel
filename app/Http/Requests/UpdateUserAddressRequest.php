@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Helpers\Helper;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateUserAddressRequest extends FormRequest
@@ -9,6 +10,19 @@ class UpdateUserAddressRequest extends FormRequest
     public function authorize(): bool
     {
         return true;
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $converted = [];
+        foreach (['region', 'unit', 'number', 'floor', 'mobile', 'telephone'] as $field) {
+            if ($this->has($field) && $this->input($field) !== null) {
+                $converted[$field] = Helper::convert((string) $this->input($field));
+            }
+        }
+        if ($converted !== []) {
+            $this->merge($converted);
+        }
     }
 
     public function rules(): array
@@ -20,7 +34,11 @@ class UpdateUserAddressRequest extends FormRequest
             'telephone' => 'nullable|string|max:20',
             'mobile' => 'sometimes|required|string|max:20',
             'city' => 'sometimes|required|string|max:255',
-            'region' => 'sometimes|required|string|max:255',
+            'region' => 'sometimes|required|string|max:50',
+            'region_id' => 'nullable|integer|exists:regions,id',
+            'unit' => 'sometimes|required|numeric',
+            'number' => 'sometimes|required|numeric',
+            'floor' => 'sometimes|required|numeric',
             'room' => 'nullable|string|max:100',
             'latitude' => 'nullable|numeric|between:-90,90',
             'longitude' => 'nullable|numeric|between:-180,180',

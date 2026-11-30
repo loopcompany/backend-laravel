@@ -7,3 +7,16 @@ html[dir="ltr"] .loop-header-contact { order: -1; margin-right: 0; margin-left: 
 html[dir="ltr"] .loop-header-guides > div { left: 0; right: auto; }
 html[dir="ltr"] .loop-menu-panel { left: 0; right: auto; }
 html[dir="ltr"] .hero-copy .col.fa { text-align: left; }
+
+.loop-translated-hero {
+    padding: clamp(2.5rem, 8vw, 6rem) 1rem;
+    text-align: center;
+    background: linear-gradient(120deg, #0a1425, #203453);
+    border-block-end: 1px solid #b89143;
+}
+
+.loop-translated-hero h1 {
+    color: #f3d189;
+    margin: 0 auto;
+    max-width: 60rem;
+}

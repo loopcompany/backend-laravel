@@ -273,7 +273,7 @@ class User extends Authenticatable
      */
     public function isOrganization(): bool
     {
-        return $this->account_type !== 'individual';
+        return !$this->isIndividual();
     }
 
     /**
@@ -289,7 +289,7 @@ class User extends Authenticatable
      */
     public function isIndividual(): bool
     {
-        return $this->account_type === 'individual';
+        return in_array($this->account_type, [null, '', 'individual', 'indiviual'], true);
     }
 
     /**

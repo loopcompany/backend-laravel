@@ -11,8 +11,8 @@
                         <div class="p-3 p-lg-5">
                             <!-- Title -->
                             <div class="text-center">
-                                <h2 class="fw-bold fs-3">سلام؛ به جوهر آینده خوش آمدید.</h2>
-                                <p class="mb-0 h6 fw-light">ثبت‌نام کنید و از خدمات بی‌نظیر ما بهره‌مند شوید!</p>
+                                <h2 class="fw-bold fs-3">{{ site_text('سلام؛ به جوهر آینده خوش آمدید.') }}</h2>
+                                <p class="mb-0 h6 fw-light">{{ site_text('ثبت‌نام کنید و از خدمات بی‌نظیر ما بهره‌مند شوید!') }}</p>
                             </div>
                             <!-- SVG Image -->
                             <img src="assets/images/element/02.svg" class="mt-5" alt="">
@@ -26,8 +26,8 @@
                             <div class="col-sm-10 col-xl-8 m-auto">
                                 <!-- Title -->
                                 <span class="mb-0 fs-1">🚀</span>
-                                <h1 class="fs-4">ثبت نام در سیستم</h1>
-                                <p class="mb-4">برای شروع، اطلاعات زیر را وارد کنید و به خانواده ما بپیوندید.</p>
+                                <h1 class="fs-4">{{ site_text('ثبت نام در سیستم') }}</h1>
+                                <p class="mb-4">{{ site_text('برای شروع، اطلاعات زیر را وارد کنید و به خانواده ما بپیوندید.') }}</p>
 
                                 <!-- Form START -->
                                 <form method="POST" action="{{ route('web.register') }}">
@@ -50,7 +50,7 @@
 
                                     <!-- National Code -->
                                     <div class="mb-4">
-                                        <label for="melicode" class="form-label">کد ملی *</label>
+                                        <label for="melicode" class="form-label">{{ site_text('کد ملی *') }}</label>
                                         <div class="input-group input-group-lg">
                                             <span
                                                 class="input-group-text bg-light rounded-start border-0 text-secondary px-3"><i
@@ -59,12 +59,12 @@
                                                 placeholder="1234567890" id="melicode" name="melicode"
                                                 value="{{ old('melicode') }}" required maxlength="10">
                                         </div>
-                                        <div class="form-text">کد ملی ۱۰ رقمی خود را وارد کنید</div>
+                                        <div class="form-text">{{ site_text('کد ملی ۱۰ رقمی خود را وارد کنید') }}</div>
                                     </div>
 
                                     <!-- Phone -->
                                     <div class="mb-4">
-                                        <label for="phone" class="form-label">شماره موبایل *</label>
+                                        <label for="phone" class="form-label">{{ site_text('شماره موبایل *') }}</label>
                                         <div class="input-group input-group-lg">
                                             <span
                                                 class="input-group-text bg-light rounded-start border-0 text-secondary px-3"><i
@@ -73,12 +73,12 @@
                                                 placeholder="09123456789" id="phone" name="phone"
                                                 value="{{ old('phone') }}" required maxlength="11">
                                         </div>
-                                        <div class="form-text">شماره موبایل خود را با ۰۹ شروع کنید</div>
+                                        <div class="form-text">{{ site_text('شماره موبایل خود را با ۰۹ شروع کنید') }}</div>
                                     </div>
 
                                     <!-- Email -->
                                     <div class="mb-4">
-                                        <label for="email" class="form-label">آدرس ایمیل *</label>
+                                        <label for="email" class="form-label">{{ site_text('آدرس ایمیل *') }}</label>
                                         <div class="input-group input-group-lg">
                                             <span
                                                 class="input-group-text bg-light rounded-start border-0 text-secondary px-3"><i
@@ -91,16 +91,16 @@
 
                                     <!-- Referral Code (Optional) -->
                                     <div class="mb-4">
-                                        <label for="other_referral_code" class="form-label">کد معرف (اختیاری)</label>
+                                        <label for="other_referral_code" class="form-label">{{ site_text('کد معرف (اختیاری)') }}</label>
                                         <div class="input-group input-group-lg">
                                             <span
                                                 class="input-group-text bg-light rounded-start border-0 text-secondary px-3"><i
                                                     class="bi bi-gift-fill"></i></span>
                                             <input type="text" class="form-control border-0 bg-light rounded-end ps-1"
-                                                placeholder="کد معرف خود را وارد کنید" id="other_referral_code"
+                                                placeholder="{{ site_text('کد معرف خود را وارد کنید') }}" id="other_referral_code"
                                                 name="other_referral_code" value="{{ old('other_referral_code') }}">
                                         </div>
-                                        <div class="form-text">اگر کد معرف دارید، اینجا وارد کنید</div>
+                                        <div class="form-text">{{ site_text('اگر کد معرف دارید، اینجا وارد کنید') }}</div>
                                     </div>
 
                                     <!-- Terms and Conditions -->
@@ -109,9 +109,8 @@
                                             <input type="checkbox" class="form-check-input" id="terms" name="terms"
                                                 required>
                                             <label class="form-check-label" for="terms">
-                                                <a href="{{ route('web.terms') }}" target="_blank">قوانین و شرایط</a> و
-                                                <a href="{{ route('web.privacy') }}" target="_blank">حریم خصوصی</a> را
-                                                مطالعه کرده و می‌پذیرم
+                                                <a href="{{ route('web.terms') }}" target="_blank">{{ site_text('قوانین و شرایط') }}</a> {{ site_text('و') }}
+                                                <a href="{{ route('web.privacy') }}" target="_blank">{{ site_text('حریم خصوصی') }}</a> {{ site_text('را مطالعه کرده و می‌پذیرم') }}
                                             </label>
                                         </div>
                                     </div>
@@ -128,7 +127,7 @@
                                     <!-- Button -->
                                     <div class="align-items-center mt-0">
                                         <div class="d-grid">
-                                            <button class="btn btn-primary mb-0" type="submit">ثبت نام</button>
+                                            <button class="btn btn-primary mb-0" type="submit">{{ site_text('ثبت نام') }}</button>
                                         </div>
                                     </div>
                                 </form>
@@ -137,13 +136,13 @@
                                 <!-- Divider -->
                                 <div class="position-relative my-4">
                                     <hr>
-                                    <p class="small position-absolute top-50 start-50 translate-middle bg-body px-5">یـا
+                                    <p class="small position-absolute top-50 start-50 translate-middle bg-body px-5">{{ site_text('یـا') }}
                                     </p>
                                 </div>
 
                                 <!-- Login link -->
                                 <div class="mt-4 text-center">
-                                    <span>قبلاً ثبت نام کرده‌اید؟ <a href="{{ route('web.login') }}">ورود</a></span>
+                                    <span>{{ site_text('قبلاً ثبت نام کرده‌اید؟') }} <a href="{{ route('web.login') }}">{{ site_text('ورود') }}</a></span>
                                 </div>
                             </div>
                         </div> <!-- Row END -->

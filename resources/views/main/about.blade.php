@@ -1,7 +1,10 @@
 @extends('layout.main.header')
+@inject('content', 'App\Services\WebsiteContentLocalization')
 @section('content')
 
-    <picture class="about-page-hero">
+    @include('main.partials.localized-hero', ['title' => 'درباره لوپ'])
+@if (app()->getLocale() === 'fa')
+<picture class="about-page-hero">
         <source
             media="(max-width: 767px)"
             srcset="{{ asset('assets/new-style/mobile/about.jpg') }}"
@@ -10,12 +13,13 @@
         >
         <img
             src="{{ asset('assets/new-style/about.jpg') }}"
-            alt="درباره لوپ"
+            alt="{{ site_text('درباره لوپ') }}"
             width="1672"
             height="941"
             fetchpriority="high"
         >
     </picture>
+@endif
 
     <section class="about-connection">
         <div class="about-connection-panel">
@@ -231,17 +235,17 @@
             <h2>{{ site_text('پشت صحنه') }} <span dir="ltr">LOOP</span></h2>
             <div class="about-behind-grid">
                 <article>
-                    <img src="{{ asset('assets/new-style/aboutsec.jpeg') }}" alt="نوآوری و طراحی در لوپ" loading="lazy">
+                    <img src="{{ asset('assets/new-style/aboutsec.jpeg') }}" alt="{{ site_text('نوآوری و طراحی در لوپ') }}" loading="lazy">
                     <h3>{{ site_text('نوآوری و طراحی') }}</h3>
                     <p>{{ site_text('ایده‌هایی که به راهکار تبدیل می‌شوند') }}</p>
                 </article>
                 <article>
-                    <img src="{{ asset('assets/new-style/academysec.jpeg') }}" alt="آموزش و توسعه در لوپ" loading="lazy">
+                    <img src="{{ asset('assets/new-style/academysec.jpeg') }}" alt="{{ site_text('آموزش و توسعه در لوپ') }}" loading="lazy">
                     <h3>{{ site_text('آموزش و توسعه') }}</h3>
                     <p>{{ site_text('سرمایه‌گذاری روی دانش، سرمایه‌گذاری روی آینده') }}</p>
                 </article>
                 <article>
-                    <img src="{{ asset('assets/new-style/service02.jpg') }}" alt="خدمات تخصصی لوپ" loading="lazy">
+                    <img src="{{ asset('assets/new-style/service02.jpg') }}" alt="{{ site_text('خدمات تخصصی لوپ') }}" loading="lazy">
                     <h3>{{ site_text('خدمات تخصصی') }}</h3>
                     <p>{{ site_text('تجهیزات پیشرفته، استانداردهای جهانی') }}</p>
                 </article>
@@ -292,20 +296,20 @@
             <div class="row">
                 <div class="col-lg-4 col-md-4 col-sm-12 col-xs-4">
                     <div class="about_thumb">
-                        <img src="{{ asset('storage/'.$about->image_path) }}" alt="{{ $about->title }}" style="height:100%; width:100%; object-fit:cover;" >
+                        <img src="{{ asset('storage/'.$about->image_path) }}" alt="{{ $content->text($about, 'title') }}" style="height:100%; width:100%; object-fit:cover;" >
                     </div>
                 </div>
                 <div class="col-lg-8 col-md-8 col-sm-12 col-xs-8">
                     <div class="section_title text_left mb-40 mt-3">
                         
                         <div class="section_main_title">
-                            <h1>{{ $about->title }}</h1>
+                            <h1>{{ $content->text($about, 'title') }}</h1>
                         </div>
                         <div class="em_bar">
                             <div class="em_bar_bg"></div>
                         </div>
                         <div class=" pt-5">
-                             {!! $about->des !!}
+                             {!! $content->richText($about, 'des') !!}
                         </div>
                     </div>
                 

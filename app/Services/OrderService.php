@@ -62,7 +62,7 @@ class OrderService
 
     private function submitOrderInTransaction(array $data, int $userId): array
     {
-        $modes=$data['delivery_mode']??['once_short'];
+        $modes = !empty($data['delivery_mode']) ? $data['delivery_mode'] : ['once_short'];
         $organizationUser=$data['user']??\App\Models\User::findOrFail($userId);
         $contractModes=array_values(array_intersect($modes,array_keys(OrganizationAgreementService::MODES)));
         if ($organizationUser->isOrganization() && $contractModes) {

@@ -155,17 +155,14 @@ class MainController extends Controller
      */
     public function faqs(Request $request)
     {
-        $query = Faq::query();
-
-        if ($request->has('search') && $request->search) {
-            $search = $request->search;
-            $query->where(function ($q) use ($search) {
-                $q->where('title', 'LIKE', "%{$search}%")
-                    ->orWhere('description', 'LIKE', "%{$search}%");
-            });
+        $faqs = Faq::query()->latest()->get();
+        $search = $request->query('search');
+        if (is_string($search) && trim($search) !== '') {
+            $content = app(\App\Services\WebsiteContentLocalization::class);
+            $search = trim($search);
+            $faqs = $faqs->filter(fn (Faq $faq) => mb_stripos($content->text($faq, 'title'), $search) !== false
+                || mb_stripos($content->text($faq, 'description'), $search) !== false);
         }
-
-        $faqs = $query->orderBy('created_at', 'desc')->get();
 
         return view('main.faqs', compact('faqs'));
     }

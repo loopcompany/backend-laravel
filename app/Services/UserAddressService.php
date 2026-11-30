@@ -6,6 +6,7 @@ use App\Helpers\Helper;
 use App\Models\Region;
 use App\Repositories\UserAddressRepository;
 use App\Models\UserAddress;
+use Illuminate\Validation\ValidationException;
 use Log;
 
 class UserAddressService
@@ -26,9 +27,19 @@ class UserAddressService
     public function createAddress(array $data, int $userId)
     {
         $data['user_id'] = $userId;
-        $data['region'] = Helper::convert($data['region']);
-        $find_region = Region::where('code', $data['region'])->first();
-        $data['region_id'] =  $find_region->id;
+        $data['region'] = Helper::convert((string) $data['region']);
+        $find_region = !empty($data['region_id'])
+            ? Region::find($data['region_id'])
+            : Region::where('code', $data['region'])->first();
+        if (!$find_region) {
+            throw ValidationException::withMessages([
+                'region' => ['منطقه انتخاب شده معتبر نیست.'],
+            ]);
+        }
+        $data['region_id'] = $find_region->id;
+        if (!empty($find_region->code)) {
+            $data['region'] = (string) $find_region->code;
+        }
         Log::info($data);
         $address = $this->repo->create($data);
 
@@ -41,6 +52,24 @@ class UserAddressService
 
         if (!$address) {
             return null;
+        }
+
+        if (array_key_exists('region', $data) || !empty($data['region_id'])) {
+            if (array_key_exists('region', $data)) {
+                $data['region'] = Helper::convert((string) $data['region']);
+            }
+            $find_region = !empty($data['region_id'])
+                ? Region::find($data['region_id'])
+                : Region::where('code', $data['region'])->first();
+            if (!$find_region) {
+                throw ValidationException::withMessages([
+                    'region' => ['منطقه انتخاب شده معتبر نیست.'],
+                ]);
+            }
+            $data['region_id'] = $find_region->id;
+            if (!empty($find_region->code)) {
+                $data['region'] = (string) $find_region->code;
+            }
         }
 
         $updatedAddress = $this->repo->update($address, $data);

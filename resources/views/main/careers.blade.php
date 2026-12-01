@@ -17,13 +17,14 @@
 
   <!-- ================= HERO ================= -->
   <section class="cr-hero" aria-label="{{ site_text('همکاری با لوپ') }}">
-    @include('main.partials.localized-hero', ['title' => 'همکاری با لوپ — آینده را با هم می‌سازیم'])
-@if (app()->getLocale() === 'fa')
-<picture>
-      <source media="(max-width: 767px)" srcset="{{ asset('assets/new-style/careers/hero-mobile.jpg') }}" width="941" height="1672">
-      <img src="{{ asset('assets/new-style/careers/hero-desktop.jpg') }}" alt="{{ site_text('همکاری با لوپ — آینده را با هم می‌سازیم') }}" width="2094" height="751" fetchpriority="high">
-    </picture>
-@endif
+    {{-- Employer artwork (2026-11-28): the LOOP team WITHOUT text; title and lead are HTML. --}}
+    @include('main.partials.site-hero', [
+      'shId' => 'careers',
+      'shClass' => 'cr-hero',
+      'shTitle' => 'همکاری با لوپ',
+      'shLead' => ['آینده را با هم می‌سازیم', 'به خانواده لوپ بپیوندید و در مسیر رشد، نوآوری و خلق ارزش، همراه ما باشید.'],
+      'shActions' => [['label' => 'ثبت درخواست همکاری', 'href' => '#apply', 'small' => true]],
+    ])
   </section>
 
   <!-- ================= INTRO ================= -->
@@ -500,7 +501,6 @@
   .cr-container{max-width:1200px; margin:0 auto; padding:0 16px;}
   .careers-page section{padding:88px 0;}
   .careers-page section.cr-hero{padding:0;}
-  .cr-hero img{width:100%;}
 
   .cr-head{text-align:center; margin-bottom:36px;}
   .cr-head h1,.cr-head h2{color:var(--text-hi); font-weight:800; font-size:clamp(24px,3vw,38px); margin:10px 0 0;}

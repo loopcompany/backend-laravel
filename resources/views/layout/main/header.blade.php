@@ -51,6 +51,7 @@
     <link rel="stylesheet" href="{{ asset('assets/jalali/jalalidatepicker.min.css') }}">
 
 <link rel="stylesheet" href="{{ asset('assets/css/loop-localization.css') }}?v=20261126">
+<link rel="stylesheet" href="{{ asset('assets/css/loop-site-hero.css') }}?v=20261201">
 </head>
 
 <body dir="{{ request()->attributes->get('site_direction', 'rtl') }}">

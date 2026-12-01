@@ -2,13 +2,23 @@
 @section('content')
 <!-- ================= HERO ================= -->
 <section class="hero">
-  @include('main.partials.localized-hero', ['title' => 'LOOP — هر راهی، به ارتباط ختم می‌شود'])
-@if (app()->getLocale() === 'fa')
-<picture>
-    <source media="(max-width: 767px)" srcset="{{ asset('assets/new-style/contact/hero-mobile.png') }}" width="864" height="1821">
-    <img class="hero-image" src="{{ asset('assets/new-style/contact/hero-desktop.png') }}" alt="{{ site_text('LOOP — هر راهی، به ارتباط ختم می‌شود') }}" width="1717" height="916" fetchpriority="high">
-  </picture>
-@endif
+  {{-- Employer artwork (2026-11-28): the Tehran skyline network WITHOUT text; title, lead and
+      the six contact points are HTML. --}}
+  @include('main.partials.site-hero', [
+    'shId' => 'contact',
+    'shClass' => 'contact-hero',
+    'shEyebrow' => 'CONNECT WITH US',
+    'shTitle' => 'هر راهی، به ارتباط ختم می‌شود',
+    'shLead' => ['راه‌های ارتباط با LOOP همیشه در دسترس شماست.'],
+    'shRule' => 'lead',
+    'shItems' => [
+      ['fa' => 'fa-globe', 'label' => 'وب سایت'],
+      ['fa' => 'fa-mobile', 'label' => 'اپلیکیشن'],
+      ['fa' => 'fa-phone', 'label' => 'تلفن'],
+      ['fa' => 'fa-paper-plane', 'label' => 'دایرکت'],
+    ],
+    'shActions' => [['label' => 'تماس با ما', 'href' => '#connect', 'small' => true]],
+  ])
 </section>
 
 <!-- ================= CONNECT METHODS ================= -->

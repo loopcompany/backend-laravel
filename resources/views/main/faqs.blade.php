@@ -1,30 +1,28 @@
 @extends('layout.main.header')
 @inject('content', 'App\Services\WebsiteContentLocalization')
 @section('content')
-    @include('main.partials.localized-hero', ['title' => 'سوالات متداول لوپ'])
-@if (app()->getLocale() === 'fa')
-<picture class="faqs-hero">
-        <source
-            media="(max-width: 767px)"
-            srcset="{{ asset('assets/new-style/mobile/faq.png') }}"
-            width="1024"
-            height="1536"
-        >
-        <img
-            src="{{ asset('assets/new-style/faq.png') }}"
-            alt="{{ site_text('سوالات متداول لوپ') }}"
-            width="1448"
-            height="1086"
-            fetchpriority="high"
-        >
-    </picture>
-@endif
+{{-- Employer artwork (2026-11-28): the blue lounge panel WITHOUT text; title, lead and the
+    four topic rows are HTML. --}}
+@include('main.partials.site-hero', [
+  'shId' => 'faqs',
+  'shClass' => 'faqs-hero',
+  'shEyebrow' => 'FAQ',
+  'shTitle' => 'سوالات متداول',
+  'shLead' => ['پاسخ پرسش‌های پرتکرار شما درباره خدمات، حساب کاربری، سفارش‌ها و سایر موضوعات را اینجا پیدا کنید.'],
+  'shItems' => [
+    ['fa' => 'fa-search', 'label' => 'جستجوی سریع'],
+    ['fa' => 'fa-comments-o', 'label' => 'پاسخ‌های شفاف'],
+    ['fa' => 'fa-file-text-o', 'label' => 'دسترسی به موضوع'],
+    ['fa' => 'fa-headphones', 'label' => 'پشتیبانی همیشگی'],
+  ],
+  'shActions' => [['label' => 'مشاهده همه سؤال‌ها', 'href' => '#accordion', 'small' => true]],
+])
     <!-- ============================================================== -->
     <!-- End Techno Breatcome Area -->
     <!-- ============================================================== -->
 
 
-    <div class="accordion_area pt-90 pb-90">
+    <div class="accordion_area pt-90 pb-90" id="accordion">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12">
@@ -147,15 +145,4 @@
             </div>
         </div>
     </div>
-    <style>
-        .faqs-hero,
-        .faqs-hero img {
-            display: block;
-            width: 100%;
-        }
-
-        .faqs-hero img {
-            height: auto;
-        }
-    </style>
 @endsection

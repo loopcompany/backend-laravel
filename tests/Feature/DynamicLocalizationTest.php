@@ -28,8 +28,10 @@ class DynamicLocalizationTest extends TestCase {
    if($locale==='en')$body->assertSee('Choose a language');
    if($locale==='ar')$body->assertSee('id="site-rtl-styles" media="all"',false);
   }
-  $this->get('/?lang=fa')->assertOk()->assertSee('new-style/hero-home.webp',false)
-   ->assertSee('new-style/windows-banner.jpg',false)->assertSee('گزینش زبان');
+  // 2026-12-01: every language, fa included, renders the shared artwork header — the baked
+  // hero images are gone from the landing page everywhere.
+  $this->get('/?lang=fa')->assertOk()->assertDontSee('new-style/hero-home.webp',false)
+   ->assertDontSee('new-style/windows-banner.jpg',false)->assertSee('گزینش زبان');
  }
  public function test_public_resources_use_editable_persian_fallback_and_never_mix_application_namespaces():void {
   LocalizationLanguage::create(['code'=>'fr','name'=>'فرانسوی','native_name'=>'Français','direction'=>'ltr','is_enabled'=>true,'sort_order'=>4]);

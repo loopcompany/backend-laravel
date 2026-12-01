@@ -2,24 +2,23 @@
 @inject('content', 'App\Services\WebsiteContentLocalization')
 @section('meta_title', site_text('مقالات و آموزش'))
 @section('content')
-    @include('main.partials.localized-hero', ['title' => 'مقالات و آموزش'])
-@if (app()->getLocale() === 'fa')
-<picture class="blogs-hero">
-        <source
-            media="(max-width: 767px)"
-            srcset="{{ asset('assets/new-style/mobile/blog.png') }}"
-            width="1024"
-            height="1536"
-        >
-        <img
-            src="{{ asset('assets/new-style/blog-hero.jpg') }}"
-            alt="{{ site_text('مقالات و آموزش لوپ') }}"
-            width="1536"
-            height="1024"
-            fetchpriority="high"
-        >
-    </picture>
-@endif
+{{-- Employer artwork (2026-11-28): the desk with the laptop and books WITHOUT text; title,
+    lead and the four topics are HTML. --}}
+@include('main.partials.site-hero', [
+  'shId' => 'blogs',
+  'shClass' => 'blogs-hero',
+  'shEyebrow' => 'BLOG',
+  'shTitle' => 'مقالات و آموزش‌ها',
+  'shLead' => ['مقالات و آموزش‌های تخصصی در حوزه فناوری، برای یادگیری، رشد و پیشرفت شما.'],
+  'shRule' => 'lead',
+  'shItems' => [
+    ['fa' => 'fa-file-text-o', 'label' => 'مقالات تخصصی'],
+    ['fa' => 'fa-graduation-cap', 'label' => 'آموزش‌ها'],
+    ['fa' => 'fa-newspaper-o', 'label' => 'اخبار فناوری'],
+    ['fa' => 'fa-book', 'label' => 'راهنماها'],
+  ],
+  'shActions' => [['label' => 'مشاهده همه مقالات', 'href' => '#blog', 'small' => true]],
+])
     <!-- ============================================================== -->
     <!-- End Techno Breatcome Area -->
     <!-- ============================================================== -->
@@ -27,7 +26,7 @@
     <!--==================================================-->
     <!----- Start Blog Area ----->
     <!--==================================================-->
-    <div class="blog_area pt-90 pb-90">
+    <div class="blog_area pt-90 pb-90" id="blog">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12">
@@ -120,16 +119,6 @@
     <!--==================================================-->
 
     <style>
-        .blogs-hero,
-        .blogs-hero img {
-            display: block;
-            width: 100%;
-        }
-
-        .blogs-hero img {
-            height: auto;
-        }
-
         .single_blog {
             background: #dca82c;
             border-radius: 10px;

@@ -10,99 +10,31 @@
 @endsection
 @section('content')
 
-
 <!-- ================= HERO ================= -->
-<section class="hero" id="hero">
-  @if (app()->getLocale() === 'fa')
-  <a
-    href="{{ rtrim(config('app.user_panel_url'), '/') }}"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="{{ site_text('ورود به پنل کاربری لوپ') }}"
-  >
-    <picture>
-      <source
-        media="(max-width: 767px)"
-        srcset="{{ asset('assets/new-style/mobile/hero-home.webp') }}"
-        width="1023"
-        height="1537"
-      >
-      <img
-        class="hero-image"
-        src="{{ asset('assets/new-style/hero-home.webp') }}"
-        alt="{{ site_text('هر اتصال، یک شروع') }}"
-        width="1774"
-        height="887"
-        fetchpriority="high"
-      >
-    </picture>
-  </a>
-  @else
-  <div class="container hero-inner">
-
-    <div class="road-wrap reveal">
-      <svg viewBox="0 0 1200 630" fill="none">
-        <defs>
-          <linearGradient id="skyGlow" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#0a1526"/>
-            <stop offset=".6" stop-color="#14263f"/>
-            <stop offset="1" stop-color="#2a3a2c" stop-opacity="0"/>
-          </linearGradient>
-          <radialGradient id="sunGlow" cx="50%" cy="52%" r="50%">
-            <stop offset="0" stop-color="#f9edc7"/>
-            <stop offset=".35" stop-color="#d9a940" stop-opacity=".6"/>
-            <stop offset="1" stop-color="#d9a940" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="roadGold" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#f9edc7"/>
-            <stop offset="1" stop-color="#c08f2b" stop-opacity=".2"/>
-          </linearGradient>
-        </defs>
-
-        <rect x="0" y="0" width="1200" height="360" fill="url(#skyGlow)"/>
-        <circle cx="600" cy="330" r="260" fill="url(#sunGlow)"/>
-
-        <!-- side walls -->
-        <polygon points="0,120 260,150 190,560 0,630" fill="#0f2038" opacity=".9"/>
-        <polygon points="1200,120 940,150 1010,560 1200,630" fill="#0f2038" opacity=".9"/>
-        <polyline points="0,120 260,150" stroke="#d9a940" stroke-width="2" opacity=".7"/>
-        <polyline points="1200,120 940,150" stroke="#d9a940" stroke-width="2" opacity=".7"/>
-
-        <!-- converging path lines -->
-        <g class="flow-line" stroke="url(#roadGold)" stroke-width="2" opacity=".8">
-          <line x1="120" y1="630" x2="560" y2="335"/>
-          <line x1="330" y1="630" x2="575" y2="335"/>
-          <line x1="600" y1="630" x2="600" y2="330"/>
-          <line x1="870" y1="630" x2="625" y2="335"/>
-          <line x1="1080" y1="630" x2="640" y2="335"/>
-        </g>
-
-        <!-- vanishing point ring -->
-        <circle class="pulse-ring" cx="600" cy="335" r="10" fill="none" stroke="#f9edc7" stroke-width="2"/>
-        <circle class="pulse-ring" cx="600" cy="335" r="34" fill="none" stroke="#d9a940" stroke-width="1.5" opacity=".6"/>
-      </svg>
-    </div>
-
-    <div class="hero-copy">
-      <div class="hero-intro">
-        <span class="eyebrow" style="direction:ltr; display:inline-flex;">LOOP</span>
-        <h1>{{ site_text('هر اتصال،') }}<br><span class="gold-text">{{ site_text('یک شروع') }}</span></h1>
-        <p>{{ site_text('LOOP جایی است که ارتباط‌ها به فرصت، اعتماد و آینده تبدیل می‌شوند.') }}</p>
-        <a href="#ecosystem" class="btn">{{ site_text('شروع مسیر') }}
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <div class="hero-tagline reveal">
-      <span>{{ site_text('با LOOP: تا بی‌نهایت در کنار هم هستیم.') }}</span>
-      <svg class="infinity" viewBox="0 0 46 22" fill="none">
-        <path d="M12 4a7 7 0 1 0 0 14 12 12 0 0 0 11-7 12 12 0 0 1 11-7 7 7 0 1 1 0 14 12 12 0 0 1-11-7 12 12 0 0 0-11-7Z" stroke="#d9a940" stroke-width="1.6"/>
-      </svg>
-    </div>
-  </div>
-  @endif
-</section>
+{{--
+  Employer artwork (2026-11-28): the sunset boulevard WITHOUT any text. Title, tagline, the
+  service device icons and the buttons are HTML below, so every language gets the same picture
+  and the words come from the admin translation panel. --}}
+@include('main.partials.site-hero', [
+  'shId' => 'home',
+  'shLogo' => true,
+  'shTitle' => 'هر اتصال، یک شروع',
+  'shLead' => ['LOOP جایی است که ارتباط‌ها به فرصت، اعتماد و آینده تبدیل می‌شوند.'],
+  'shActions' => [
+    ['label' => 'شروع مسیر', 'href' => '#ecosystem'],
+    ['label' => 'ورود به پنل کاربری لوپ', 'href' => rtrim(config('app.user_panel_url'), '/'), 'external' => true],
+  ],
+  'shItems' => [
+    ['icon' => 'device-laptop', 'label' => 'لپ تاپ'],
+    ['icon' => 'device-monitor', 'label' => 'مانیتور'],
+    ['icon' => 'device-printer', 'label' => 'پرینتر'],
+    ['icon' => 'device-case', 'label' => 'کیس'],
+    ['icon' => 'device-hard-disk', 'label' => 'هارد'],
+    ['icon' => 'device-services', 'label' => 'خدمات و تامین'],
+  ],
+  'shDivider' => true,
+  'shFoot' => 'با LOOP: تا بی‌نهایت در کنار هم هستیم.',
+])
 
 <!-- ================= ABOUT ================= -->
 <section id="about">
@@ -481,28 +413,17 @@
 </section>
 
 <!-- ================= ACADEMY BANNER ================= -->
-<section class="academy-banner reveal">
-  <div class="academy-banner-shell">
-    <div class="academy-banner-content">
-      <div class="academy-banner-dots"></div>
-      <div class="academy-banner-text">
-        <h2>{{ site_text('آکادمی لوپ') }}</h2>
-        <p class="sub">{{ site_text('دانش، کلید پیشرفت است') }}</p>
-        <p class="desc">{{ site_text('دوره‌های تخصصی از مقدماتی تا پیشرفته') }}</p>
-        <a href="{{ route('loop.learn') }}" class="btn solid">{{ site_text('مشاهده دوره‌ها') }}</a>
-      </div>
-    </div>
-    <div
-      class="academy-banner-media"
-      role="img"
-      aria-label="{{ site_text('کلاس آموزشی آکادمی لوپ') }}"
-      style="background-image:url('{{ asset('assets/new-style/academysec1.jpeg') }}')"
-    >
-      <div class="academy-banner-fade"></div>
-    </div>
+{{-- Employer artwork (2026-11-28): the free computer class WITHOUT text; heading, line and
+    button are HTML (translatable). Replaces assets/new-style/academysec1.jpeg, which was
+    referenced here but was missing from the repository. --}}
+@include('main.partials.site-hero', [
+  'shId' => 'academy',
+  'shEyebrow' => 'آکادمی لوپ',
+  'shTitle' => 'کلاس های آموزش رایگان رایانه',
+  'shLead' => ['دانش، کلید پیشرفت است', 'دوره‌های تخصصی از مقدماتی تا پیشرفته'],
+  'shActions' => [['label' => 'مشاهده دوره‌ها', 'href' => route('loop.learn')]],
+])
 
-  </div>
-</section>
 
 
 
@@ -729,33 +650,7 @@
   }
   .brand svg{width:30px; height:30px;}
 
-  /* ================= HERO ================= */
-  .hero{
-    display:block; min-height:0; padding:0;
-    background:var(--navy-950);
-  }
-  .hero > a{display:block;}
-  .hero-image{width:100%; height:auto; display:block;}
-  .hero-inner{position:relative; isolation:isolate; overflow:hidden; padding-block:clamp(72px,12vw,160px) 42px;}
-  .road-wrap{position:absolute; inset:0; z-index:-1; opacity:.48;}
-  .road-wrap svg{width:100%; height:100%;}
-  .pulse-ring{ animation:pulseRing 3.2s ease-in-out infinite; transform-origin:center; }
-  @keyframes pulseRing{
-    0%,100%{opacity:.55; transform:scale(1);}
-    50%{opacity:1; transform:scale(1.06);}
-  }
-  .flow-line{ stroke-dasharray:6 10; animation:flowMove 2.4s linear infinite; }
-  @keyframes flowMove{ to{ stroke-dashoffset:-64; } }
-
-  .hero-copy{text-align:center;}
-  .hero-intro{max-width:620px;margin-inline:auto;}
-  .hero-copy h1{font-size:clamp(28px, 3.4vw, 42px); line-height:1.22; margin:18px 0 20px;}
-  .hero-copy p{color:var(--text-mid); font-size:15px; margin-bottom:26px;}
-  .hero-tagline{
-    text-align:center; margin-top:64px; color:var(--text-lo); font-size:14px;
-    display:flex; flex-direction:column; align-items:center; gap:14px;
-  }
-  .infinity{width:46px; height:22px;}
+  /* HERO: the page header is the shared partial main.partials.site-hero (assets/css/loop-site-hero.css) */
 
   /* ================= ABOUT BANNER ================= */
   #about{
@@ -1052,134 +947,6 @@
   }
   @media (max-width:359px){
     .eco-cta .btn{flex:1 1 100%;}
-  }
-
-  /* ================= ACADEMY BANNER ================= */
-  .academy-banner{
-    position:relative;
-    overflow:hidden;
-    padding:70px 0;
-    background:
-      radial-gradient(circle at 72% 45%, rgba(17,45,72,.22), transparent 38%),
-      #030912;
-  }
-  .academy-banner-shell{
-    position:relative;
-    width:calc(100% - 64px);
-    max-width:1600px;
-    min-height:500px;
-    margin:0 auto;
-    display:grid;
-    grid-template-columns:minmax(0,4fr) minmax(360px,5fr);
-    overflow:hidden;
-    background:#040b16;
-  }
-  .academy-banner-media{
-    position:relative;
-    min-width:0;
-    background-size:cover;
-    background-repeat:no-repeat;
-    background-position:center;
-  }
-  .academy-banner-fade{
-    position:absolute;
-    inset:0;
-    pointer-events:none;
-    background:linear-gradient(90deg, transparent 0%, transparent 72%, rgba(4,11,22,.38) 88%, #040b16 100%);
-  }
-  .academy-banner-dots{
-    position:absolute; right:0; bottom:0; width:260px; height:190px; z-index:1; opacity:.3;
-    background-image:radial-gradient(rgba(217,169,64,.65) 1px, transparent 1.5px);
-    background-size:14px 14px;
-    -webkit-mask-image:linear-gradient(135deg, transparent 25%, #000 65%);
-    mask-image:linear-gradient(135deg, transparent 25%, #000 65%);
-    pointer-events:none;
-  }
-  .academy-banner-content{
-    position:relative;
-    z-index:2;
-    min-width:0;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:56px 48px;
-  }
-  .academy-banner-text{width:100%; max-width:410px; text-align:start;}
-  .academy-banner-text h2{font-size:clamp(30px,3.6vw,44px); margin:0 0 16px;}
-  .academy-banner-text .sub{font-size:clamp(18px,2vw,22px); font-weight:700; color:var(--text-hi); margin-bottom:10px;}
-  .academy-banner-text .desc{color:var(--text-mid); font-size:15.5px; line-height:1.85; margin-bottom:30px;}
-  @media (max-width:860px){
-    .academy-banner{
-      padding:12px 0 40px;
-      background:#202020;
-    }
-    .academy-banner-shell{
-      width:calc(100% - 24px);
-      min-height:0;
-      grid-template-columns:1fr;
-      overflow:hidden;
-      background:#031022;
-    }
-    .academy-banner-media{
-      z-index:1;
-      min-height:clamp(410px,118vw,520px);
-      background-position:44% center;
-    }
-    .academy-banner-fade{
-      background:linear-gradient(180deg, transparent 72%, rgba(3,16,34,.15) 90%, #031022 100%);
-    }
-    .academy-banner-content{
-      z-index:2;
-      min-height:380px;
-      margin-top:-48px;
-      padding:92px 22px 46px;
-      border-top:3px solid #e3ad3f;
-      border-radius:50% 50% 0 0 / 58px 58px 0 0;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(217,169,64,.09), transparent 31%),
-        linear-gradient(180deg,#031022 0%,#020c1c 100%);
-      box-shadow:0 -5px 18px rgba(217,169,64,.12);
-    }
-    .academy-banner-content::before,
-    .academy-banner-content::after{display:none;}
-    .academy-banner-dots{
-      right:0;
-      bottom:0;
-      width:100%;
-      height:58%;
-      opacity:.2;
-    }
-    .academy-banner-text{
-      position:relative;
-      z-index:2;
-      margin:0 auto;
-      max-width:none;
-      text-align:center;
-    }
-    .academy-banner-text h2{
-      font-size:clamp(38px,11vw,50px);
-      line-height:1.25;
-      margin-bottom:26px;
-    }
-    .academy-banner-text .sub{
-      font-size:clamp(18px,5.2vw,22px);
-      margin-bottom:12px;
-    }
-    .academy-banner-text .desc{
-      font-size:clamp(14px,4.2vw,18px);
-      font-weight:600;
-      color:var(--text-hi);
-      margin-bottom:32px;
-    }
-    .academy-banner-text .btn{
-      min-width:210px;
-      min-height:58px;
-      justify-content:center;
-      font-size:16px;
-      font-weight:700;
-      border-radius:10px;
-      box-shadow:0 8px 20px rgba(0,0,0,.3), 0 0 18px rgba(217,169,64,.12);
-    }
   }
 
   /* ================= ACADEMY DASHBOARD ================= */

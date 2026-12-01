@@ -1,24 +1,22 @@
 @extends('layout.main.header')
 @inject('content', 'App\Services\WebsiteContentLocalization')
 @section('content')
-    @include('main.partials.localized-hero', ['title' => 'حریم خصوصی'])
-@if (app()->getLocale() === 'fa')
-<picture class="privacy-hero">
-        <source
-            media="(max-width: 767px)"
-            srcset="{{ asset('assets/new-style/mobile/privacy-hero.jpg') }}"
-            width="1024"
-            height="1536"
-        >
-        <img
-            src="{{ asset('assets/new-style/privacy-hero.jpg') }}"
-            alt="{{ site_text('سیاست حریم خصوصی لوپ') }}"
-            width="1535"
-            height="1024"
-            fetchpriority="high"
-        >
-    </picture>
-@endif
+{{-- Employer artwork (2026-11-28): the vault door WITHOUT text; title and the four principles are HTML. --}}
+@include('main.partials.site-hero', [
+  'shId' => 'privacy',
+  'shClass' => 'privacy-hero',
+  'shEyebrow' => 'PRIVACY POLICY',
+  'shTitle' => 'حریم خصوصی',
+  'shTitleGold' => true,
+  'shLead' => ['ما متعهد به حفظ حریم خصوصی شما و محافظت از اطلاعات شخصی شما با بالاترین استانداردهای امنیتی هستیم.'],
+  'shRule' => 'lead',
+  'shItems' => [
+    ['icon' => 'value-lock', 'label' => 'حفاظت از اطلاعات'],
+    ['icon' => 'value-shield', 'label' => 'امنیت داده‌ها'],
+    ['icon' => 'value-fingerprint', 'label' => 'رمزنگاری'],
+    ['icon' => 'value-user-shield', 'label' => 'حفظ حریم کاربران'],
+  ],
+])
     <div class="privacy_area pt-90 pb-90">
         <div class="container">
             <div class="row">
@@ -89,16 +87,6 @@
     <!--==================================================-->
 
     <style>
-        .privacy-hero,
-        .privacy-hero img {
-            display: block;
-            width: 100%;
-        }
-
-        .privacy-hero img {
-            height: auto;
-        }
-
         .privacy_item {
             border-left: 4px solid #007bff;
             padding-left: 20px;

@@ -1,0 +1,252 @@
+/* ==========================================================================
+   Loop site page headers — "raw image + HTML text layer"
+   --------------------------------------------------------------------------
+   The employer supplies every header as raw artwork WITHOUT text, plus gold
+   icons (device icons, value icons, empty button frames, the LOOP logo and the
+   infinity line). Every word, button and label is rendered here as real HTML so
+   that it is translatable in the admin panel and follows the page direction
+   (RTL for fa/ar, LTR for en/zh/ms/fr).
+
+   Layout vocabulary (set by resources/views/main/partials/site-hero.blade.php):
+     .sh--left / .sh--right / .sh--start   physical side of the picture where its calm area is
+                                           ("start" = the side the page begins on; symmetric art)
+     .sh--dark / .sh--light                light text on a dark photo / dark text on a light photo
+     .sh--narrow                           the calm area is a narrow panel
+     .sh--panel                            the artwork has two thin gold lines across its panel
+     .sh--bottom                           a full-width strip at the bottom (icon row, foot line)
+     .sh--card                             text sits on a translucent card (busy photo)
+     --sh-ar / --sh-arm                    aspect ratio of the desktop / the mobile picture
+     --sh-pos                              object-position of the picture
+   ========================================================================== */
+
+:root {
+  --sh-navy-950: #050b16;
+  --sh-navy-900: #0a1526;
+  --sh-gold-100: #f9edc7;
+  --sh-gold-300: #ecc873;
+  --sh-gold-500: #d9a940;
+  --sh-gold-600: #d5aa65;
+  --sh-rule-gold: #daa250;   /* the employer's divider line (sampled from the PNG) */
+  --sh-text-hi: #f4f0e6;
+  --sh-text-mid: #c9d0de;
+  --sh-ink: #0b1f3a;         /* dark text on the light "terms" / "blogs" artwork */
+  --sh-ink-mid: #33415a;
+  --sh-ease: cubic-bezier(.16, .84, .32, 1);
+}
+
+/* ---- frame ---------------------------------------------------------------- */
+.sh {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; width: 100%; padding: 0; /* full-bleed; the home page pads every <section> */
+  aspect-ratio: var(--sh-ar, 2);
+  min-height: 440px; max-height: min(84vh, 780px);
+  background: var(--sh-navy-950); color: var(--sh-text-hi);
+}
+.sh > picture { position: absolute; inset: 0; display: block; z-index: 0; }
+.sh > picture img {
+  width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--sh-pos, center);
+  display: block;
+}
+
+/* Readability veil behind the text side only; the focal point stays untouched. */
+.sh::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.sh--dark.sh--left::before  { background: linear-gradient(90deg, rgba(5, 11, 22, .74) 0%, rgba(5, 11, 22, .44) 30%, rgba(5, 11, 22, 0) 58%); }
+.sh--dark.sh--right::before { background: linear-gradient(270deg, rgba(5, 11, 22, .74) 0%, rgba(5, 11, 22, .44) 30%, rgba(5, 11, 22, 0) 58%); }
+.sh--dark.sh--start::before {
+  background:
+    linear-gradient(0deg, rgba(5, 11, 22, .88) 0%, rgba(5, 11, 22, .52) 24%, rgba(5, 11, 22, 0) 50%),
+    linear-gradient(90deg, rgba(5, 11, 22, .7) 0%, rgba(5, 11, 22, .38) 32%, rgba(5, 11, 22, 0) 58%);
+}
+[dir="rtl"] .sh--dark.sh--start::before {
+  background:
+    linear-gradient(0deg, rgba(5, 11, 22, .88) 0%, rgba(5, 11, 22, .52) 24%, rgba(5, 11, 22, 0) 50%),
+    linear-gradient(270deg, rgba(5, 11, 22, .7) 0%, rgba(5, 11, 22, .38) 32%, rgba(5, 11, 22, 0) 58%);
+}
+.sh--light.sh--left::before { background: linear-gradient(90deg, rgba(255, 250, 240, .78) 0%, rgba(255, 250, 240, .42) 32%, rgba(255, 250, 240, 0) 58%); }
+.sh--light { color: var(--sh-ink); }
+.sh--card::before { background: none; }
+
+/* ---- text layer ----------------------------------------------------------- */
+/* Wider than the page .container so the text can sit inside the artwork's side panels
+   on big screens (specificity .sh .container beats the page's own .container rule). */
+.sh .container.sh__inner {
+  position: relative; z-index: 2;
+  flex: 1 0 auto; max-width: 1680px;
+  display: flex; flex-direction: column; justify-content: center;
+  padding-inline: clamp(20px, 4vw, 72px); padding-block: clamp(28px, 4vw, 56px);
+}
+.sh.sh--bottom .sh__inner { justify-content: space-between; padding-top: clamp(48px, 9vh, 96px); padding-bottom: clamp(18px, 3vh, 28px); }
+
+/* The text block is as wide as its words and anchored to the calm side by a physical
+   auto margin, so it keeps its side in RTL and LTR alike. */
+.sh__box { width: fit-content; max-width: min(560px, 48%); }
+.sh--narrow .sh__box { max-width: min(440px, 40%); }
+.sh--narrow .sh__item { width: 102px; }
+.sh--left .sh__box  { margin-right: auto; margin-left: 0; }
+.sh--right .sh__box { margin-left: auto; margin-right: 0; }
+.sh--start .sh__box { margin-inline-end: auto; margin-inline-start: 0; }
+.sh__box * { text-align: start; }
+
+/* "panel" artwork: two thin gold lines cross its panel (at 43% and 59% of the picture).
+   Three zones keep the title above the first line, the leads between them and the rest
+   below the second one. */
+.sh.sh--panel .sh__inner { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 43fr 16fr 41fr; align-items: stretch; padding-block: 0; }
+.sh--panel .sh__box--head  { align-self: end; padding-block: 24px 10px; }
+.sh--panel .sh__box--leads { align-self: center; }
+.sh--panel .sh__box--body  { align-self: start; padding-block: 16px 24px; }
+
+/* ---- brand + eyebrow ------------------------------------------------------ */
+.sh__brand { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.sh .sh__brand img { width: auto; height: 28px; max-width: none; display: block; }
+.sh__eyebrow {
+  display: inline-flex; align-items: center; gap: 12px; line-height: 1;
+  font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--sh-gold-300);
+}
+.sh--light .sh__eyebrow { color: #a9781a; }
+.sh__eyebrow::after { content: ""; flex: none; width: 46px; height: 2px; background: var(--sh-rule-gold); }
+html:lang(ar) .sh__eyebrow { letter-spacing: 0; text-transform: none; }
+html:lang(zh) .sh__eyebrow { letter-spacing: .08em; }
+
+/* ---- title + copy --------------------------------------------------------- */
+.sh__title {
+  margin: 0; color: inherit; font-family: inherit;
+  font-size: clamp(28px, 3.4vw, 46px); font-weight: 800; line-height: 1.22; letter-spacing: -.01em;
+  text-wrap: balance;
+}
+.sh--narrow .sh__title { font-size: clamp(26px, 2.9vw, 40px); }
+.sh--start .sh__title { font-size: clamp(30px, 4vw, 54px); }
+.sh__title--gold { color: var(--sh-gold-300); }
+.sh--dark .sh__title, .sh--dark .sh__lead, .sh--dark .sh__eyebrow, .sh--dark .sh__note { text-shadow: 0 2px 18px rgba(0, 0, 0, .55); }
+
+.sh__lead { margin: 0 0 10px; max-width: 46ch; font-size: clamp(14px, 1.15vw, 17px); line-height: 1.8; color: var(--sh-text-mid); }
+.sh__title + .sh__lead { margin-top: 14px; }
+.sh__rule + .sh__lead { margin-top: 0; }
+.sh--panel .sh__lead { margin: 0; }
+.sh__note { margin: 0; max-width: 44ch; font-size: 14px; line-height: 1.9; color: var(--sh-text-mid); }
+.sh--light .sh__lead, .sh--light .sh__note, .sh--light .sh__item span { color: var(--sh-ink-mid); }
+
+/* Short gold rule (the employer's divider line) under the title or under the copy. */
+.sh__rule { display: block; width: 72px; height: 2px; margin: 16px 0; background: var(--sh-rule-gold); }
+.sh__lead + .sh__rule, .sh__note + .sh__rule { margin-top: 12px; }
+
+/* ---- buttons -------------------------------------------------------------- */
+.sh__actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }
+.sh__btn {
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: flex-start; gap: 12px;
+  min-width: 200px; min-height: 48px; padding-block: 6px; padding-inline: 26px 34px; /* the inline-end room is where the frame's arrow sits */
+  border-radius: 6px; line-height: 1.3;
+  font-size: 14px; font-weight: 700; text-decoration: none;
+  color: var(--sh-gold-100);
+  transition: filter .25s var(--sh-ease), transform .25s var(--sh-ease), background .25s var(--sh-ease);
+}
+/* The employer's empty gold frame is the border; it carries the arrow on its far end
+   (← in RTL, → in LTR), so the label sits at the start and the arrow stays visible in the
+   34px end padding. */
+.sh__btn--frame { background: transparent; }
+.sh .sh__btn--frame > img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; display: block; }
+.sh__btn--frame:hover, .sh__btn--frame:focus-visible { filter: brightness(1.18); color: #fff; transform: translateY(-1px); }
+/* Gold pill (the employer's download button). */
+.sh__btn--solid {
+  justify-content: center; min-height: 54px; padding: 8px 30px; border-radius: 999px;
+  background: linear-gradient(135deg, var(--sh-gold-300), var(--sh-gold-600));
+  color: var(--sh-navy-950); font-size: 15px;
+  box-shadow: 0 10px 30px -12px rgba(217, 169, 64, .7);
+}
+.sh__btn--solid .fa { font-size: 20px; }
+.sh__btn--solid:hover, .sh__btn--solid:focus-visible { filter: brightness(1.06); transform: translateY(-1px); }
+.sh__btn--sm { min-width: 170px; min-height: 42px; font-size: 13px; padding-block: 4px; padding-inline: 22px 30px; }
+.sh--light .sh__btn { color: var(--sh-ink); }
+.sh__btn:focus-visible { outline: 2px solid var(--sh-gold-300); outline-offset: 3px; }
+.sh__btn.is-disabled { opacity: .55; cursor: not-allowed; pointer-events: none; }
+
+/* ---- icon row (employer PNGs or Font Awesome glyphs) ---------------------- */
+.sh__items { display: flex; flex-wrap: wrap; row-gap: 18px; margin: 26px 0 0; padding: 0; list-style: none; }
+.sh__item {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  width: 128px; padding-inline: 10px; text-align: center;
+}
+.sh .sh__item img { width: 44px; height: 44px; max-width: none; object-fit: contain; display: block; }
+.sh .sh__fa { height: 44px; font-size: 34px; line-height: 44px; color: var(--sh-gold-500); }
+.sh--dark .sh__item img, .sh--dark .sh__fa { filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .45)); }
+.sh__item span { font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--sh-text-mid); }
+/* The thin gold separators between neighbours, as in the employer's headers. */
+.sh__item + .sh__item::before {
+  content: ""; position: absolute; inset-inline-start: 0; top: 6px; height: 72%; width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(218, 162, 80, .6), transparent);
+}
+
+/* ---- bottom strip and foot line ------------------------------------------- */
+.sh__bottom { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.sh__bottom .sh__items { justify-content: center; margin: 0; row-gap: 22px; }
+.sh__bottom .sh__item { width: 104px; padding-inline: 6px; }
+.sh .sh__bottom .sh__item img { width: 50px; height: 50px; filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .55)); }
+.sh__bottom .sh__item span { color: var(--sh-text-hi); text-shadow: 0 1px 10px rgba(0, 0, 0, .75); }
+.sh__bottom .sh__item + .sh__item::before { display: none; }
+.sh__divider { display: flex; justify-content: center; margin-top: 22px; }
+.sh .sh__divider img { width: auto; height: 16px; max-width: none; display: block; }
+.sh__foot { width: fit-content; max-width: 100%; margin: 14px 0 0; font-size: 13px; line-height: 1.7; color: var(--sh-text-mid); }
+.sh--start .sh__foot, .sh--left .sh__foot { margin-inline-end: auto; margin-inline-start: 0; }
+.sh--right .sh__foot { margin-inline-start: auto; margin-inline-end: 0; }
+.sh--bottom .sh__foot { margin-inline: auto; margin-top: 14px; color: var(--sh-text-hi); text-shadow: 0 1px 10px rgba(0, 0, 0, .75); }
+
+/* ---- card (busy photo) ---------------------------------------------------- */
+.sh--card .sh__box {
+  padding: clamp(22px, 2.6vw, 36px) clamp(22px, 2.8vw, 40px);
+  border: 1px solid rgba(217, 169, 64, .38); border-radius: 20px;
+  background: rgba(6, 14, 28, .78);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .38);
+}
+
+/* ---- reveal animation (respects reduced motion) --------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .sh__box > *, .sh__bottom > *, .sh__foot { animation: sh-in .7s var(--sh-ease) both; }
+  .sh__box > *:nth-child(2), .sh__bottom > :nth-child(2) { animation-delay: .07s; }
+  .sh__box > *:nth-child(3) { animation-delay: .14s; }
+  .sh__box > *:nth-child(4) { animation-delay: .21s; }
+  .sh__box > *:nth-child(n+5) { animation-delay: .28s; }
+  .sh__foot { animation-delay: .3s; }
+  @keyframes sh-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+}
+
+/* ---- tablets: the picture is smaller, let the text take a little more room ---- */
+@media (max-width: 1199px) {
+  .sh__box, .sh--narrow .sh__box { max-width: 54%; }
+  .sh__item { width: 112px; }
+}
+
+/* ---- phones: the mobile artwork is a portrait version of the same picture; the
+   text moves to the (calmer) lower part under a stronger veil -------------------- */
+@media (max-width: 767px) {
+  .sh { aspect-ratio: var(--sh-arm, .5628); min-height: 560px; max-height: none; }
+  .sh .container.sh__inner { justify-content: flex-end; padding-block: 28px 26px; }
+  .sh--bottom .sh__inner { padding-top: 28px; }
+  /* Same specificity as the desktop veil rules above, otherwise they would win here. */
+  .sh--dark.sh--left::before, .sh--dark.sh--right::before,
+  .sh--dark.sh--start::before, [dir="rtl"] .sh--dark.sh--start::before {
+    background: linear-gradient(0deg, rgba(5, 11, 22, .97) 0%, rgba(5, 11, 22, .86) 34%, rgba(5, 11, 22, .58) 58%, rgba(5, 11, 22, .18) 78%, rgba(5, 11, 22, 0) 92%);
+  }
+  .sh--light.sh--left::before, .sh--light.sh--right::before, .sh--light.sh--start::before {
+    background: linear-gradient(0deg, rgba(255, 250, 240, .97) 0%, rgba(255, 250, 240, .9) 34%, rgba(255, 250, 240, .6) 58%, rgba(255, 250, 240, .18) 78%, rgba(255, 250, 240, 0) 92%);
+  }
+  .sh.sh--panel .sh__inner { display: flex; }
+  .sh .sh__box { width: 100%; max-width: 100%; margin: 0; }
+  .sh--panel .sh__box--head { padding-bottom: 0; }
+  .sh--panel .sh__box--leads { margin-bottom: 14px; }
+  .sh--panel .sh__box--body { padding-top: 0; }
+  .sh__title { font-size: clamp(26px, 7.2vw, 34px); }
+  .sh--start .sh__title, .sh--narrow .sh__title { font-size: clamp(26px, 7.2vw, 34px); }
+  .sh__lead { font-size: 14.5px; }
+  .sh__actions { width: 100%; }
+  .sh__btn { flex: 1 1 100%; justify-content: space-between; }
+  .sh__btn--solid { justify-content: center; }
+  .sh__item { flex: 1 1 30%; width: auto; min-width: 96px; padding-inline: 6px; }
+  .sh__item + .sh__item::before { display: none; }
+  .sh__bottom .sh__item { flex: 0 1 33.33%; }
+  .sh--card .sh__box {
+    padding: 0; border: 0; border-radius: 0; background: transparent;
+    -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+  }
+}

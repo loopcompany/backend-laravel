@@ -1,24 +1,22 @@
 @extends('layout.main.header')
 @inject('content', 'App\Services\WebsiteContentLocalization')
 @section('content')
-    @include('main.partials.localized-hero', ['title' => 'قوانین و مقررات لوپ'])
-@if (app()->getLocale() === 'fa')
-<picture class="terms-hero">
-        <source
-            media="(max-width: 767px)"
-            srcset="{{ asset('assets/new-style/mobile/rule.png') }}"
-            width="1024"
-            height="1536"
-        >
-        <img
-            src="{{ asset('assets/new-style/rule.png') }}"
-            alt="{{ site_text('قوانین و مقررات لوپ') }}"
-            width="1983"
-            height="793"
-            fetchpriority="high"
-        >
-    </picture>
-@endif
+{{-- Employer artwork (2026-11-28): the marble stand WITHOUT text; title, lead and the four
+    values on their gold stands are HTML. --}}
+@include('main.partials.site-hero', [
+  'shId' => 'terms',
+  'shClass' => 'terms-hero',
+  'shEyebrow' => 'LOOP',
+  'shTitle' => 'قوانین و مقررات',
+  'shRule' => 'title',
+  'shLead' => ['با استفاده از خدمات و محصولات LOOP قوانین و مقررات زیر خوانده و پذیرفته می‌کنید'],
+  'shItems' => [
+    ['icon' => 'value-shield', 'label' => 'شفافیت'],
+    ['icon' => 'value-user-shield', 'label' => 'مسئولیت‌پذیری'],
+    ['icon' => 'value-scales', 'label' => 'استفاده منصفانه'],
+    ['icon' => 'value-lock', 'label' => 'امنیت'],
+  ],
+])
 
     <div class="terms_area pt-90 pb-90">
         <div class="container">
@@ -122,16 +120,6 @@
     <!--==================================================-->
 
     <style>
-        .terms-hero,
-        .terms-hero img {
-            display: block;
-            width: 100%;
-        }
-
-        .terms-hero img {
-            height: auto;
-        }
-
         .terms_item {
             border: 1px solid #dca82c;
             border-radius: 8px;

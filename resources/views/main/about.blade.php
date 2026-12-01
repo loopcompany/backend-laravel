@@ -2,26 +2,17 @@
 @inject('content', 'App\Services\WebsiteContentLocalization')
 @section('content')
 
-    @include('main.partials.localized-hero', ['title' => 'درباره لوپ'])
-@if (app()->getLocale() === 'fa')
-<picture class="about-page-hero">
-        <source
-            media="(max-width: 767px)"
-            srcset="{{ asset('assets/new-style/mobile/about.jpg') }}"
-            width="1024"
-            height="1536"
-        >
-        <img
-            src="{{ asset('assets/new-style/about.jpg') }}"
-            alt="{{ site_text('درباره لوپ') }}"
-            width="1672"
-            height="941"
-            fetchpriority="high"
-        >
-    </picture>
-@endif
+    {{-- Employer artwork (2026-11-28): the LOOP office WITHOUT text; logo, title and copy are HTML. --}}
+    @include('main.partials.site-hero', [
+      'shId' => 'about',
+      'shClass' => 'about-page-hero',
+      'shTitle' => 'نوآوری برای فردا',
+      'shLead' => ['ما یک شرکت نیستیم…', 'ما یک اکوسیستم خلاق کردیم'],
+      'shNote' => 'در لوپ هرچه چیز به هم متصل است! از اولین کلیک تا خدمات، آموزش، پشتیبانی و رشد یک حلقه کامل و بی‌نهایت برای تجربه‌ای بی‌نقص',
+      'shActions' => [['label' => 'هر اتصال، آغاز یک تجربه جدید است.', 'href' => '#about-connection', 'small' => true]],
+    ])
 
-    <section class="about-connection">
+    <section class="about-connection" id="about-connection">
         <div class="about-connection-panel">
             <h1>{{ site_text('هر اتصال، آغاز یک تجربه جدید است.') }}</h1>
             <p lang="en" dir="ltr">Every connection is the beginning of a new experience.</p>
@@ -339,16 +330,6 @@
     <!--==================================================-->
 
     <style>
-        .about-page-hero,
-        .about-page-hero img {
-            display: block;
-            width: 100%;
-        }
-
-        .about-page-hero img {
-            height: auto;
-        }
-
         .about-connection {
             width: 100%;
             padding: 110px 0;

@@ -27,23 +27,32 @@
 @endphp
 <section id="windows-app">
   <div class="win-wide">
-    <div class="win-banner reveal @if(app()->getLocale() !== 'fa') win-banner-localized @endif">
-      @if (app()->getLocale() === 'fa')
-      <img src="{{ asset('assets/new-style/windows-banner.jpg') }}" width="1774" height="887" loading="lazy"
-           alt="{{ site_text('نسخه ویندوز لوپ') }}">
-      @else
-        <h2>{{ site_text('نسخه ویندوز لوپ') }}</h2>
-      @endif
-      {{-- ناحیه‌ی کلیک روی دکمه‌ی «دانلود نسخه ویندوز» داخل تصویر: روی ویندوز مستقیم نسخه‌ی پیشنهادی را دانلود می‌کند --}}
-      @if ($siteDownloadsPaused)
-        <a href="#" class="win-banner-hotspot" aria-disabled="true" aria-label="{{ site_text('دانلود نسخه ویندوز لوپ') }}">
-      @elseif ($winDetected['is_windows'])
-        <a href="{{ $suggestedBuild['url'] }}" download class="win-banner-hotspot" aria-label="{{ site_text('دانلود نسخه ویندوز لوپ') }}">
-      @else
-        <a href="#windows-downloads" class="win-banner-hotspot" aria-label="{{ site_text('دانلود نسخه ویندوز لوپ') }}">
-      @endif
-      @if(app()->getLocale() !== 'fa'){{ site_text('دانلود نسخه ویندوز لوپ') }}@endif</a>
-    </div>
+    {{-- Employer artwork (2026-11-28): the laptop on the desk WITHOUT text. The heading, the
+        three feature chips and the download button are HTML so they translate with the site.
+        The download link keeps the previous behaviour: paused → inert, Windows → suggested
+        build, anything else → scroll to the build list. --}}
+    @include('main.partials.site-hero', [
+      'shId' => 'windows',
+      'shClass' => 'win-banner',
+      'shEyebrow' => 'LOOP FOR WINDOWS',
+      'shTitle' => 'نسخه نرم افزار ویندوز لوپ',
+      'shLead' => ['تجربیات یکپارچه از خدمات و محصولات لوپ در یک برنامه'],
+      'shItems' => [
+        ['fa' => 'fa-bolt', 'label' => 'دسترسی سریع و آسان'],
+        ['fa' => 'fa-window-maximize', 'label' => 'رابط کاربری اختصاصی برای رایانه'],
+        ['fa' => 'fa-shield', 'label' => 'امنیت بالا و عملکرد پایدار'],
+      ],
+      'shActions' => [[
+        'label' => 'دانلود نسخه ویندوز لوپ',
+        'style' => 'solid',
+        'icon' => 'fa-windows',
+        'href' => $siteDownloadsPaused ? '#' : ($winDetected['is_windows'] ? $suggestedBuild['url'] : '#windows-downloads'),
+        'download' => !$siteDownloadsPaused && $winDetected['is_windows'],
+        'disabled' => $siteDownloadsPaused,
+      ]],
+      'shFoot' => 'نسخه نرم‌افزار:',
+      'shFootNote' => $suggestedBuild['version'],
+    ])
 
     <div id="windows-downloads" class="win-downloads reveal">
       @foreach ($windowsBuilds as $build)
@@ -75,17 +84,12 @@
   #windows-app{position:relative; padding:60px 0 120px; background:linear-gradient(180deg,#04070c,#071226 50%,#04070c);}
   .win-wide{width:calc(100% - 70px); max-width:1280px; margin:0 auto;}
 
+  /* The banner itself is the shared page header (main.partials.site-hero); only its card look lives here. */
   .win-banner{
     position:relative; border-radius:22px; overflow:hidden;
     border:1px solid rgba(217,169,64,.45);
     box-shadow:0 20px 40px rgba(0,0,0,.4), 0 30px 60px -22px rgba(217,169,64,.18);
   }
-  .win-banner img{width:100%; height:auto; display:block;}
-  .win-banner-localized{padding:clamp(32px,7vw,88px) 20px;text-align:center;background:radial-gradient(ellipse at top,#243e5c,#071426 75%);}
-  .win-banner-localized .win-banner-hotspot{position:static;display:inline-block;width:auto;height:auto;margin-top:16px;padding:12px 20px;color:var(--gold-300);border:1px solid currentColor;}
-  /* مختصات دکمه‌ی طلایی در تصویر ۱۷۷۴×۸۸۷ (x: 128–493 ، y: 586–659) */
-  .win-banner-hotspot{position:absolute; left:7.2%; top:66.1%; width:20.6%; height:8.3%; border-radius:999px;}
-  .win-banner-hotspot:focus-visible{outline:2px solid var(--gold-300); outline-offset:3px;}
 
   .win-downloads{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:26px; scroll-margin-top:120px;}
   .win-dl{
@@ -162,10 +166,11 @@
       target.classList.add('is-suggested');
       document.getElementById('win-detected-os').textContent = labels[os] + ' (' + labels[bits] + ')';
 
-      const hotspot = document.querySelector('.win-banner-hotspot');
-      if (target.hasAttribute('download')) {
-        hotspot.href = target.href;
-        hotspot.setAttribute('download', '');
+      // The banner button (shared header partial) follows the refined suggestion too.
+      const bannerButton = document.querySelector('#windows-hero .sh__btn');
+      if (bannerButton && target.hasAttribute('download')) {
+        bannerButton.href = target.href;
+        bannerButton.setAttribute('download', '');
       }
     }
 

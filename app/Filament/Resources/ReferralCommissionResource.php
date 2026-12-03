@@ -56,6 +56,7 @@ class ReferralCommissionResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(fn ($query) => $query->with(['user', 'order']))
             ->defaultSort('id', 'desc')
             ->columns([
                 Tables\Columns\TextColumn::make('order_id')->label('شماره سفارش')->searchable()->sortable(),
@@ -65,7 +66,7 @@ class ReferralCommissionResource extends Resource
                 Tables\Columns\TextColumn::make('order_amount')->label('مبلغ مبنا')->formatStateUsing(fn ($state) => number_format($state) . ' تومان'),
                 Tables\Columns\TextColumn::make('commission_amount')->label('پورسانت')->formatStateUsing(fn ($state) => number_format($state) . ' تومان')->sortable(),
                 Tables\Columns\TextColumn::make('status')->label('وضعیت')
-                    ->formatStateUsing(fn ($state) => ReferralCommission::STATUSES[$state] ?? $state)
+                    ->formatStateUsing(fn (ReferralCommission $record) => $record->statusLabel())
                     ->badge()
                     ->color(fn ($state) => match ($state) {
                         ReferralCommission::STATUS_AVAILABLE => 'success',
@@ -87,16 +88,9 @@ class ReferralCommissionResource extends Resource
                     ->visible(fn ($record)=>!$record->settled_at && auth('admin')->user()?->can('edit-referral-withdrawals'))
                     ->authorize(fn()=>auth('admin')->user()?->can('edit-referral-withdrawals') ?? false)
                     ->form([\Filament\Forms\Components\TextInput::make('amount')->label('پورسانت نهایی (تومان)')->numeric()->integer()->minValue(0)->required()])
-                    ->action(function ($record,$data) {
-                        \Illuminate\Support\Facades\DB::transaction(function () use ($record,$data) {
-                            \App\Models\User::lockForUpdate()->findOrFail($record->user_id);
-                            $record=$record->fresh();
-                            abort_if($record->settled_at,422);
-                            // Preserve the consumed code; manual settlement is an audited commission override.
-                            $record->forceFill(['commission_amount'=>(int)$data['amount'],'calculation_note'=>'مبلغ دستی مدیریت'])->save();
-                            app(\App\Services\ReferralAgentService::class)->settleManual($record,(int)$data['amount']);
-                        });
-                    }),
+                    ->action(fn (ReferralCommission $record, array $data) =>
+                        app(\App\Services\ReferralAgentService::class)->settleManual($record, (int) $data['amount'])),
+
             ])
             ->filters([
                 Tables\Filters\SelectFilter::make('status')->label('وضعیت')->options(ReferralCommission::STATUSES),

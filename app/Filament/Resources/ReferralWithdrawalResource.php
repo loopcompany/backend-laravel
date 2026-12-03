@@ -4,6 +4,9 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\ReferralWithdrawalResource\Pages;
 use App\Models\ReferralWithdrawal;
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use App\Traits\HasFilamentPermissions;
 use Filament\Forms;
 use Filament\Notifications\Notification;
@@ -104,7 +107,7 @@ class ReferralWithdrawalResource extends Resource
                     ->visible(fn (ReferralWithdrawal $r) => $r->status === ReferralWithdrawal::STATUS_PENDING && $r->method === ReferralWithdrawal::METHOD_SHEBA && static::canEdit($r))
                     ->requiresConfirmation()
                     ->action(function (ReferralWithdrawal $record) {
-                        $record->update(['status' => ReferralWithdrawal::STATUS_APPROVED]);
+                        self::transition($record, [ReferralWithdrawal::STATUS_PENDING], ['status' => ReferralWithdrawal::STATUS_APPROVED]);
                         Notification::make()->title('درخواست تأیید شد.')->success()->send();
                     }),
                 Tables\Actions\Action::make('pay')
@@ -114,7 +117,7 @@ class ReferralWithdrawalResource extends Resource
                     ->visible(fn (ReferralWithdrawal $r) => $open($r) && static::canEdit($r))
                     ->form([Forms\Components\TextInput::make('tracking_code')->label('کد پیگیری واریز')->required()->maxLength(100)])
                     ->action(function (ReferralWithdrawal $record, array $data) {
-                        $record->update([
+                        self::transition($record, [ReferralWithdrawal::STATUS_PENDING, ReferralWithdrawal::STATUS_APPROVED], [
                             'status' => ReferralWithdrawal::STATUS_PAID,
                             'tracking_code' => $data['tracking_code'],
                             'processed_at' => now(),
@@ -128,7 +131,7 @@ class ReferralWithdrawalResource extends Resource
                     ->visible(fn (ReferralWithdrawal $r) => $open($r) && static::canEdit($r))
                     ->form([Forms\Components\Textarea::make('admin_note')->label('دلیل رد')->required()->rows(2)])
                     ->action(function (ReferralWithdrawal $record, array $data) {
-                        $record->update([
+                        self::transition($record, [ReferralWithdrawal::STATUS_PENDING, ReferralWithdrawal::STATUS_APPROVED], [
                             'status' => ReferralWithdrawal::STATUS_REJECTED,
                             'admin_note' => $data['admin_note'],
                             'processed_at' => now(),
@@ -136,6 +139,20 @@ class ReferralWithdrawalResource extends Resource
                         Notification::make()->title('درخواست رد شد؛ مبلغ به موجودی مأمور برگشت.')->success()->send();
                     }),
             ]);
+    }
+
+    private static function transition(ReferralWithdrawal $record, array $allowed, array $attributes): void
+    {
+        abort_unless(auth('admin')->user()?->is_active && static::canEdit($record), 403);
+
+        DB::transaction(function () use ($record, $allowed, $attributes) {
+            User::lockForUpdate()->findOrFail($record->user_id);
+            $current = ReferralWithdrawal::lockForUpdate()->findOrFail($record->id);
+            if ($current->method !== ReferralWithdrawal::METHOD_SHEBA || !in_array($current->status, $allowed, true)) {
+                throw ValidationException::withMessages(['status' => 'وضعیت درخواست تغییر کرده است. فهرست را دوباره بارگذاری کنید.']);
+            }
+            $current->update($attributes);
+        }, 3);
     }
 
     public static function getPages(): array

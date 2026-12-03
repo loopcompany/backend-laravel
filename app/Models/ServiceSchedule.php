@@ -48,6 +48,18 @@ class ServiceSchedule extends Model
         return $query->where('term_type', $termType);
     }
 
+    public function scopeWithinVisitHours($query)
+    {
+        $hours = AppSetting::serviceHours();
+
+        return $query->where(function ($query) use ($hours) {
+            $query->whereNull('start_time')->orWhere(function ($query) use ($hours) {
+                $query->whereTime('start_time', '>=', $hours['field_visit_start'])
+                    ->whereTime('start_time', '<', $hours['field_visit_end']);
+            });
+        });
+    }
+
     /**
      * مرتب‌سازی بر اساس sort_order
      */

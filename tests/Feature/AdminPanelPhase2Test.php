@@ -45,6 +45,57 @@ class AdminPanelPhase2Test extends TestCase
         $this->actingAs($admin, 'admin');
     }
 
+    public function test_order_panel_registers_verifies_and_addresses_a_new_customer_with_the_shared_services(): void
+    {
+        $sms = new class extends \Tests\Fakes\FakeSmsService {
+            public bool $passwordSent = false;
+
+            public function sendSecurePassword(string $phone, string $password): bool
+            {
+                return $this->passwordSent = true;
+            }
+        };
+        $this->app->instance(\App\Services\SmsService::class, $sms);
+        $province = \App\Models\Province::create(['title' => 'تهران', 'code' => '021']);
+        $city = \App\Models\City::create(['title' => 'تهران', 'province_id' => $province->id]);
+        $region = \App\Models\Region::create(['title' => 'منطقه ۱۸', 'code' => '18', 'city_id' => $city->id]);
+        $location = ['province_id' => $province->id, 'city_id' => $city->id, 'region_id' => $region->id];
+        $phone = '09121113344';
+        $page = Livewire::test(Resources\OrderResource\Pages\CreateOrderCustom::class)
+            ->callAction('registerCustomer', $location + [
+                'name' => 'کاربر', 'last_name' => 'آزمایشی', 'phone' => $phone,
+                'melicode' => '1234567891', 'email' => 'assisted@example.test', 'registration_method' => 5,
+            ])->assertHasNoActionErrors();
+        $user = \App\Models\User::where('phone', $phone)->firstOrFail();
+        $this->assertSame(5, (int) $user->registration_method);
+        $this->assertNull($user->phone_verified_at);
+        $this->assertNotNull($sms->lastCodeFor($phone));
+        $page->assertSet('data.user_id', $user->id)
+            ->callAction('verifyCustomerPhone', ['verification_code' => $sms->lastCodeFor($phone)])
+            ->assertHasNoActionErrors();
+        $this->assertNotNull($user->fresh()->phone_verified_at);
+        $this->assertTrue($sms->passwordSent);
+        $page->callFormComponentAction('user_address_id', 'createOption', $location + [
+            'title' => 'منزل', 'fname' => 'کاربر', 'lname' => 'آزمایشی', 'mobile' => $phone,
+            'number' => '۱۲', 'unit' => '۲', 'floor' => '۱',
+            'address' => 'تهران خیابان نمونه کوچه آزمایش پلاک دوازده واحد دو',
+        ])->assertHasNoFormComponentActionErrors();
+        $address = \App\Models\UserAddress::where('user_id', $user->id)->firstOrFail();
+        $this->assertSame($region->id, (int) $address->region_id);
+        $this->assertSame('12', (string) $address->number);
+        $page->assertSet('data.user_address_id', $address->id)
+            ->fillForm([
+                'description' => 'ثبت سفارش توسط اپراتور',
+                'category_id' => $this->makeCategory(),
+                'date' => now()->addDay()->toDateString(),
+                'time' => array_key_first(Order::DISPATCH_TIME_SLOTS),
+            ])->call('create')->assertHasNoFormErrors();
+        $this->assertDatabaseHas('orders', [
+            'user_id' => $user->id, 'user_address_id' => $address->id, 'payment_status' => 0,
+            'des' => 'ثبت سفارش توسط اپراتور',
+        ]);
+    }
+
     private function procurementOrder(): Order
     {
         $user = $this->makeUser(['account_type' => 'company']);
@@ -181,6 +232,10 @@ class AdminPanelPhase2Test extends TestCase
             ->assertHasNoTableActionErrors();
         $this->assertTrue($orgUser->fresh()->is_referral_agent);
         $this->assertFalse(ReferralCode::where('user_id', $orgUser->id)->exists());
+        Livewire::test(ListUsers::class)
+            ->mountTableAction('purchase_agent_wallet', $orgUser->fresh())
+            ->assertSee('در انتظار تسویهٔ سفارش')
+            ->assertSee('برداشت شبا در جریان');
 
         // صف برداشت: ثبت واریز
         $withdrawal = ReferralWithdrawal::create(['user_id' => $orgUser->id, 'amount' => 100000, 'method' => 'sheba', 'status' => 'pending', 'sheba_number' => 'IR062960000000100324200001']);

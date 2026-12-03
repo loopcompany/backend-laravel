@@ -58,7 +58,7 @@ class PhoneVerificationService
                 }
 
                 // Verify phone
-                $verified = $this->userRepository->verifyPhone($phone);
+                $verified = $this->userRepository->verifyPhone($phone, $user->phone_verify_code);
 
                 if (!$verified) {
                     throw new Exception('Failed to update verification status');

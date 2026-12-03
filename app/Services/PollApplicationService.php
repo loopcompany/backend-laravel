@@ -3,7 +3,8 @@
 namespace App\Services;
 
 use App\DTOs\PollApplicationDTO;
-use App\Models\PollApplication;
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use App\Repositories\PollApplicationRepository;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
@@ -18,13 +19,14 @@ class PollApplicationService
      */
     public function submitPoll(PollApplicationDTO $dto): array
     {
-        // Check if user has already submitted
-        if ($this->repository->hasUserSubmitted($dto->userId)) {
-            throw new \InvalidArgumentException('شما قبلاً در نظرسنجی شرکت کرده‌اید.');
-        }
+        $poll = DB::transaction(function () use ($dto) {
+            User::query()->lockForUpdate()->findOrFail($dto->userId);
+            if ($this->repository->hasUserSubmitted($dto->userId)) {
+                throw new \InvalidArgumentException('شما قبلاً در نظرسنجی شرکت کرده‌اید.');
+            }
 
-        // Store the poll
-        $poll = $this->repository->store($dto);
+            return $this->repository->store($dto);
+        });
 
         return [
             'message' => 'نظرسنجی شما با موفقیت ثبت شد.',

@@ -30,11 +30,16 @@ class OrderSettlementService
         return max(0, $received - $reimbursed);
     }
 
+    public function pendingReceiptAmount(Order $order): int
+    {
+        return (int) $order->receipts()->where('status', 'pending')->sum('amount');
+    }
+
     public function summary(Order $order): array
     {
         $total = $this->total($order);
         $paid = $this->paid($order);
-        $pending = (int) OrderReceipt::where('order_id', $order->id)->where('status', 'pending')->sum('amount');
+        $pending = $this->pendingReceiptAmount($order);
         return ['order_id' => $order->id, 'currency' => 'IRT', 'total' => $total, 'paid' => $paid, 'pending' => $pending,
             'remaining' => max(0, $total - $paid), 'recordable' => max(0, $total - $paid - $pending), 'settled_at' => $order->settled_at,
             'receipts' => OrderReceipt::where('order_id', $order->id)->orderByDesc('id')->get()];
@@ -100,7 +105,11 @@ class OrderSettlementService
             if ($approved && $receipt->amount > max(0, $this->total($order) - $this->paid($order))) $this->invalid('مبلغ دریافت از بدهی فعلی بیشتر است؛ ابتدا مغایرت پرداخت بررسی شود.');
             $receipt->update(['status' => $approved ? 'approved' : 'rejected', 'reviewed_by' => $admin->id, 'reviewed_at' => now(), 'review_note' => $note]);
             $this->audit($order, $admin, $approved ? 'receipt_approved' : 'receipt_rejected', $note, ['receipt_id' => $receipt->id]);
-            if ($approved) $this->credit($order, $receipt);
+            if ($approved) {
+                $this->credit($order, $receipt);
+            } else {
+                $this->reconcile($order, $admin);
+            }
             return $receipt;
         }, 3);
     }

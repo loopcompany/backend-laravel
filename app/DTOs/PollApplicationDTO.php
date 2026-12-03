@@ -6,9 +6,9 @@ class PollApplicationDTO
 {
     public function __construct(
         public readonly int $userId,
-        public readonly string $appRate,
-        public readonly string $techRate,
-        public readonly string $supportRate,
+        public readonly ?string $appRate,
+        public readonly ?string $techRate,
+        public readonly ?string $supportRate,
         public readonly ?string $description = null
     ) {}
 
@@ -16,9 +16,9 @@ class PollApplicationDTO
     {
         return new self(
             userId: $userId,
-            appRate: $data['app_rate'],
-            techRate: $data['tech_rate'],
-            supportRate: $data['support_rate'],
+            appRate: $data['app_rate'] ?? null,
+            techRate: $data['tech_rate'] ?? null,
+            supportRate: $data['support_rate'] ?? null,
             description: $data['description'] ?? null
         );
     }

@@ -33,6 +33,21 @@ class AppSetting extends Model
         self::TECHNICIAN_REQUOTE_LIMIT_PERCENT => 0,
     ];
 
+    public const SERVICE_HOURS_DEFAULTS = [
+        'order_support_start' => '09:00',
+        'order_support_end' => '20:00',
+        'field_visit_start' => '10:00',
+        'field_visit_end' => '18:00',
+        'after_hours_order_sms' => '',
+    ];
+
+    public static function serviceHours(): array
+    {
+        return collect(self::SERVICE_HOURS_DEFAULTS)
+            ->map(static fn (string $default, string $key) => (string) self::get($key, $default))
+            ->all();
+    }
+
     private const CACHE_KEY = 'app-settings';
 
     protected $fillable = ['key', 'value'];

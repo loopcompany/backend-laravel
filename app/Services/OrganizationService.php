@@ -80,6 +80,8 @@ class OrganizationService
                     'manager_birthdate' => $birthdate,
                     'province_id' => $user?->province_id,
                     'city_id' => $user?->city_id,
+                    'city' => $user?->city,
+                    'region' => $user?->region,
                     'region_id' => $user?->region_id,
                     'postal_code' => $user?->postal_code,
                     // درخواست ویرایش قدیمی (صف تأیید پیشین) — برای سازگاری نسخه‌های قبلی اپ

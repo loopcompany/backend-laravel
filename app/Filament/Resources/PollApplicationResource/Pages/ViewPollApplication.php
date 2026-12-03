@@ -67,7 +67,8 @@ class ViewPollApplication extends ViewRecord
                                 default => 'gray',
                             }),
                     ])
-                    ->columns(3),
+                    ->columns(3)
+                    ->visible(fn (): bool => $this->record->app_rate !== null),
 
                 Infolists\Components\Section::make('نظرات و توضیحات')
                     ->schema([
@@ -106,7 +107,8 @@ class ViewPollApplication extends ViewRecord
                                 'ضعیف' => 'danger',
                                 default => 'gray',
                             }),
-                    ]),
+                    ])
+                    ->visible(fn (): bool => $this->record->app_rate !== null),
             ]);
     }
 }

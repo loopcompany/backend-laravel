@@ -69,6 +69,7 @@ class PollApplicationResource extends Resource
                             'متوسط' => 'متوسط',
                             'ضعیف' => 'ضعیف',
                         ])
+                        ->visible(fn (?PollApplication $record): bool => !$record || $record->app_rate !== null)
                         ->required()
                         ->label('امتیاز اپلیکیشن'),
                         
@@ -78,6 +79,7 @@ class PollApplicationResource extends Resource
                             'متوسط' => 'متوسط',
                             'ضعیف' => 'ضعیف',
                         ])
+                        ->visible(fn (?PollApplication $record): bool => !$record || $record->app_rate !== null)
                         ->required()
                         ->label('امتیاز تکنسین'),
                         
@@ -87,6 +89,7 @@ class PollApplicationResource extends Resource
                             'متوسط' => 'متوسط',
                             'ضعیف' => 'ضعیف',
                         ])
+                        ->visible(fn (?PollApplication $record): bool => !$record || $record->app_rate !== null)
                         ->required()
                         ->label('امتیاز پشتیبانی'),
                         

@@ -70,6 +70,11 @@ class ServiceScheduleResource extends Resource
                     ->helperText('مقدار منحصر به فرد برای این گزینه (مثلاً: 60_days_every_15)')
                     ->columnSpanFull(),
 
+                Forms\Components\TimePicker::make('start_time')
+                    ->label('ساعت شروع مراجعه')
+                    ->seconds(false)
+                    ->visible(fn ($get) => $get('type') === 'time'),
+
                 Forms\Components\TextInput::make('sort_order')
                     ->label('ترتیب نمایش')
                     ->numeric()
@@ -125,6 +130,11 @@ class ServiceScheduleResource extends Resource
                     ->searchable()
                     ->toggleable(isToggledHiddenByDefault: true),
 
+                Tables\Columns\TextColumn::make('start_time')
+                    ->label('ساعت شروع')
+                    ->time('H:i')
+                    ->sortable(),
+
                 Tables\Columns\TextColumn::make('sort_order')
                     ->label('ترتیب')
                     ->numeric()
@@ -171,8 +181,11 @@ class ServiceScheduleResource extends Resource
             ->bulkActions([
                 // حذف bulk actions
             ])
-            ->defaultSort('type')
-            ->defaultSort('sort_order');
+            ->defaultSort(fn (Builder $query) => $query
+                ->orderBy('type')
+                ->orderBy('term_type')
+                ->orderBy('sort_order')
+                ->orderBy('start_time'));
     }
 
     public static function getRelations(): array

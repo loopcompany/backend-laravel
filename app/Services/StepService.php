@@ -204,6 +204,7 @@ class StepService
         // دریافت گزینه‌های ساعت برای بلند مدت
         $longTermTimes = ServiceSchedule::active()
             ->ofType('time')
+            ->withinVisitHours()
             ->forTerm('long_term')
             ->ordered()
             ->get(['id', 'label', 'value', 'start_time'])
@@ -220,6 +221,7 @@ class StepService
         // دریافت گزینه‌های ساعت برای کوتاه مدت
         $shortTermTimes = ServiceSchedule::active()
             ->ofType('time')
+            ->withinVisitHours()
             ->forTerm('short_term')
             ->ordered()
             ->get(['id', 'label', 'value', 'start_time'])

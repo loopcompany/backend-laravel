@@ -2,7 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Models\{About, Blog, Faq, Privacy, Term};
+use App\Models\{About, Blog, Faq, OrganizationTerm, Privacy, Term, Warranty, WarrantyCategory};
 use App\Services\{LocalizationCatalog, WebsiteContentLocalization};
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -23,6 +23,9 @@ class SeedWebsiteContentTranslations extends Command
                 Faq::class => ['title', 'description'],
                 Privacy::class => ['title', 'description'],
                 Term::class => ['title', 'description'],
+                OrganizationTerm::class => ['title', 'description'],
+                Warranty::class => ['title', 'description'],
+                WarrantyCategory::class => ['title', 'description'],
             ];
             foreach ($fields as $model => $columns) {
                 foreach ($model::query()->lazyById() as $record) {

@@ -116,6 +116,9 @@ class ReferralAgentService
             'commission_mode' => 'table',
             'available_balance' => $balances['available'],
             'pending_balance' => $balances['pending'],
+            'pending_order_settlement_balance' => $balances['pending'] - $balances['pending_admin'],
+            'pending_admin_approval_balance' => $balances['pending_admin'],
+            'reserved_withdrawal_balance' => $balances['reserved'],
             'total_earned' => $balances['earned'],
             'total_withdrawn' => $balances['withdrawn'],
             'total_offset' => $balances['offset'],
@@ -124,17 +127,20 @@ class ReferralAgentService
         ];
     }
 
-    /** @return array{available: int, pending: int, earned: int, withdrawn: int, offset: int, reserved: int} */
+    /** @return array{available: int, pending: int, pending_admin: int, earned: int, withdrawn: int, offset: int, reserved: int} */
     public function balances(User $user): array
     {
-        $commissions = ReferralCommission::query()->where('user_id', $user->id)
-            ->selectRaw('status, SUM(commission_amount) as total')->groupBy('status')->pluck('total', 'status');
+        $commissions = ReferralCommission::query()->where('referral_commissions.user_id', $user->id)
+            ->leftJoin('orders', 'orders.id', '=', 'referral_commissions.order_id')
+            ->selectRaw('referral_commissions.status, SUM(commission_amount) as total')
+            ->selectRaw('SUM(CASE WHEN orders.settled_at IS NOT NULL THEN commission_amount ELSE 0 END) as settled_total')
+            ->groupBy('referral_commissions.status')->toBase()->get()->keyBy('status');
 
         $withdrawals = ReferralWithdrawal::query()->where('user_id', $user->id);
 
-        $earned = (int) ($commissions[ReferralCommission::STATUS_AVAILABLE] ?? 0)
-            + (int) ($commissions[ReferralCommission::STATUS_WITHDRAWN] ?? 0)
-            + (int) ($commissions[ReferralCommission::STATUS_OFFSET] ?? 0);
+        $earned = (int) ($commissions[ReferralCommission::STATUS_AVAILABLE]->total ?? 0)
+            + (int) ($commissions[ReferralCommission::STATUS_WITHDRAWN]->total ?? 0)
+            + (int) ($commissions[ReferralCommission::STATUS_OFFSET]->total ?? 0);
         $reserved = (int) (clone $withdrawals)->where('method', ReferralWithdrawal::METHOD_SHEBA)
             ->whereIn('status', [ReferralWithdrawal::STATUS_PENDING, ReferralWithdrawal::STATUS_APPROVED])->sum('amount');
         $withdrawn = (int) (clone $withdrawals)->where('method', ReferralWithdrawal::METHOD_SHEBA)
@@ -144,7 +150,8 @@ class ReferralAgentService
 
         return [
             'available' => max(0, $earned - $reserved - $withdrawn - $offset),
-            'pending' => (int) ($commissions[ReferralCommission::STATUS_PENDING] ?? 0),
+            'pending' => (int) ($commissions[ReferralCommission::STATUS_PENDING]->total ?? 0),
+            'pending_admin' => (int) ($commissions[ReferralCommission::STATUS_PENDING]->settled_total ?? 0),
             'earned' => $earned,
             'withdrawn' => $withdrawn,
             'offset' => $offset,

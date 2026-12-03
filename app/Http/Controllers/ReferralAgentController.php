@@ -32,7 +32,7 @@ class ReferralAgentController extends Controller
         }
 
         $this->agents->refreshPending($user);
-        $page = ReferralCommission::query()->where('user_id', $user->id)->latest('id')->paginate(20);
+        $page = ReferralCommission::query()->where('user_id', $user->id)->with('order:id,settled_at')->latest('id')->paginate(20);
 
         return response()->json([
             'success' => true,

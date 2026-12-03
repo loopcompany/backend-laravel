@@ -93,9 +93,10 @@ class UserRepository
     /**
      * Verify phone and mark as verified
      */
-    public function verifyPhone(string $phone): bool
+    public function verifyPhone(string $phone, ?string $expectedCodeHash = null): bool
     {
         return $this->model->where('phone', $phone)
+            ->when($expectedCodeHash !== null, fn ($query) => $query->where('phone_verify_code', $expectedCodeHash))
             ->update([
                 'phone_verified_at' => now(),
                 'phone_verify_code' => null,

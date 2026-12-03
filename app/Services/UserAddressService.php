@@ -7,7 +7,6 @@ use App\Models\Region;
 use App\Repositories\UserAddressRepository;
 use App\Models\UserAddress;
 use Illuminate\Validation\ValidationException;
-use Log;
 
 class UserAddressService
 {
@@ -27,20 +26,8 @@ class UserAddressService
     public function createAddress(array $data, int $userId)
     {
         $data['user_id'] = $userId;
-        $data['region'] = Helper::convert((string) $data['region']);
-        $find_region = !empty($data['region_id'])
-            ? Region::find($data['region_id'])
-            : Region::where('code', $data['region'])->first();
-        if (!$find_region) {
-            throw ValidationException::withMessages([
-                'region' => ['منطقه انتخاب شده معتبر نیست.'],
-            ]);
-        }
-        $data['region_id'] = $find_region->id;
-        if (!empty($find_region->code)) {
-            $data['region'] = (string) $find_region->code;
-        }
-        Log::info($data);
+        $data = $this->applyRegion($data, $data['city'], null);
+
         $address = $this->repo->create($data);
 
         return $this->transformAddress($address);
@@ -54,26 +41,37 @@ class UserAddressService
             return null;
         }
 
-        if (array_key_exists('region', $data) || !empty($data['region_id'])) {
-            if (array_key_exists('region', $data)) {
-                $data['region'] = Helper::convert((string) $data['region']);
-            }
-            $find_region = !empty($data['region_id'])
-                ? Region::find($data['region_id'])
-                : Region::where('code', $data['region'])->first();
-            if (!$find_region) {
-                throw ValidationException::withMessages([
-                    'region' => ['منطقه انتخاب شده معتبر نیست.'],
-                ]);
-            }
-            $data['region_id'] = $find_region->id;
-            if (!empty($find_region->code)) {
-                $data['region'] = (string) $find_region->code;
-            }
+        if (array_key_exists('city', $data) || array_key_exists('region', $data) || array_key_exists('region_id', $data)) {
+            $data = $this->applyRegion($data, $data['city'] ?? $address->city, $address);
         }
 
         $updatedAddress = $this->repo->update($address, $data);
         return $this->transformAddress($updatedAddress);
+    }
+
+    private function applyRegion(array $data, string $city, ?UserAddress $address): array
+    {
+        $regionId = $data['region_id'] ?? null;
+        if ($regionId === null && !array_key_exists('region', $data)) {
+            $regionId = $address?->region_id;
+        }
+
+        $code = Helper::convert((string) ($data['region'] ?? $address?->region ?? ''));
+        $regions = Region::whereHas('city', fn ($query) => $query->where('title', trim($city)));
+        $region = $regionId !== null
+            ? $regions->find($regionId)
+            : $regions->where('code', $code)->first();
+
+        if (!$region) {
+            throw ValidationException::withMessages([
+                'region' => ['منطقه انتخاب شده معتبر نیست.'],
+            ]);
+        }
+
+        $data['region_id'] = $region->id;
+        $data['region'] = (string) ($region->code ?? $region->title);
+
+        return $data;
     }
 
     public function deleteAddress(int $addressId, int $userId)

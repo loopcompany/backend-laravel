@@ -2,88 +2,67 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Blog;
-use App\Models\Faq;
-use App\Models\Term;
-use App\Models\Privacy;
-use App\Models\Warranty;
-use App\Models\OrganizationTerm;
-use App\Models\WarrantyCategory;
+use App\Models\{Blog, Faq, OrganizationTerm, Privacy, Term, Warranty, WarrantyCategory};
+use App\Services\WebsiteContentLocalization;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 
 class InfoController extends Controller
 {
-    /**
-     * Get list of FAQs
-     */
+    public function __construct(private WebsiteContentLocalization $localization) {}
+
     public function faqs(): JsonResponse
     {
-        $faqs = Faq::all();
-        
-        return response()->json([
-            'status' => 'success',
-            'data' => $faqs
-        ]);
+        return $this->content(Faq::all());
     }
+
     public function blogs(): JsonResponse
     {
-        $faqs = Blog::orderByDesc('id')->get();
-        
-        return response()->json([
-            'status' => 'success',
-            'data' => $faqs
-        ]);
+        return $this->content(Blog::orderByDesc('id')->get(), ['title', 'short_des', 'des', 'seo_title', 'meta_description']);
     }
 
-    /**
-     * Get list of Terms
-     */
     public function terms(): JsonResponse
     {
-        $terms = Term::all();
-        
-        return response()->json([
-            'status' => 'success',
-            'data' => $terms
-        ]);
+        return $this->content(Term::all());
     }
 
-    /**
-     * Get list of Privacy policies
-     */
     public function privacy(): JsonResponse
     {
-        $privacy = Privacy::all();
-        
-        return response()->json([
-            'status' => 'success',
-            'data' => $privacy
-        ]);
+        return $this->content(Privacy::all());
     }
 
-    /**
-     * Get list of Warranties
-     */
     public function warranties(): JsonResponse
     {
-        $warranties = WarrantyCategory::with('warranties')->get();
-        
-        return response()->json([
-            'status' => 'success',
-            'data' => $warranties
-        ]);
+        $categories = WarrantyCategory::with('warranties')->get()->map(function (WarrantyCategory $category) {
+            return array_replace($this->localized($category), [
+                'warranties' => $category->warranties->map(fn (Warranty $warranty) => $this->localized($warranty)),
+            ]);
+        });
+
+        return response()->json(['status' => 'success', 'data' => $categories]);
     }
 
-    /**
-     * Get list of Organization Terms
-     */
     public function organizationTerms(): JsonResponse
     {
-        $organizationTerms = OrganizationTerm::all();
-        
-        return response()->json([
-            'status' => 'success',
-            'data' => $organizationTerms
-        ]);
+        return $this->content(OrganizationTerm::all());
+    }
+
+    private function content(iterable $records, array $fields = ['title', 'description']): JsonResponse
+    {
+        $data = collect($records)->map(fn (Model $record) => $this->localized($record, $fields));
+
+        return response()->json(['status' => 'success', 'data' => $data]);
+    }
+
+    private function localized(Model $record, array $fields = ['title', 'description']): array
+    {
+        $data = $record->toArray();
+        foreach ($fields as $field) {
+            if (is_string($data[$field] ?? null) && $data[$field] !== '') {
+                $data[$field] = $this->localization->text($record, $field);
+            }
+        }
+
+        return $data;
     }
 }

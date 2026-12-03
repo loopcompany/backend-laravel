@@ -10,6 +10,8 @@ use App\Traits\HasFilamentPermissions;
 use Filament\Forms;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Form;
+use Filament\Infolists\Components\TextEntry;
+use Filament\Infolists\Infolist;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -338,9 +340,17 @@ class UserResource extends Resource
             ]);
     }
 
+    private static function canViewPurchaseWallet(): bool
+    {
+        $admin = auth('admin')->user();
+
+        return (bool) ($admin?->is_active && ($admin->isSuperAdmin() || $admin->can('view-referral-withdrawals')));
+    }
+
     public static function table(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(fn (Builder $query) => $query->withExists('referralCommissions'))
             ->recordUrl(null)
             ->columns([
                 Tables\Columns\TextColumn::make('id')
@@ -559,6 +569,29 @@ class UserResource extends Resource
             ])
             ->actions([
                 \App\Filament\Actions\IssueRegistrationCode::make(fn (User $record) => static::canEdit($record)),
+                Tables\Actions\Action::make('purchase_agent_wallet')
+                    ->label('کیف پول پورسانت')
+                    ->icon('heroicon-o-wallet')
+                    ->visible(fn (User $record) => static::canViewPurchaseWallet()
+                        && ($record->is_referral_agent || $record->referral_commissions_exists))
+                    ->modalSubmitAction(false)
+                    ->infolist(function (Infolist $infolist, User $record) {
+                        abort_unless(static::canViewPurchaseWallet(), 403);
+                        $summary = app(\App\Services\ReferralAgentService::class)->summary($record);
+                        abort_unless($summary['is_agent'], 404);
+                        $entries = [];
+                        foreach ([
+                            'available_balance' => 'قابل برداشت',
+                            'pending_order_settlement_balance' => 'در انتظار تسویهٔ سفارش',
+                            'pending_admin_approval_balance' => 'در انتظار تأیید ادمین',
+                            'reserved_withdrawal_balance' => 'برداشت شبا در جریان',
+                        ] as $key => $label) {
+                            $entries[] = TextEntry::make($key)->label($label)
+                                ->formatStateUsing(fn ($state) => number_format((int) $state).' تومان');
+                        }
+
+                        return $infolist->state($summary)->schema($entries);
+                    }),
                 Tables\Actions\Action::make('referral_agent')
                     ->label(fn (User $record) => $record->is_referral_agent ? 'مسئول خرید ✓' : 'مسئول خرید')
                     ->icon('heroicon-o-briefcase')

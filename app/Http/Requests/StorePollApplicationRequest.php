@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StorePollApplicationRequest extends FormRequest
 {
@@ -21,11 +22,15 @@ class StorePollApplicationRequest extends FormRequest
      */
     public function rules(): array
     {
+        $textOnly = $this->boolean('text_only');
+        $rating = [Rule::requiredIf(!$textOnly), Rule::prohibitedIf($textOnly), 'string', 'in:خوب,متوسط,ضعیف'];
+
         return [
-            'app_rate' => ['required', 'string', 'in:خوب,متوسط,ضعیف'],
-            'tech_rate' => ['required', 'string', 'in:خوب,متوسط,ضعیف'],
-            'support_rate' => ['required', 'string', 'in:خوب,متوسط,ضعیف'],
-            'description' => ['nullable', 'string', 'max:1000'],
+            'text_only' => ['sometimes', 'boolean'],
+            'app_rate' => $rating,
+            'tech_rate' => $rating,
+            'support_rate' => $rating,
+            'description' => [Rule::requiredIf($textOnly), 'nullable', 'string', 'max:1000'],
         ];
     }
 

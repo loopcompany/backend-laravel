@@ -9,7 +9,21 @@ const babel = require(path.join(workspace, 'loop-customer-mobile/node_modules/@b
 const catalog = path.join(backend, 'resources/localization');
 const seed = require(path.join(catalog, 'seed.json'));
 const registered = new Set(seed.map(row => row.scope + '\0' + row.message_key));
-const added = { customer: new Set(), technician: new Set(), website: new Set() };
+const targets = require(path.join(catalog, 'ui-keys.json'));
+const added = Object.fromEntries(Object.entries(targets).map(([scope, keys]) => [scope, new Set(keys)]));
+const explicitTranslationKeys = ({ types: t }) => ({
+  visitor: {
+    CallExpression(call, state) {
+      const { callee, arguments: args } = call.node;
+      const direct = t.isIdentifier(callee) && ['t', 'L'].includes(callee.name);
+      const i18nMethod = t.isMemberExpression(callee) && t.isIdentifier(callee.object)
+        && ['i18n', 'i18next'].includes(callee.object.name) && t.isIdentifier(callee.property, { name: 't' });
+      if ((direct || i18nMethod) && t.isStringLiteral(args[0])) {
+        (state.file.metadata.explicitTranslationKeys ||= []).push(args[0].value);
+      }
+    },
+  },
+});
 
 function files(repo) {
   return execFileSync('git', ['-C', repo, 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], {
@@ -37,10 +51,11 @@ for (const [scope, repo] of [
       configFile: false,
       babelrc: false,
       parserOpts: { plugins: ['jsx', 'flow'] },
-      plugins: [plugin],
+      plugins: [plugin, explicitTranslationKeys],
       code: false,
     });
     for (const key of result.metadata.loopMessages) add(scope, key);
+    for (const key of result.metadata.explicitTranslationKeys || []) add(scope, key);
   }
 }
 

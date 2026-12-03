@@ -101,6 +101,42 @@ class DynamicLocalizationTest extends TestCase {
   $data=$this->getJson('/api/localization/bootstrap?app=website&locale=fr')->assertOk()->json();
   $this->assertArrayNotHasKey($key,$data['resources']['fr']['translation']);
  }
+ public function test_public_documents_api_uses_cms_translations_and_preserves_record_shape(): void
+ {
+  LocalizationLanguage::create(['code'=>'fr','name'=>'فرانسوی','native_name'=>'Français','direction'=>'ltr','is_enabled'=>true]);
+  $term = \App\Models\OrganizationTerm::create(['title'=>'شرایط سازمانی','description'=>'متن مرجع']);
+  $this->artisan('localization:seed-website-content')->assertSuccessful();
+  $key = \App\Services\WebsiteContentLocalization::key($term, 'description');
+  app(LocalizationCatalog::class)->import('website','fr',[$key=>'Texte de référence']);
+
+  $this->getJson('/api/info/organization-terms', ['Accept-Language'=>'fr'])->assertOk()
+   ->assertJsonPath('data.0.id', $term->id)
+   ->assertJsonPath('data.0.description', 'Texte de référence');
+  $this->getJson('/api/info/organization-terms', ['Accept-Language'=>'fa'])->assertOk()
+   ->assertJsonPath('data.0.description', 'متن مرجع');
+ }
+ public function test_bulk_fill_preserves_editor_values_and_is_idempotent(): void
+ {
+  LocalizationLanguage::create(['code'=>'fr','name'=>'فرانسوی','native_name'=>'Français','direction'=>'ltr','is_enabled'=>true]);
+  app(LocalizationCatalog::class)->import('website','fa',['test.bulk'=>'متن مرجع']);
+  app(LocalizationCatalog::class)->import('website','en',['test.bulk'=>'Editor wording']);
+  $package = tempnam(sys_get_temp_dir(), 'l10n-test');
+  try {
+   file_put_contents($package, json_encode(['entries'=>[
+    ['scope'=>'website','key'=>'test.bulk','source'=>'متن مرجع',
+     'translations'=>['en'=>'Shipped wording','fr'=>'Texte de référence']],
+   ]], JSON_THROW_ON_ERROR));
+   $this->artisan('localization:fill-missing', ['file'=>$package,'--check'=>true])->assertSuccessful();
+   $this->assertArrayNotHasKey('test.bulk', app(LocalizationCatalog::class)->resources('website','fr'));
+   $this->artisan('localization:fill-missing', ['file'=>$package])->assertSuccessful();
+   $this->assertSame('Editor wording', app(LocalizationCatalog::class)->resources('website','en')['test.bulk']);
+   $this->assertSame('Texte de référence', app(LocalizationCatalog::class)->resources('website','fr')['test.bulk']);
+   $this->artisan('localization:fill-missing', ['file'=>$package])
+    ->expectsOutput('{"new_keys":0,"filled_cells":0,"stale_sources":0,"check_only":false}')->assertSuccessful();
+  } finally {
+   unlink($package);
+  }
+ }
  public function test_invalid_app_and_disabled_language_do_not_expose_unknown_catalogs():void {
   $this->getJson('/api/localization/bootstrap?app=admin')->assertUnprocessable();
   LocalizationLanguage::create(['code'=>'ar','name'=>'عربی','native_name'=>'العربية','direction'=>'rtl','is_enabled'=>false]);

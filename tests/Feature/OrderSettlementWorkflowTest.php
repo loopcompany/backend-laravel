@@ -68,8 +68,13 @@ class OrderSettlementWorkflowTest extends TestCase
         $order = $this->makeOrder($this->makeUser(), ['technician_id' => $tech->id, 'technician_price' => 10000000]);
         $service = app(OrderSettlementService::class); $receipt = $service->record($order, $tech, $this->receipt(7000000));
         $this->assertSame(3000000, $service->summary($order)['recordable']);
+        Sanctum::actingAs($order->user);
+        $this->getJson('/api/orders/'.$order->id)
+            ->assertOk()->assertJsonPath('pending_receipt_amount', 7000000)
+            ->assertJsonMissingPath('receipts');
         $service->review($receipt, false, 'مبلغ یا تصویر رسید صحیح نیست', $this->admin());
         $this->assertSame(10000000, $service->summary($order)['recordable']);
+        $this->getJson('/api/orders/'.$order->id)->assertOk()->assertJsonPath('pending_receipt_amount', 0);
         $this->assertSame('held', $receipt->fresh()->custody_status);
     }
 

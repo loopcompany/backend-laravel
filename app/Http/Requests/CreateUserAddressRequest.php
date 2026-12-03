@@ -14,15 +14,18 @@ class CreateUserAddressRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
-        $converted = [];
+        $this->merge(self::normalizeAddress($this->only(['region', 'unit', 'number', 'floor', 'mobile', 'telephone'])));
+    }
+
+    public static function normalizeAddress(array $data): array
+    {
         foreach (['region', 'unit', 'number', 'floor', 'mobile', 'telephone'] as $field) {
-            if ($this->has($field) && $this->input($field) !== null) {
-                $converted[$field] = Helper::convert((string) $this->input($field));
+            if (isset($data[$field]) && is_scalar($data[$field])) {
+                $data[$field] = Helper::convert((string) $data[$field]);
             }
         }
-        if ($converted !== []) {
-            $this->merge($converted);
-        }
+
+        return $data;
     }
 
     public function rules(): array

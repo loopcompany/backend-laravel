@@ -276,6 +276,11 @@ class User extends Authenticatable
         return !$this->isIndividual();
     }
 
+    public function referralCommissions(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(ReferralCommission::class);
+    }
+
     /**
      * بررسی اینکه آیا کاربر شرکت است
      */

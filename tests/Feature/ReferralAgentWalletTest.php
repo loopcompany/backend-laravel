@@ -56,6 +56,8 @@ class ReferralAgentWalletTest extends TestCase
         $canceled = $this->makeOrder($agent, ['technician_price' => 700000]);
         $this->makeOrder($this->makeUser(), ['technician_price' => 700000]);
         $paid->updateQuietly(['settled_at' => now(), 'payment_status' => 1]);
+        $paidAwaitingApproval = $this->makeOrder($agent, ['technician_price' => 700000]);
+        $paidAwaitingApproval->updateQuietly(['settled_at' => now(), 'payment_status' => 1]);
         $admin = \App\Models\Admin::create(['name' => 'حسابدار', 'email' => 'commission@test.local', 'password' => 'secret', 'is_active' => true]);
         $admin->givePermissionTo(\Spatie\Permission\Models\Permission::firstOrCreate(['name' => 'edit-referral-withdrawals', 'guard_name' => 'admin']));
         app(ReferralAgentService::class)->approveForWithdrawal(ReferralCommission::where('order_id', $paid->id)->firstOrFail(), $admin);
@@ -66,12 +68,14 @@ class ReferralAgentWalletTest extends TestCase
             ->assertJsonPath('data.is_agent', true)
             ->assertJsonMissingPath('data.referral_code')
             ->assertJsonPath('data.available_balance', 100000)
-            ->assertJsonPath('data.pending_balance', 100000);
+            ->assertJsonPath('data.pending_balance', 200000)
+            ->assertJsonPath('data.pending_order_settlement_balance', 100000)
+            ->assertJsonPath('data.pending_admin_approval_balance', 100000);
         $statuses = collect($this->getJson('/api/referral-agent/commissions')->assertOk()->json('data'))->pluck('status', 'order_id');
         $this->assertSame('available', $statuses[$paid->id]);
         $this->assertSame('pending', $statuses[$pending->id]);
         $this->assertSame('canceled', $statuses[$canceled->id]);
-        $this->assertCount(3, $statuses);
+        $this->assertCount(4, $statuses);
     }
 
     public function test_offset_and_sheba_withdrawals(): void
@@ -105,7 +109,8 @@ class ReferralAgentWalletTest extends TestCase
         // مبلغ رزرو شده است
         $this->getJson('/api/referral-agent/summary')
             ->assertJsonPath('data.available_balance', 50000)
-            ->assertJsonPath('data.total_offset', 50000);
+            ->assertJsonPath('data.total_offset', 50000)
+            ->assertJsonPath('data.reserved_withdrawal_balance', 100000);
 
         // رد پنل ← مبلغ به موجودی برمی‌گردد
         ReferralWithdrawal::find($withdrawal['id'])->update(['status' => 'rejected', 'admin_note' => 'شبا به نام شما نیست']);

@@ -19,13 +19,20 @@ class RegistrationService
     /**
      * Register a new user and send verification SMS
      */
-    public function register(RegistrationDTO $dto): array
+    public function register(RegistrationDTO $dto, ?int $assistedMethod = null, array $identity = []): array
     {
         try {
-            return DB::transaction(function () use ($dto) {
+            return DB::transaction(function () use ($dto, $assistedMethod, $identity) {
                 // Check if user already exists but not verified
                 $existingUser = $this->userRepository->findByPhone($dto->phone);
                 
+                if ($assistedMethod !== null && $existingUser) {
+                    return [
+                        'success' => false,
+                        'message' => 'این شماره قبلاً ثبت شده است. مشتری موجود را در فرم سفارش انتخاب کنید.',
+                    ];
+                }
+
                 $user = null;
                 $isUpdate = false;
                 
@@ -73,7 +80,7 @@ class RegistrationService
 
                     // Create user data
                     $userData = [
-                        'registration_method' => RegistrationCodeService::methodFromRequest() ?? 3,
+                        'registration_method' => $assistedMethod ?? RegistrationCodeService::methodFromRequest() ?? 3,
                         'melicode' => $dto->melicode,
                         'phone' => $dto->phone,
                         'email' => $dto->email,
@@ -83,7 +90,11 @@ class RegistrationService
                     ];
 
                     // Create user
-                    $user = $this->userRepository->create($userData);
+                    $user = $this->userRepository->create($userData + ($assistedMethod === null ? [] : [
+                        'name' => $identity['name'],
+                        'last_name' => $identity['last_name'],
+                        'account_type' => 'individual',
+                    ]));
                     
                     Log::info('Created new user', [
                         'user_id' => $user->id,

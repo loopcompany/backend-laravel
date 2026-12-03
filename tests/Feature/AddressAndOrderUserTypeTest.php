@@ -100,6 +100,12 @@ class AddressAndOrderUserTypeTest extends TestCase
 
         $badResponse->assertStatus(422)
             ->assertJsonValidationErrors(['region']);
+
+        $otherCity = City::create(['province_id' => $province->id, 'title' => 'ری']);
+        $otherRegion = Region::create(['city_id' => $otherCity->id, 'title' => 'منطقه ری', 'code' => '1']);
+        $this->postJson('/api/addresses', $payload + ['region_id' => $otherRegion->id])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['region']);
     }
 
     public function test_update_address_persists_building_fields_and_updates_region_id(): void
@@ -136,8 +142,13 @@ class AddressAndOrderUserTypeTest extends TestCase
         $response->assertStatus(200)
             ->assertJsonPath('success', true);
 
+        $this->putJson("/api/addresses/{$address->id}", ['city' => 'ری'])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['region']);
+
         $this->assertDatabaseHas('user_addresses', [
             'id' => $address->id,
+            'city' => 'تهران',
             'region' => '2',
             'region_id' => $region2->id,
             'unit' => '4',

@@ -2,7 +2,25 @@
 
 namespace App\Filament\Resources\OrderResource\Pages;
 
+use App\DTOs\RegistrationDTO;
 use App\Filament\Resources\OrderResource;
+use App\Forms\Components\NeshanMapPicker;
+use App\Helpers\Helper;
+use App\Http\Requests\CreateUserAddressRequest;
+use App\Http\Requests\RegistrationRequest;
+use App\Models\City;
+use App\Models\Province;
+use App\Models\Region;
+use App\Services\PhoneVerificationService;
+use App\Services\RegistrationService;
+use App\Services\SmsService;
+use App\Services\UserAddressService;
+use Filament\Actions\Action;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 use App\Models\CategoryField;
 use App\Models\Field;
 use App\Models\OrderDetail;
@@ -30,7 +48,139 @@ class CreateOrderCustom extends Page implements HasForms
 
     public function mount(): void
     {
-        $this->form->fill([]);
+        $this->authorizeOrderCreation();
+        $this->form->fill();
+    }
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            Action::make('registerCustomer')
+                ->label('ثبت مشتری حقیقی جدید')
+                ->icon('heroicon-o-user-plus')
+                ->form([
+                    Forms\Components\TextInput::make('name')->label('نام')->maxLength(191)->required(),
+                    Forms\Components\TextInput::make('last_name')->label('نام خانوادگی')->maxLength(191)->required(),
+                    Forms\Components\TextInput::make('phone')->label('شماره موبایل')->tel()->required(),
+                    Forms\Components\TextInput::make('melicode')->label('کد ملی')->required(),
+                    Forms\Components\TextInput::make('email')->label('ایمیل')->email()->maxLength(255)->required(),
+                    Forms\Components\Select::make('registration_method')->label('روش ثبت‌نام')
+                        ->options([5 => 'تلفنی', 4 => 'حضوری'])->default(5)->required(),
+                    ...$this->locationFields(),
+                ])
+                ->action(function (array $data, Action $action) {
+                    $this->authorizeOrderCreation();
+                    $data['phone'] = Helper::convert(trim($data['phone']));
+                    $data['melicode'] = Helper::convert(trim($data['melicode']));
+                    $request = RegistrationRequest::create('/', 'POST', $data);
+                    $validator = Validator::make($data, Arr::except($request->rules(), ['g-recaptcha-response']) + [
+                        'registration_method' => 'required|integer|in:4,5',
+                    ], $request->messages());
+                    if ($validator->fails()) {
+                        Notification::make()->title($validator->errors()->first())->danger()->send();
+                        $action->halt();
+                    }
+                    $this->selectedRegion($data);
+                    $result = RateLimiter::attempt('admin-order-registration:'.$data['phone'], 3, fn () =>
+                        app(RegistrationService::class)->register(
+                            RegistrationDTO::fromArray($data),
+                            (int) $data['registration_method'],
+                            Arr::only($data, ['name', 'last_name']),
+                        ), 900);
+                    if (!$result || !$result['success']) {
+                        Notification::make()->title($result['message'] ?? 'برای ارسال مجدد پیامک چند دقیقه صبر کنید.')->danger()->send();
+                        $action->halt();
+                    }
+                    $this->data['user_id'] = $result['user_id'];
+                    $this->data['user_name'] = $data['name'];
+                    $this->data['user_phone'] = $data['phone'];
+                    $this->data['user_address_id'] = null;
+                    Notification::make()->title('کد تأیید برای مشتری ارسال شد.')->success()->send();
+                }),
+            Action::make('verifyCustomerPhone')
+                ->label('تأیید موبایل مشتری انتخاب‌شده')
+                ->visible(fn () => $this->pendingCustomer() !== null)
+                ->form([
+                    Forms\Components\TextInput::make('verification_code')->label('کد پیامک مشتری')
+                        ->dehydrateStateUsing(fn ($state) => Helper::convert(trim($state)))->required()->length(6),
+                ])
+                ->action(function (array $data, Action $action) {
+                    $this->authorizeOrderCreation();
+                    $user = $this->pendingCustomer();
+                    abort_unless($user, 422);
+                    $result = RateLimiter::attempt('admin-order-verify:'.$user->id, 5, fn () =>
+                        app(PhoneVerificationService::class)->verifyPhone($user->phone, $data['verification_code']), 600);
+                    if (!$result || !$result['success']) {
+                        Notification::make()->title($result['message'] ?? 'تعداد تلاش‌ها بیش از حد مجاز است.')->danger()->send();
+                        $action->halt();
+                    }
+                    Notification::make()->title($result['message'])->success()->send();
+                }),
+            Action::make('resendCustomerCode')
+                ->label('ارسال مجدد پیامک ثبت‌نام')
+                ->visible(fn () => $this->pendingCustomer() !== null)
+                ->requiresConfirmation()
+                ->action(function () {
+                    $this->authorizeOrderCreation();
+                    $user = $this->pendingCustomer();
+                    abort_unless($user, 422);
+                    $result = RateLimiter::attempt('admin-order-registration:'.$user->phone, 3, fn () =>
+                        app(PhoneVerificationService::class)->resendVerificationCode($user->phone, app(SmsService::class)), 900);
+                    if (!$result || !$result['success']) {
+                        Notification::make()->title($result['message'] ?? 'برای ارسال مجدد پیامک چند دقیقه صبر کنید.')->danger()->send();
+
+                        return;
+                    }
+                    Notification::make()->title($result['message'])->success()->send();
+                }),
+        ];
+    }
+
+    private function authorizeOrderCreation(): void
+    {
+        abort_unless(OrderResource::canCreate() && auth('admin')->user()?->is_active, 403);
+    }
+
+    private function pendingCustomer(): ?User
+    {
+        return User::query()->whereKey($this->data['user_id'] ?? null)
+            ->whereIn('registration_method', [4, 5])
+            ->whereNull('phone_verified_at')
+            ->whereNotNull('phone_verify_code')
+            ->first();
+    }
+
+    private function locationFields(): array
+    {
+        return [
+            Forms\Components\Select::make('province_id')->label('استان')
+                ->options(fn () => Province::query()->orderBy('title')->pluck('title', 'id'))
+                ->searchable()->live()->required()
+                ->afterStateUpdated(function (Forms\Set $set) {
+                    $set('city_id', null);
+                    $set('region_id', null);
+                }),
+            Forms\Components\Select::make('city_id')->label('شهر')
+                ->options(fn (Forms\Get $get) => City::where('province_id', $get('province_id'))->orderBy('title')->pluck('title', 'id'))
+                ->searchable()->live()->required()
+                ->afterStateUpdated(fn (Forms\Set $set) => $set('region_id', null)),
+            Forms\Components\Select::make('region_id')->label('منطقه')
+                ->options(fn (Forms\Get $get) => Region::where('city_id', $get('city_id'))->orderBy('code')->pluck('title', 'id'))
+                ->searchable()->required(),
+        ];
+    }
+
+    private function selectedRegion(array $data): Region
+    {
+        $region = Region::query()->with('city')->whereKey($data['region_id'])
+            ->where('city_id', $data['city_id'])
+            ->whereHas('city', fn ($query) => $query->where('province_id', $data['province_id']))
+            ->first();
+        if (!$region) {
+            throw ValidationException::withMessages(['region_id' => 'استان، شهر و منطقهٔ انتخاب‌شده با هم مطابقت ندارند.']);
+        }
+
+        return $region;
     }
 
     public function form(Form $form): Form
@@ -120,13 +270,30 @@ class CreateOrderCustom extends Page implements HasForms
                     Forms\Components\TextInput::make('lname')->label('نام خانوادگی')->required(),
                     Forms\Components\TextInput::make('mobile')->label('موبایل')->required(),
                     Forms\Components\TextInput::make('telephone')->label('تلفن'),
-                    Forms\Components\TextInput::make('city')->label('شهر')->required(),
-                    Forms\Components\TextInput::make('region')->numeric()->label('منطقه'),
-                    Forms\Components\Textarea::make('address')->label('آدرس دقیق')->required(),
+                    ...$this->locationFields(),
+                    Forms\Components\TextInput::make('number')->label('پلاک')->required(),
+                    Forms\Components\TextInput::make('unit')->label('واحد')->required(),
+                    Forms\Components\TextInput::make('floor')->label('طبقه')->required(),
+                    Forms\Components\TextInput::make('room')->label('اتاق'),
+                    Forms\Components\Hidden::make('latitude'),
+                    Forms\Components\Hidden::make('longitude'),
+                    NeshanMapPicker::make('map_location')->label('موقعیت روی نقشه'),
+                    Forms\Components\Textarea::make('address')->label('آدرس دقیق')->minLength(30)->maxLength(1000)->required(),
                 ])
-                ->createOptionUsing(function ($data, callable $get) {
-                    $data['user_id'] = $get('user_id');
-                    return UserAddress::create($data)->id;
+                ->createOptionUsing(function (array $data, callable $get) {
+                    $this->authorizeOrderCreation();
+                    $user = User::findOrFail($get('user_id'));
+                    $region = $this->selectedRegion($data);
+                    $data['city'] = $region->city->title;
+                    $data['region'] = (string) ($region->code ?? $region->title);
+                    $request = new CreateUserAddressRequest;
+                    $address = Validator::make(
+                        CreateUserAddressRequest::normalizeAddress($data),
+                        $request->rules(),
+                        $request->messages(),
+                    )->validate();
+
+                    return app(UserAddressService::class)->createAddress($address, $user->id)['id'];
                 }),
 
             Forms\Components\Textarea::make('description')
@@ -211,14 +378,9 @@ class CreateOrderCustom extends Page implements HasForms
                     // سفارش تلفنی هم مثل سایر کانال‌ها وارد مرحله‌ی «بررسی اطلاعات» می‌شود؛
                     // تکنسین و وضعیت از مراحل صفحه‌ی جزئیات تعیین می‌شوند
 
-                    Forms\Components\Select::make('payment_status')
+                    Forms\Components\Placeholder::make('payment_status_info')
                         ->label('وضعیت پرداخت')
-                        ->options([
-                            0 => 'پرداخت نشده',
-                            1 => 'پرداخت شده',
-                        ])
-                        ->required()
-                        ->default(0),
+                        ->content('پس از ثبت سفارش، دریافت را از بخش تسویه ثبت کنید.'),
 
                 ])
                 ->columns(2),
@@ -279,14 +441,6 @@ class CreateOrderCustom extends Page implements HasForms
                         ->numeric()
                         ->suffix('%')
                         ->nullable(),
-
-                    Forms\Components\Select::make('prepayment_payment_status')
-                        ->label('پیش پرداخت')
-                        ->options([
-                            0 => 'پرداخت نشده',
-                            1 => 'پرداخت شده',
-                        ])
-                        ->default(0),
 
                     Forms\Components\Textarea::make('loop_description')
                         ->label('توضیحات لوپ')
@@ -350,18 +504,41 @@ class CreateOrderCustom extends Page implements HasForms
 
     public function create(): void
     {
+        $this->authorizeOrderCreation();
         $data = $this->form->getState();
+        $user = User::findOrFail($data['user_id']);
+        if (!UserAddress::where('user_id', $user->id)->whereKey($data['user_address_id'])->exists()) {
+            throw ValidationException::withMessages(['data.user_address_id' => 'آدرس باید متعلق به مشتری انتخاب‌شده باشد.']);
+        }
+        if ($this->pendingCustomer()) {
+            Notification::make()->title('پیش از ثبت سفارش، کد پیامک مشتری را تأیید کنید.')->warning()->send();
+
+            return;
+        }
 
         // مقدار ثابت
         $data['platform'] = 'phone';
         $data['status'] = 0;
+        $data['payment_status'] = 0;
+        $data['prepayment_payment_status'] = 0;
 
-        // ایجاد سفارش اصلی
-        $order = Order::create($data);
+        $data['female_count'] ??= 0;
+        $data['male_count'] ??= 0;
+        $data['des'] = filled($data['des'] ?? null) ? $data['des'] : $data['description'];
 
-        // دریافت فیلدهای داینامیک
-        $dynamicFields = $data['dynamic_fields'] ?? [];
+        $order = DB::transaction(function () use ($data) {
+            $order = Order::create($data);
+            $this->saveOrderDetails($order, $data['dynamic_fields'] ?? []);
 
+            return $order;
+        });
+
+        Notification::make()->title('سفارش با موفقیت ثبت شد')->success()->send();
+        $this->redirect(OrderResource::getUrl('view', ['record' => $order]));
+    }
+
+    private function saveOrderDetails(Order $order, array $dynamicFields): void
+    {
         foreach ($dynamicFields as $key => $fieldData) {
 
             // فقط کلیدهایی مجازند که با field_ یا cond_field_ شروع شوند
@@ -449,15 +626,6 @@ class CreateOrderCustom extends Page implements HasForms
                     break;
             }
         }
-
-        // اعلان موفقیت
-        Notification::make()
-            ->title('سفارش با موفقیت ثبت شد')
-            ->success()
-            ->send();
-
-        // ادامه‌ی فرآیند (بررسی اطلاعات) در صفحه‌ی جزئیات سفارش
-        $this->redirect(OrderResource::getUrl('view', ['record' => $order]));
     }
 
     protected function generateFieldComponent($field, $details, $key): Forms\Components\Component

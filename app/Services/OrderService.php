@@ -7,6 +7,7 @@ use App\Repositories\OrderRepository;
 use App\Repositories\ChatRepository;
 use App\Repositories\TechnicianTransactionRepository;
 use App\Helpers\Helper;
+use App\Models\AppSetting;
 use App\Models\DiscountCode;
 use App\Models\Technician;
 use App\Models\Order;
@@ -223,6 +224,14 @@ class OrderService
 
         // ارسال پیامک تأیید سفارش
         $this->sendOrderConfirmationSms($order, $organizationUser);
+        $hours = AppSetting::serviceHours();
+        $intakeTime = $order->created_at->copy()->setTimezone('Asia/Tehran')->format('H:i');
+        $afterHoursMessage = trim($hours['after_hours_order_sms']);
+        if ($afterHoursMessage !== '' && ($intakeTime < $hours['order_support_start'] || $intakeTime >= $hours['order_support_end'])) {
+            $phone = (string) $organizationUser->phone;
+            $message = str_replace('{{order_id}}', (string) $order->id, $afterHoursMessage);
+            DB::afterCommit(static fn () => app(SmsService::class)->sendText($phone, $message));
+        }
 
         return [
             'success' => true,
@@ -705,6 +714,7 @@ class OrderService
             $workflowPayload = app(OrderWorkflowService::class)->customerPayload($order);
             $order->unsetRelation('workflow');
             $order->setAttribute('workflow', $workflowPayload);
+            $order->setAttribute('pending_receipt_amount', app(OrderSettlementService::class)->pendingReceiptAmount($order));
 
             return [
                 'success' => true,

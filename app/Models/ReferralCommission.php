@@ -58,6 +58,15 @@ class ReferralCommission extends Model
         return $this->belongsTo(ReferralCode::class);
     }
 
+    public function statusLabel(): string
+    {
+        if ($this->status === self::STATUS_PENDING) {
+            return $this->order?->settled_at ? 'در انتظار تأیید ادمین' : 'در انتظار تسویهٔ سفارش';
+        }
+
+        return self::STATUSES[$this->status] ?? $this->status;
+    }
+
     public function toApiArray(): array
     {
         return [
@@ -68,7 +77,7 @@ class ReferralCommission extends Model
             'commission_amount' => $this->commission_amount,
             'calculation_note' => $this->calculation_note,
             'status' => $this->status,
-            'status_label' => self::STATUSES[$this->status] ?? $this->status,
+            'status_label' => $this->statusLabel(),
             'created_at' => $this->created_at?->toIso8601String(),
             'settled_at' => $this->settled_at?->toIso8601String(),
         ];
